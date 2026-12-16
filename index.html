@@ -73,18 +73,18 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <header class="hero">
 	<p class="eyebrow">Solo Dasher · dash 项目 · 发布记录</p>
 	<h1>修复列表 · 2026-12-16</h1>
-	<p class="lead">2026-12-16 晚分两批发布到线上:19:56 第一批,21:29 第二批(标有“第二批”的 3 项)。每一项都写明了问题、改法、验证方式,以及验证时留下的截图或录屏。验证全部在 Roblox Studio 的试玩中完成,使用全新存档;没有覆盖到的情况在各项里单独列出。</p>
+	<p class="lead">2026-12-16 晚分三批发布到线上:19:56 第一批,21:29 第二批(标有“第二批”的 3 项),22:19 第三批(标有“第三批”的 1 项)。每一项都写明了问题、改法、验证方式,以及验证时留下的截图或录屏。验证全部在 Roblox Studio 的试玩中完成,使用全新存档;没有覆盖到的情况在各项里单独列出。</p>
 	<ul class="stats">
-		<li><b>14</b><span>项修复已发布</span></li>
-		<li><b>33</b><span>张验证截图</span></li>
-		<li><b>14</b><span>段验证录屏</span></li>
+		<li><b>15</b><span>项修复已发布</span></li>
+		<li><b>34</b><span>张验证截图</span></li>
+		<li><b>15</b><span>段验证录屏</span></li>
 		
 	</ul>
 </header>
 <div class="layout">
 <nav class="toc" aria-label="目录">
 	<h2>已发布</h2>
-	<ol><li><a href="#specter-legs"><span>01</span>追逐怪物腿部穿进地面</a></li><li><a href="#specter-anim"><span>02</span>追逐怪物动画重做</a></li><li><a href="#index-button"><span>03</span>Index 入口按钮点不开</a></li><li><a href="#equip-best"><span>04</span>新手引导 Equip Best 卡住</a></li><li><a href="#shop-motion"><span>05</span>商店界面动效</a></li><li><a href="#mobile-text"><span>06</span>移动端大字号文字溢出</a></li><li><a href="#sfx"><span>07</span>音效整体替换与补全</a></li><li><a href="#loading-skip"><span>08</span>加载界面 Skip 按钮</a></li><li><a href="#stands"><span>09</span>武器摊位已拥有 / 已装备状态</a></li><li><a href="#stairs"><span>10</span>楼梯与斜坡可直接走上去</a></li><li><a href="#sfx-enter"><span>11</span>Enter 按钮与训练假人音效</a></li><li><a href="#mobile-text-wrap"><span>12</span>大字号下多行文字被截掉一行</a></li><li><a href="#dash-hold"><span>13</span>教程里按住被误判成没按住</a></li><li><a href="#release-check"><span>14</span>发布候选整体检查</a></li></ol>
+	<ol><li><a href="#specter-legs"><span>01</span>追逐怪物腿部穿进地面</a></li><li><a href="#specter-anim"><span>02</span>追逐怪物动画重做</a></li><li><a href="#index-button"><span>03</span>Index 入口按钮点不开</a></li><li><a href="#equip-best"><span>04</span>新手引导 Equip Best 卡住</a></li><li><a href="#shop-motion"><span>05</span>商店界面动效</a></li><li><a href="#mobile-text"><span>06</span>移动端大字号文字溢出</a></li><li><a href="#sfx"><span>07</span>音效整体替换与补全</a></li><li><a href="#loading-skip"><span>08</span>加载界面 Skip 按钮</a></li><li><a href="#stands"><span>09</span>武器摊位已拥有 / 已装备状态</a></li><li><a href="#stairs"><span>10</span>楼梯与斜坡可直接走上去</a></li><li><a href="#sfx-enter"><span>11</span>Enter 按钮与训练假人音效</a></li><li><a href="#mobile-text-wrap"><span>12</span>大字号下多行文字被截掉一行</a></li><li><a href="#dash-hold"><span>13</span>教程里按住被误判成没按住</a></li><li><a href="#intro-skip-guard"><span>14</span>连点 Skip 不再误跳过首次片头</a></li><li><a href="#release-check"><span>15</span>发布候选整体检查</a></li></ol>
 	<h2>其他</h2>
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
@@ -339,7 +339,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	</div>
 	<h3>如何验证</h3>
 	<ul class="checks"><li><strong>发布候选</strong>上的真实进入(全新存档):Skip 按钮在加载界面出现约 0.6 秒后显示;按下后界面没有立刻消失,而是等片头准备好(约 2 秒)才淡出,不会把玩家放进还没加载完的游戏;界面只移除 1 次,“Loaded”统计事件只发送 1 次,片头随即开始。</li><li><strong>发布候选</strong>上在同一客户端重新启动加载界面并录屏(见录屏):按钮出现 → 按下后按钮变暗进入等待 → 存档就绪后界面淡出;界面创建 1 次、移除 1 次,没有残留。</li><li>加载界面在同一个运行中的客户端里反复启动并按下 Skip:“Loaded”统计事件每次结束恰好发送 1 次(15 次结束对应 15 次事件)。</li><li>连续快速点击 11 次:只有第一次生效,其余被忽略;空格、回车键同样生效;按键绑定在按钮显示期间存在,界面离开后解除。</li><li>手机(iPhone 13 / iPhone 7 横屏)和手柄(Xbox)模拟下按钮位置避开安全区,手柄显示 A 键图标。</li><li>发布候选上的两次试玩日志均为 0 个错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>已知交互问题</strong>:加载界面的 Skip 和随后片头自己的 Skip 按钮在屏幕右下角几乎同一个位置。发布候选的真实进入测试里,加载界面消失后继续落在同一位置的点击把片头也跳过了(片头只播了约 1.3 秒)。也就是说,连续点 Skip 的新玩家可能会连同首次片头一起跳过;是否需要加防误触(例如片头的 Skip 在出现后的头一两秒不响应)留待决定,本次未改。</li><li>真实进入这一段只有事件日志、没有录屏(Studio 里加载太快,录屏来不及开始);录屏是在同一客户端里重新启动加载界面录的。</li><li>全部在 Studio 里用模拟设备和模拟输入完成:没有真实触摸、真实手柄、真实片头广告、线上慢速加载的测试。</li></ul>
+	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>已知交互问题(已在第三批修复)</strong>:加载界面的 Skip 和随后片头自己的 Skip 按钮在屏幕右下角几乎同一个位置。发布候选的真实进入测试里,加载界面消失后继续落在同一位置的点击把片头也跳过了(片头只播了约 1.3 秒)。22:19 发布的第三批给片头的 Skip 加了防误触,见“连点加载界面的 Skip,不再把首次片头一起跳过”一项。</li><li>真实进入这一段只有事件日志、没有录屏(Studio 里加载太快,录屏来不及开始);录屏是在同一客户端里重新启动加载界面录的。</li><li>全部在 Studio 里用模拟设备和模拟输入完成:没有真实触摸、真实手柄、真实片头广告、线上慢速加载的测试。</li></ul>
 	
 	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/loading-skip/candidate-press-wait-leave-poster.jpg" src="media/loading-skip/candidate-press-wait-leave.mp4"></video>
@@ -446,7 +446,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	</div>
 	<h3>如何验证</h3>
 	<ul class="checks"><li>发布候选上的真实试玩(全新存档,用真实鼠标点击 Gates 窗口里的 Enter 按钮,同时记录每一次音效调用和服务器收到的请求),四种情况全部与预期一致(下表,见录屏)。</li><li>训练假人:召唤后挥击音由游戏自己创建的那个声音对象播放,开始播放时的位置读数为 0.065 秒(下一帧仍为 0.065);命中音从 0 开始,未受影响。</li><li>整场试玩客户端和服务器均为 0 报错。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:验证的是“在正确的时刻触发、起点和音量参数正确”,录屏没有声音,右下角的文字是音效调用日志。听感需要人工试听确认。</li><li>只按了第 1、2 关的 Enter;手机上没有测试。</li><li>试玩里训练假人每次召唤只观察到一次挥击,原因还在确认(这次改动只改了声音的起点)。</li><li>2 秒内重复按 Enter 时窗口照常关闭但不会再次传送,这是原有行为,这次没有改。</li></ul>
+	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:验证的是“在正确的时刻触发、起点和音量参数正确”,录屏没有声音,右下角的文字是音效调用日志。听感需要人工试听确认。</li><li>只按了第 1、2 关的 Enter;手机上没有测试。</li><li>试玩里训练假人每次召唤只记录到一次“挥击音开始播放”的事件。逐行对比显示挥击循环与上一版完全相同,这次只改了声音的起点;很可能是计数方式造成的假象(挥击间隔 0.44 秒,比 0.8 秒的音效短,后续几次是对正在播放的声音重新定位)。这一点还没有实测证明,已安排一次逐帧测量。</li><li>2 秒内重复按 Enter 时窗口照常关闭但不会再次传送,这是原有行为,这次没有改。</li></ul>
 	<div class="tablewrap"><table><thead><tr><th>按下 Enter 时的情况</th><th>预期</th><th>实际</th></tr></thead><tbody><tr><td>第 2 关,Cores 不够(14)</td><td>只有“不足”提示音;不响破风声;窗口不关</td><td>一致;服务器未扣费、未传送</td></tr><tr><td>第 2 关,Cores 足够(44)</td><td>购买声 + 一声破风声 + 关窗;扣 15</td><td>一致;44 → 29,传送成功</td></tr><tr><td>0.93 秒后再按一次(冷却内)</td><td>不响破风声</td><td>一致;服务器拒绝,未扣费、未传送</td></tr><tr><td>第 1 关(免费)</td><td>点击声 + 一声破风声 + 关窗</td><td>一致;未扣费,传送成功</td></tr></tbody></table></div>
 	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/sfx/enter-four-presses-candidate.jpg" src="media/sfx/enter-four-presses-candidate.mp4"></video>
@@ -495,9 +495,34 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<figcaption><span class="kind">发布候选</span>被测试的教程步骤(第 2 步:红光时再按一次并按住)在发布候选上的自动化试玩画面。判定结果以读数为准,见上表。</figcaption>
 </figure></div>
 </section>
-<section class="fix" id="release-check">
+<section class="fix" id="intro-skip-guard">
 	<header>
 		<span class="num">14</span>
+		<div>
+			<h2>连点加载界面的 Skip,不再把首次片头一起跳过</h2>
+			<p class="tags"><span class="tag">已发布 · 第三批 22:19</span><span class="tag">加载界面 / 片头</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h3>问题</h3><p>第一批加入的加载界面 Skip 按钮,和随后首次片头自己的 Skip 按钮在屏幕右下角几乎同一个位置(加载按钮的中心点落在片头 Skip 的点击范围内)。</p><p>片头的 Skip 在片头开始约 1 秒后出现。还在连点加载按钮的新玩家,下一次点击正好落在它上面:首次片头只播了一秒多就被跳过。</p></div>
+		<div><h3>修复</h3><p>片头的 Skip 加了防误触判定(按钮、空格键、手柄 B 键共用):从片头开始起记录每一次点按;只要点按一直很密(相邻两次不到 0.8 秒),按在 Skip 上不响应,片头继续播放。</p><p>两种情况下恢复正常:<strong>停顿后再按</strong>——某次点按距离上一次(或距离片头开始)已有 0.8 秒,此后整段片头里每次按 Skip 都有效;或 <strong>Skip 显示满 2.5 秒</strong>——这时还在连点,说明玩家确实想跳过,下一次就放行。</p><p>没有连点的玩家感觉不到区别:Skip 一出现就能按。加载界面、两个按钮的位置和外观都没有改;只改动了片头模块一个脚本。</p></div>
+	</div>
+	<h3>如何验证</h3>
+	<ul class="checks"><li>发布候选上的真实进入(全新存档,真实鼠标点击):按下加载界面的 Skip → 片头开始 → 继续连点。落在已显示的片头 Skip 上的 4 次点击全部不响应、片头继续播放;停顿 2.4 秒后点一次,0.14 秒后跳过,进入新手教程(下表与录屏)。</li><li>上线前的另一场真实进入(21:55)结果相同(4 次连点全部被拒,停顿后一次跳过);随后重播片头、每 0.4 秒按一次空格且不停顿:Skip 显示后的 6 次全部被拒,显示满 2.5 秒后的下一次(第 2.60 秒)放行。</li><li>更早的一场(21:40):片头里没有连点,开始 1.89 秒后点 Skip,立即跳过(没有连点的玩家不受影响);连按空格被拒,停顿 1.33 秒后再按(当时离 2.5 秒上限还有 0.24 秒)跳过,说明“停顿后再按”这条规则单独生效。</li><li>离线推演 53 项全部通过(同一段判定代码,模拟时间):间隔 0.2–0.79 秒的连点、触摸与鼠标事件成对出现、上限边界(2.49 秒拒绝 / 2.51 秒放行)、停顿边界(0.75 秒拒绝 / 0.85 秒放行)。</li><li>各场试玩的控制台里没有来自片头或 Skip 的报错。</li></ul>
+	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>“修复前会误跳过”没有在本轮重拍:依据是第一批发布候选的真实进入日志(片头只播了约 1.3 秒就被跳过)和原因定位。</li><li>手柄 B 键没有测试(它和空格键走同一个判定);没有真实触摸和真实手机,点击是在 Studio 里注入的真实鼠标事件。</li><li>录屏里看不到鼠标指针,每次点击的时刻以日志读数为准(见上表)。</li><li>一直连点、完全不停的玩家,会在片头 Skip 显示 2.5 秒后跳过片头。这是有意的取舍:此时仍在点,按“确实想跳过”处理。</li><li>第一次补录因测试脚本的时间没对上而作废(片头比预计晚开始约 2 秒,连点没有发出),重录一次后得到上面的结果。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th>时刻(以片头 Skip 出现为 0)</th><th>操作</th><th>结果</th></tr></thead><tbody><tr><td>出现前 3.15 秒</td><td>在加载界面按下 Skip</td><td>加载界面收尾;片头在 2.1 秒后开始(期间显示“Preparing intro”)</td></tr><tr><td>出现前 0.47 / 0.07 秒</td><td>继续连点 2 次</td><td>落空:片头 Skip 还没有显示</td></tr><tr><td>+0.33 / +0.67 / +1.06 / +1.47 秒</td><td>连点 4 次,全部点在片头 Skip 上</td><td><strong>4 次都不响应,片头继续播放</strong></td></tr><tr><td>+2.50 秒</td><td>(没有操作)</td><td>上限到达,防误触解除</td></tr><tr><td>+3.86 秒</td><td>停顿 2.39 秒后点一次 Skip</td><td><strong>0.14 秒后跳过</strong>,新手教程开始</td></tr></tbody></table></div>
+	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/loading-skip/intro-skip-guard-candidate.jpg" src="media/loading-skip/intro-skip-guard-candidate.mp4"></video>
+	<figcaption><span class="kind">录屏</span>发布候选:加载界面按下 Skip(约第 2.5 秒)→ 片头开始 → 连点 4 次都没有跳过(第 5.9–7.1 秒)→ 停顿后点一次,片头结束(第 9.6 秒)。无声;录屏里看不到鼠标指针。 <a class="dl" href="media/loading-skip/intro-skip-guard-candidate.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/loading-skip/intro-skip-guard-after-skip.jpg" data-zoom><img loading="lazy" src="media/loading-skip/intro-skip-guard-after-skip.jpg" alt="停顿后的那一次点击跳过片头,新手教程第 1 步正常开始。"></a>
+	<figcaption><span class="kind">发布候选</span>停顿后的那一次点击跳过片头,新手教程第 1 步正常开始。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="release-check">
+	<header>
+		<span class="num">15</span>
 		<div>
 			<h2>发布候选整体检查</h2>
 			<p class="tags"><span class="tag">发布检查</span></p>
@@ -508,7 +533,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<div><h3>做法</h3><p>先把当时全部 32 份未提交的脚本改动原样备份,再逐个脚本确定发布内容:已完成的修复提交进去,未完成的退回上一个已保存的版本;同一个脚本里混有“已完成”和“未完成”改动的,只保留已完成的部分。</p><p>然后在这份“发布候选”上用全新存档做一次从进入游戏开始的冒烟试玩,并让每一项修复各自重新验证一遍(见各项里标注“发布候选”的内容)。发布完成后,未完成的改动再从备份放回继续开发。</p></div>
 	</div>
 	<h3>结果</h3>
-	<ul class="checks"><li>发布前最后一次检查:全部 2393 个脚本里没有残留的未提交改动;会在游戏里运行的 588 个脚本全部通过编译;场景里没有遗留的测试脚本和测试标记。</li><li>冒烟试玩(18:25):加载界面自行结束 → 神庙片头播放 → 新手教程第一步正常开始(见录屏);跳过教程 → 角色重生 → Index、Shop、Inventory 依次打开。</li><li>楼梯修复定稿后又做了一次冒烟试玩(19:53):全新存档进入游戏,加载完成、片头结束、教程开始,角色正常站在起点。</li><li>两次试玩的客户端和服务器日志都是 0 个错误。出现的几条提示与本次改动无关,并且在改动之前的试玩里同样存在。</li><li>19:56 在 Roblox Studio 里覆盖发布,Studio 显示发布成功。</li><li>第二批(21:29 发布):同样先把全部未完成的改动移出(21 份脚本草稿),只留下本批 3 项涉及的 5 个脚本;候选上 2414 个脚本中没有未提交草稿,588 个在用脚本全部通过编译;21:04 全新存档冒烟试玩 0 报错(进入游戏、片头、新手教程开始);随后三项各自在候选上补录验证;21:26 保存,21:29 发布到 dash。</li></ul>
+	<ul class="checks"><li>发布前最后一次检查:全部 2393 个脚本里没有残留的未提交改动;会在游戏里运行的 588 个脚本全部通过编译;场景里没有遗留的测试脚本和测试标记。</li><li>冒烟试玩(18:25):加载界面自行结束 → 神庙片头播放 → 新手教程第一步正常开始(见录屏);跳过教程 → 角色重生 → Index、Shop、Inventory 依次打开。</li><li>楼梯修复定稿后又做了一次冒烟试玩(19:53):全新存档进入游戏,加载完成、片头结束、教程开始,角色正常站在起点。</li><li>两次试玩的客户端和服务器日志都是 0 个错误。出现的几条提示与本次改动无关,并且在改动之前的试玩里同样存在。</li><li>19:56 在 Roblox Studio 里覆盖发布,Studio 显示发布成功。</li><li>第二批(21:29 发布):同样先把全部未完成的改动移出(21 份脚本草稿),只留下本批 3 项涉及的 5 个脚本;候选上 2414 个脚本中没有未提交草稿,588 个在用脚本全部通过编译;21:04 全新存档冒烟试玩 0 报错(进入游戏、片头、新手教程开始);随后三项各自在候选上补录验证;21:26 保存,21:29 发布到 dash。</li><li>第三批(22:19 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化);15 份未完成的脚本草稿和 1 处未验证的界面尺寸改动移出,只留片头模块这一个脚本的改动;候选上 2414 个脚本没有未提交草稿,在用脚本全部通过编译;22:05 全新存档冒烟试玩 0 报错(加载、片头、新手教程开始);随后在候选上补录本项验证;22:17 保存,22:19 发布到 dash。</li></ul>
 	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>所有检查都在 Roblox Studio 里完成;发布到线上之后没有再用真实客户端进入游戏检查。</li></ul>
 	
 	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
@@ -522,7 +547,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 </section>
 <section class="note" id="pending">
 	<h2>未随本次发布(进行中)</h2>
-	<ul class=""><li><strong>加载界面 Skip 与片头 Skip 的防误触</strong>:原因已确认(两个按钮几乎在同一位置,加载界面消失后继续的点击会落到片头的 Skip 上);修复已写好,正在调整规则并做真实试玩验证。</li><li><strong>神像脸部重做</strong>(片头里的石像头部用新模型并加入表情变形):模型和代码已完成,尚未通过审阅;上线还需要在体验设置里开启“Allow Mesh / Image APIs”。</li><li><strong>新手教程的文字提示改为动态图形提示</strong>:进行中。</li><li><strong>教程辅助与冲刺手感</strong>:红光出现时按键已按下的情况、连续失败后的辅助、冲刺加速,待实测;同时补上真实鼠标/真实延迟下的长按验证。</li><li><strong>音效</strong>:所有新音效的人工试听;训练假人每次召唤只挥击一次的原因确认。</li><li><strong>移动端文字</strong>:Largest 字号下相邻文字互相挤压(Summon 概率列表、Merge);Large / Larger 字号和其余窗口的复查。</li><li><strong>商店</strong>:扫光在金色和橙色卡片上偏弱(改法已有,待手机画面验证);进入游戏后约 1.2 秒内第一次点击 Shop 可能没有反应(已定位,修复中)。</li></ul>
+	<ul class=""><li><strong>入口按钮被自动弹窗顶掉</strong>:教程结束或领取离线奖励后的一两秒内打开的窗口(Shop、Index 等),会被随后自动弹出的每日奖励窗口替换掉,看起来像“点了没反应”。原因已确认(自动弹窗判断“玩家有没有开着别的窗口”的那段检查早已失效),并在未改动的版本上用真实点击复现;修复已写好,待验证。这很可能就是最初反馈的“跳过教程后点 Index 没反应”。</li><li><strong>进入游戏后立刻点 Shop 没反应</strong>:在测试机上不成立(加载界面在约 9.4 秒前挡住所有点击,商店脚本 1 秒左右就绪);只可能出现在更慢的设备上,目前无法复现,暂不改动。</li><li><strong>神像脸部重做</strong>(片头里的石像头部用新模型并加入表情变形):第一场实测通过(真实片头流程、不支持变形时回退旧版、手机尺寸);正在修正闭嘴时嘴角露出浅色三角的瑕疵并做第二场实测。上线还需要在体验设置里开启“Allow Mesh / Image APIs”。</li><li><strong>新手教程的文字提示改为动态图形提示</strong>:进行中。</li><li><strong>教程辅助与冲刺手感</strong>:红光出现时按键已按下的情况、连续失败后的辅助、冲刺加速,待实测;同时补上真实鼠标/真实延迟下的长按验证。</li><li><strong>音效</strong>:所有新音效的人工试听;训练假人挥击次数的逐帧测量。</li><li><strong>移动端文字</strong>:Largest 字号下相邻文字互相挤压(Summon 概率列表、Merge);Large / Larger 字号和其余窗口的复查。</li><li><strong>商店</strong>:扫光在金色和橙色卡片上偏弱(改法已有,待桌面和手机画面验证)。</li></ul>
 </section>
 <footer>生成于 2026-12-16。截图与录屏均为 Roblox Studio 试玩画面;左下角红色 ADMIN 标记只在 Studio 里出现;画面中角色头顶的名牌已做模糊处理。</footer>
 </main>
