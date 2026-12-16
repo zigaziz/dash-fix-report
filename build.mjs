@@ -41,10 +41,10 @@ function fix(f, i) {
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3>${(f.problem || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
-		<div><h3>修复</h3>${(f.fix || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
+		<div><h3>${esc((f.labels && f.labels.problem) || "问题")}</h3>${(f.problem || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
+		<div><h3>${esc((f.labels && f.labels.fix) || "修复")}</h3>${(f.fix || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
 	</div>
-	<h3>如何验证</h3>
+	<h3>${esc((f.labels && f.labels.verified) || "如何验证")}</h3>
 	${list(f.verified, "checks")}
 	${f.gaps && f.gaps.length ? `<h3 class="gap-h">未覆盖 / 已知限制</h3>${list(f.gaps, "gaps")}` : ""}
 	${f.table ? `<div class="tablewrap"><table><thead><tr>${f.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
