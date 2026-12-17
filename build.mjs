@@ -10,8 +10,16 @@ const data = JSON.parse(readFileSync(join(root, "content.json"), "utf8"));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Inline markup allowed in content: `code` and **bold**.
 const rich = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+// A legacy report has one flat list and no dated sections.
+const days = data.days ? [...data.days].sort((a, b) => b.date.localeCompare(a.date)) : [];
+const fixes = days.length ? days.flatMap(day => day.fixes) : data.fixes;
+const anchors = new Set(["method", "pending", "lb"]);
+for (const id of [...days.map(d => "day-" + d.date), ...fixes.map(f => f.id)]) {
+	if (!id || anchors.has(id) || /\s/.test(id)) throw new Error("Invalid or duplicate anchor: " + id);
+	anchors.add(id);
+}
 const missing = [];
-const need = (rel) => { if (!existsSync(join(root, rel))) missing.push(rel); return rel; };
+const need = (rel) => { if (!statSync(join(root, rel), { throwIfNoEntry: false })?.size) missing.push(rel); return rel; };
 const mb = (rel) => existsSync(join(root, rel)) ? (statSync(join(root, rel)).size / 1048576).toFixed(1) : "?";
 
 const list = (arr, cls = "") => arr && arr.length ? `<ul class="${cls}">${arr.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : "";
@@ -30,31 +38,62 @@ function media(m) {
 </figure>`;
 }
 
+function table(t) {
+	return `<div class="tablewrap"><table>${t.caption ? `<caption>${esc(t.caption)}</caption>` : ""}<thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
 function fix(f, i) {
+	const heading = days.length ? "h3" : "h2";
+	const subheading = days.length ? "h4" : "h3";
 	const n = String(i + 1).padStart(2, "0");
 	return `<section class="fix" id="${esc(f.id)}">
 	<header>
 		<span class="num">${n}</span>
 		<div>
-			<h2>${esc(f.title)}</h2>
+			<${heading}>${esc(f.title)}</${heading}>
 			<p class="tags">${(f.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>${esc((f.labels && f.labels.problem) || "问题")}</h3>${(f.problem || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
-		<div><h3>${esc((f.labels && f.labels.fix) || "修复")}</h3>${(f.fix || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
+		<div><${subheading}>${esc((f.labels && f.labels.problem) || "问题")}</${subheading}>${(f.problem || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
+		<div><${subheading}>${esc((f.labels && f.labels.fix) || "修复")}</${subheading}>${(f.fix || []).map((p) => `<p>${rich(p)}</p>`).join("")}</div>
 	</div>
-	<h3>${esc((f.labels && f.labels.verified) || "如何验证")}</h3>
+	<${subheading}>${esc((f.labels && f.labels.verified) || "如何验证")}</${subheading}>
 	${list(f.verified, "checks")}
-	${f.gaps && f.gaps.length ? `<h3 class="gap-h">未覆盖 / 已知限制</h3>${list(f.gaps, "gaps")}` : ""}
-	${f.table ? `<div class="tablewrap"><table><thead><tr>${f.table.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map((r) => `<tr>${r.map((c) => `<td>${rich(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : ""}
-	${f.media && f.media.length ? `<h3>验证材料</h3><div class="gallery">${f.media.map(media).join("\n")}</div>` : ""}
+	${f.gaps && f.gaps.length ? `<${subheading} class="gap-h">未覆盖 / 已知限制</${subheading}>${list(f.gaps, "gaps")}` : ""}
+	${f.table ? [f.table].flat().map(table).join("\n") : ""}
+	${f.media && f.media.length ? `<${subheading}>${esc(f.labels?.media || "验证材料")}</${subheading}><div class="gallery">${f.media.map(media).join("\n")}</div>` : ""}
 </section>`;
 }
 
-const toc = data.fixes.map((f, i) => `<li><a href="#${esc(f.id)}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(f.short || f.title)}</a></li>`).join("");
-const nShots = data.fixes.reduce((a, f) => a + (f.media || []).filter((m) => m.type !== "video").length, 0);
-const nVids = data.fixes.reduce((a, f) => a + (f.media || []).filter((m) => m.type === "video").length, 0);
+function tocItems(items) {
+	return `<ol>${items.map((f, i) => `<li><a href="#${esc(f.id)}"><span>${String(i + 1).padStart(2, "0")}</span>${esc(f.short || f.title)}</a></li>`).join("")}</ol>`;
+}
+
+function tocDay(d, i) {
+	return `<details class="toc-day"${i === 0 ? " open" : ""}>
+	<summary><a href="#day-${esc(d.date)}">${esc(d.label || d.date)}</a><span class="cnt">${d.fixes.length} 项</span></summary>
+	${tocItems(d.fixes)}
+</details>`;
+}
+
+function dayGroup(d) {
+	const prefix = d.date + " · ";
+	const title = d.title.startsWith(prefix) ? d.title.slice(prefix.length) : d.title;
+	return `<section class="day-group" id="day-${esc(d.date)}">
+	<header class="note day-header">
+		<h2><time datetime="${esc(d.date)}">${esc(d.label || d.date)}</time> ${esc(title)}<span class="cnt">${d.fixes.length} 项</span></h2>
+		<p>${rich(d.summary)}</p>
+		${d.releaseNotes ? `<details><summary>各批发布时间与验证说明</summary><p>${rich(d.releaseNotes)}</p></details>` : ""}
+	</header>
+${d.fixes.map(fix).join("\n")}
+</section>`;
+}
+
+const entries = fixes.flatMap(f => f.media || []);
+const nVids = entries.filter(m => m.type === "video").length;
+const nImages = entries.length - nVids;
+const nRefs = entries.filter(m => m.type === "reference").length;
 
 const html = `<!doctype html>
 <html lang="zh-CN">
@@ -82,23 +121,32 @@ code{background:var(--code);padding:.08em .38em;border-radius:4px;font:0.88em/1.
 .stats b{display:block;font-size:22px;line-height:1.2}
 .stats span{color:var(--mute);font-size:13px}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start;padding-top:28px}
-nav.toc{position:sticky;top:16px;font-size:14px}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;font-size:14px}
 nav.toc h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
 nav.toc ol{list-style:none;margin:0 0 18px;padding:0}
 nav.toc a{display:flex;gap:10px;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;line-height:1.45}
 nav.toc a:hover{background:var(--panel2)}
 nav.toc a span{color:var(--mute);font-variant-numeric:tabular-nums}
+summary{cursor:pointer}
+.toc-day{margin:0 0 14px}
+.toc-day summary{color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--line)}
+nav.toc summary a{display:inline-block;padding:4px 6px;color:var(--accent);font-weight:600}
+nav.toc .toc-day ol{margin:6px 0 0}
+.cnt{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.toc-day .cnt{float:right;padding:4px}
+.day-group{scroll-margin-top:16px}
+main{min-width:0;overflow-wrap:anywhere}
 .fix{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px 24px;margin:0 0 26px;scroll-margin-top:16px}
 .fix>header{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
 .fix .num{flex:none;font:600 15px/1 ui-monospace,Consolas,monospace;background:var(--num);color:var(--accent);padding:9px 10px;border-radius:8px;margin-top:4px}
-.fix h2{font-size:23px;line-height:1.3;margin:0 0 6px}
-.fix h3{font-size:13px;letter-spacing:.1em;color:var(--mute);margin:20px 0 6px;font-weight:600}
-.fix h3.gap-h{color:var(--warn)}
+.fix>header :is(h2,h3){font-size:23px;line-height:1.3;margin:0 0 6px}
+.fix> :is(h3,h4),.cols :is(h3,h4){font-size:13px;letter-spacing:.1em;color:var(--mute);margin:20px 0 6px;font-weight:600}
+.fix .gap-h{color:var(--warn)}
 .fix p{margin:0 0 10px}
 .tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute)}
 .tag:first-child{color:var(--good);border-color:color-mix(in srgb,var(--good) 50%,var(--line))}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 30px}
 ul.checks,ul.gaps{margin:0;padding:0;list-style:none}
 ul.checks li,ul.gaps li{position:relative;padding:3px 0 3px 26px}
 ul.checks li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:700}
@@ -113,17 +161,25 @@ ul.gaps li::before{content:"!";position:absolute;left:7px;color:var(--warn);font
 .shot .dl{white-space:nowrap;font-size:13px}
 .tablewrap{overflow-x:auto;margin-top:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+caption{text-align:left;font-weight:600;padding:6px 0}
+th,td{overflow-wrap:normal;border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 th{background:var(--panel2);color:var(--mute);font-weight:600}
 .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;margin:0 0 26px}
 .note h2{font-size:17px;margin:0 0 6px}
 .note p,.note li{color:var(--mute);margin:0 0 6px}
 .note ul{margin:0;padding-left:20px}
+.day-header h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:20px;line-height:1.4;margin:0 0 10px}
+.day-header time{background:var(--num);color:var(--accent);border-radius:6px;padding:5px 9px;font:600 14px/1.3 ui-monospace,Consolas,monospace}
+.day-header .cnt{margin-left:auto}
+.day-header p{margin:0}
+.day-header details{margin-top:8px;font-size:14px;color:var(--mute)}
+.day-header summary{color:var(--accent)}
 footer{color:var(--mute);font-size:13px;padding:8px 0 48px}
 dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 dialog#lb::backdrop{background:rgba(0,0,0,.86)}
 dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cursor:zoom-out}
-@media (max-width:860px){.layout{grid-template-columns:1fr;gap:10px}nav.toc{position:static}nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}nav.toc a{background:var(--panel);border:1px solid var(--line)}.cols,.gallery{grid-template-columns:1fr}.fix{padding:20px 16px}}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}nav.toc{position:static;max-height:none;overflow:visible}nav.toc summary a{background:none;border:0;padding:8px}.toc-day .cnt{padding:8px 0}.day-header{padding:16px}.day-header h2{font-size:18px}nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}nav.toc a{background:var(--panel);border:1px solid var(--line)}.cols,.gallery{grid-template-columns:minmax(0,1fr)}.fix{padding:20px 16px}}
+@media (max-width:540px){.wrap{padding:0 14px}.hero{padding:32px 0 20px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats li{min-width:0}.day-header h2{display:grid;grid-template-columns:1fr auto;justify-items:start;row-gap:10px}.day-header .cnt{grid-area:1/2}.fix>header{gap:10px}.fix>header :is(h2,h3){font-size:20px}}
 </style>
 </head>
 <body>
@@ -133,21 +189,22 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>${esc(data.heading)}</h1>
 	<p class="lead">${rich(data.lead)}</p>
 	<ul class="stats">
-		<li><b>${data.fixes.length}</b><span>项修复已发布</span></li>
-		<li><b>${nShots}</b><span>张验证截图</span></li>
+		${days.length ? `<li><b>${days.length}</b><span>天记录</span></li>` : ""}
+		<li><b>${fixes.length}</b><span>项修复与更新</span></li>
+		<li><b>${nImages}</b><span>${nRefs ? "张截图与参考图" : "张验证截图"}</span></li>
 		<li><b>${nVids}</b><span>段验证录屏</span></li>
 		${(data.stats || []).map((s) => `<li><b>${esc(s.value)}</b><span>${esc(s.label)}</span></li>`).join("")}
 	</ul>
 </header>
 <div class="layout">
 <nav class="toc" aria-label="目录">
-	<h2>已发布</h2>
-	<ol>${toc}</ol>
+	<h2>更新目录</h2>
+	${days.length ? days.map(tocDay).join("\n") : tocItems(fixes)}
 	<h2>其他</h2>
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
-${data.fixes.map(fix).join("\n")}
+${days.length ? days.map(dayGroup).join("\n") : fixes.map(fix).join("\n")}
 <section class="note" id="method">
 	<h2>验证方法</h2>
 	${list(data.method)}
@@ -160,15 +217,15 @@ ${data.fixes.map(fix).join("\n")}
 </main>
 </div>
 </div>
-<dialog id="lb"><img alt=""></dialog>
+<dialog id="lb"></dialog>
 <script>
-(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=d.querySelector("img");
+(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=document.createElement("img");d.appendChild(im);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-zoom]");if(a){e.preventDefault();im.src=a.href;im.alt=(a.querySelector("img")||{}).alt||"";d.showModal();}else if(d.open&&(e.target===d||e.target===im)){d.close();}});})();
 </script>
 </body>
 </html>
-`;
+`.replace(/^[ \t]+$/gm, "");
 writeFileSync(join(root, "index.html"), html);
 writeFileSync(join(root, ".nojekyll"), "");
-console.log(`index.html written: ${data.fixes.length} fixes, ${nShots} images, ${nVids} videos, ${(html.length / 1024).toFixed(1)} KB`);
+console.log(`index.html written: ${days.length} days, ${fixes.length} items, ${nImages} images, ${nVids} videos, ${missing.length} missing media, ${(Buffer.byteLength(html) / 1024).toFixed(1)} KiB`);
 if (missing.length) { console.log("MISSING MEDIA:\n  " + missing.join("\n  ")); process.exitCode = 2; }

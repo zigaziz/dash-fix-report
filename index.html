@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solo Dasher 修复列表 · 2026-12-16</title>
-<meta name="description" content="Solo Dasher(dash 项目)2026-12-16 发布的修复列表,每项附验证截图与录屏。">
+<title>Solo Dasher · 功能更新与修复记录</title>
+<meta name="description" content="按日期查看 Solo Dasher 的功能更新、缺陷修复和发布记录，附验证读数、截图、录屏及已知限制。">
 <meta name="robots" content="noindex">
 <style>
 :root{--bg:#0d1117;--panel:#151b23;--panel2:#1b222c;--line:#2a323d;--text:#e6edf3;--mute:#9aa7b4;--accent:#5ad1e6;--good:#4ccf7a;--warn:#e3b341;--num:#2b3440;--code:#222a35}
@@ -24,23 +24,32 @@ code{background:var(--code);padding:.08em .38em;border-radius:4px;font:0.88em/1.
 .stats b{display:block;font-size:22px;line-height:1.2}
 .stats span{color:var(--mute);font-size:13px}
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:36px;align-items:start;padding-top:28px}
-nav.toc{position:sticky;top:16px;font-size:14px}
+nav.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;font-size:14px}
 nav.toc h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
 nav.toc ol{list-style:none;margin:0 0 18px;padding:0}
 nav.toc a{display:flex;gap:10px;padding:5px 8px;border-radius:6px;color:var(--text);text-decoration:none;line-height:1.45}
 nav.toc a:hover{background:var(--panel2)}
 nav.toc a span{color:var(--mute);font-variant-numeric:tabular-nums}
+summary{cursor:pointer}
+.toc-day{margin:0 0 14px}
+.toc-day summary{color:var(--mute);padding:4px 6px;border-bottom:1px solid var(--line)}
+nav.toc summary a{display:inline-block;padding:4px 6px;color:var(--accent);font-weight:600}
+nav.toc .toc-day ol{margin:6px 0 0}
+.cnt{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.toc-day .cnt{float:right;padding:4px}
+.day-group{scroll-margin-top:16px}
+main{min-width:0;overflow-wrap:anywhere}
 .fix{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 28px 24px;margin:0 0 26px;scroll-margin-top:16px}
 .fix>header{display:flex;gap:16px;align-items:flex-start;margin-bottom:6px}
 .fix .num{flex:none;font:600 15px/1 ui-monospace,Consolas,monospace;background:var(--num);color:var(--accent);padding:9px 10px;border-radius:8px;margin-top:4px}
-.fix h2{font-size:23px;line-height:1.3;margin:0 0 6px}
-.fix h3{font-size:13px;letter-spacing:.1em;color:var(--mute);margin:20px 0 6px;font-weight:600}
-.fix h3.gap-h{color:var(--warn)}
+.fix>header :is(h2,h3){font-size:23px;line-height:1.3;margin:0 0 6px}
+.fix> :is(h3,h4),.cols :is(h3,h4){font-size:13px;letter-spacing:.1em;color:var(--mute);margin:20px 0 6px;font-weight:600}
+.fix .gap-h{color:var(--warn)}
 .fix p{margin:0 0 10px}
 .tags{margin:0;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--mute)}
 .tag:first-child{color:var(--good);border-color:color-mix(in srgb,var(--good) 50%,var(--line))}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 30px}
 ul.checks,ul.gaps{margin:0;padding:0;list-style:none}
 ul.checks li,ul.gaps li{position:relative;padding:3px 0 3px 26px}
 ul.checks li::before{content:"✓";position:absolute;left:2px;color:var(--good);font-weight:700}
@@ -55,57 +64,360 @@ ul.gaps li::before{content:"!";position:absolute;left:7px;color:var(--warn);font
 .shot .dl{white-space:nowrap;font-size:13px}
 .tablewrap{overflow-x:auto;margin-top:8px}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+caption{text-align:left;font-weight:600;padding:6px 0}
+th,td{overflow-wrap:normal;border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 th{background:var(--panel2);color:var(--mute);font-weight:600}
 .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:16px 20px;margin:0 0 26px}
 .note h2{font-size:17px;margin:0 0 6px}
 .note p,.note li{color:var(--mute);margin:0 0 6px}
 .note ul{margin:0;padding-left:20px}
+.day-header h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:20px;line-height:1.4;margin:0 0 10px}
+.day-header time{background:var(--num);color:var(--accent);border-radius:6px;padding:5px 9px;font:600 14px/1.3 ui-monospace,Consolas,monospace}
+.day-header .cnt{margin-left:auto}
+.day-header p{margin:0}
+.day-header details{margin-top:8px;font-size:14px;color:var(--mute)}
+.day-header summary{color:var(--accent)}
 footer{color:var(--mute);font-size:13px;padding:8px 0 48px}
 dialog#lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:96vh}
 dialog#lb::backdrop{background:rgba(0,0,0,.86)}
 dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cursor:zoom-out}
-@media (max-width:860px){.layout{grid-template-columns:1fr;gap:10px}nav.toc{position:static}nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}nav.toc a{background:var(--panel);border:1px solid var(--line)}.cols,.gallery{grid-template-columns:1fr}.fix{padding:20px 16px}}
+@media (max-width:860px){.layout{grid-template-columns:minmax(0,1fr);gap:10px}nav.toc{position:static;max-height:none;overflow:visible}nav.toc summary a{background:none;border:0;padding:8px}.toc-day .cnt{padding:8px 0}.day-header{padding:16px}.day-header h2{font-size:18px}nav.toc ol{display:flex;flex-wrap:wrap;gap:4px}nav.toc a{background:var(--panel);border:1px solid var(--line)}.cols,.gallery{grid-template-columns:minmax(0,1fr)}.fix{padding:20px 16px}}
+@media (max-width:540px){.wrap{padding:0 14px}.hero{padding:32px 0 20px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.stats li{min-width:0}.day-header h2{display:grid;grid-template-columns:1fr auto;justify-items:start;row-gap:10px}.day-header .cnt{grid-area:1/2}.fix>header{gap:10px}.fix>header :is(h2,h3){font-size:20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
-	<p class="eyebrow">Solo Dasher · dash 项目 · 发布记录</p>
-	<h1>修复列表 · 2026-12-16</h1>
-	<p class="lead">2026-12-16 晚至次日上午分八批发布到线上:19:56 第一批,21:29 第二批(标有“第二批”的 3 项),22:19 第三批(标有“第三批”的 1 项),23:40 第四批(标有“第四批”的 1 项),次日 01:32 第五批(标有“第五批”的 3 项),02:37 第六批(标有“第六批”的 1 项),05:57 第七批(标有“第七批”的 2 项),次日 11:45 第八批(标有“第八批”的 3 项)。每一项都写明了问题、改法、验证方式,以及验证时留下的截图或录屏。验证全部在 Roblox Studio 的试玩中完成,使用全新存档;没有覆盖到的情况在各项里单独列出。</p>
+	<p class="eyebrow">Solo Dasher · dash 项目 · 更新记录</p>
+	<h1>功能更新与修复记录</h1>
+	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>25</b><span>项修复已发布</span></li>
-		<li><b>49</b><span>张验证截图</span></li>
+		<li><b>2</b><span>天记录</span></li>
+		<li><b>39</b><span>项修复与更新</span></li>
+		<li><b>54</b><span>张截图与参考图</span></li>
 		<li><b>31</b><span>段验证录屏</span></li>
-		
+
 	</ul>
 </header>
 <div class="layout">
 <nav class="toc" aria-label="目录">
-	<h2>已发布</h2>
+	<h2>更新目录</h2>
+	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-17">2026-12-17</a><span class="cnt">14 项</span></summary>
+	<ol><li><a href="#endless-results-mobile-topbar"><span>01</span>Endless 结算避开手机顶栏</a></li><li><a href="#post-combat-tutorial-mask-softlock"><span>02</span>教程后只剩黑色遮罩</a></li><li><a href="#purchased-dummy-owned-label"><span>03</span>买下的假人显示 OWNED</a></li><li><a href="#shop-dummy-viewport-preview"><span>04</span>商店假人改为 3D 预览</a></li><li><a href="#mana-popup-motion"><span>05</span>Mana 数字弹入、上浮</a></li><li><a href="#intro-statue-ssg-head-transition"><span>06</span>片头神像从闭目到狞笑</a></li><li><a href="#earshot-sfx-overhaul-and-combat-cues"><span>07</span>133 条音效重制与战斗提示</a></li><li><a href="#dash-camera-monster-occlusion"><span>08</span>冲刺穿怪时镜头突然拉近</a></li><li><a href="#mobile-text-audit-and-flicker-fix"><span>09</span>手机文字闪大与溢出</a></li><li><a href="#tutorial-hold-copy-and-daily-defer"><span>10</span>按住提示与每日奖励避让</a></li><li><a href="#early-shop-click-after-join"><span>11</span>刚进游戏点 Shop 没反应</a></li><li><a href="#tutorial-yellow-pad-dash-route"><span>12</span>教程冲刺误飞到下一关</a></li><li><a href="#backup-cleanup-and-draft-commit"><span>13</span>清理备份并提交脚本草稿</a></li><li><a href="#twilight-skybox-and-global-lighting"><span>14</span>暮光天空盒与全局光照</a></li></ol>
+</details>
+<details class="toc-day">
+	<summary><a href="#day-2026-12-16">2026-12-16</a><span class="cnt">25 项</span></summary>
 	<ol><li><a href="#specter-legs"><span>01</span>追逐怪物腿部穿进地面</a></li><li><a href="#specter-anim"><span>02</span>追逐怪物动画重做</a></li><li><a href="#index-button"><span>03</span>Index 入口按钮点不开</a></li><li><a href="#equip-best"><span>04</span>新手引导 Equip Best 卡住</a></li><li><a href="#shop-motion"><span>05</span>商店界面动效</a></li><li><a href="#mobile-text"><span>06</span>移动端大字号文字溢出</a></li><li><a href="#sfx"><span>07</span>音效整体替换与补全</a></li><li><a href="#loading-skip"><span>08</span>加载界面 Skip 按钮</a></li><li><a href="#stands"><span>09</span>武器摊位已拥有 / 已装备状态</a></li><li><a href="#stairs"><span>10</span>楼梯与斜坡可直接走上去</a></li><li><a href="#sfx-enter"><span>11</span>Enter 按钮与训练假人音效</a></li><li><a href="#mobile-text-wrap"><span>12</span>大字号下多行文字被截掉一行</a></li><li><a href="#dash-hold"><span>13</span>教程里按住被误判成没按住</a></li><li><a href="#intro-skip-guard"><span>14</span>连点 Skip 不再误跳过首次片头</a></li><li><a href="#daily-popup-guard"><span>15</span>每日奖励不再顶掉刚打开的窗口</a></li><li><a href="#revive-card-clear"><span>16</span>复活提示框不再被遮挡</a></li><li><a href="#mobile-text-odds"><span>17</span>最大字号下概率列表不再重叠</a></li><li><a href="#shop-sheen-light"><span>18</span>商店扫光在浅色卡片上不再偏弱</a></li><li><a href="#god-face"><span>19</span>片头神像脸部重做</a></li><li><a href="#tutorial-cues"><span>20</span>教程提示改为图形</a></li><li><a href="#tutorial-hold-aid"><span>21</span>教程“按住”判定与失败辅助</a></li><li><a href="#dash-speed"><span>22</span>冲刺加速到 1.3 倍</a></li><li><a href="#tutorial-step-cards"><span>23</span>教程连点时第二、三步的提示不再被吞掉</a></li><li><a href="#mobile-text-settle"><span>24</span>大字号下文字不再溢出</a></li><li><a href="#release-check"><span>25</span>发布候选整体检查</a></li></ol>
+</details>
 	<h2>其他</h2>
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-17">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-17">2026-12-17</time> 功能新增与缺陷修复<span class="cnt">14 项</span></h2>
+		<p><strong>14 项改动已保存到 Team Create 云端版本 v552，公开服 dash 仍待发布。</strong> 这次修了手机界面、商店启动、新手教程和冲刺镜头，更新了训练假人的标签与 3D 预览、Mana 动效和片头神像。战斗提示补齐后，完成了全部 133 条音效的重制和混音。工程里清掉了历史备份，提交了 12 份脚本草稿，还换上了暮光天空盒和配套的全局光照。</p>
+
+	</header>
+<section class="fix" id="endless-results-mobile-topbar">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>手机横屏时，Endless 结算页的彩带不再与系统顶栏重叠</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">移动端</span><span class="tag">界面布局</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>在 iPhone 17 Pro（874×402）和 Galaxy A06（800×360）这样的横屏画面里，Endless Run 结算页上方的彩带伸出了窗口，和 58 px 高的系统顶栏叠在一起。</p><p>原来用 <code>Kit.FitWindow</code> 缩放，每打开一次结算页，关掉后就多留下两条 <code>Scale.Changed</code> 监听。</p></div>
+		<div><h4>修复</h4><p>只改了 <code>EndlessController</code>。现在先把彩带搭好，再按可用高度缩放。除了顶栏和底部留白，还把彩带伸出去的部分、窗口弹入时短暂放大的那一截都算进去。桌面端的大小不变。</p><p>结算窗口销毁时，一并断开缩放监听。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在下面两种可用画面尺寸下计算，彩带和顶栏之间都还留有 <strong>7 px 以上</strong>，底部也有 5 px 以上的空隙。</li><li>用 iPhone 17 Pro 和 Galaxy A06 的屏幕尺寸分别试玩，结算页与系统顶栏没有重叠，日志 0 报错。</li></ul>
+
+	<div class="tablewrap"><table><thead><tr><th scope="col">Viewport</th><th scope="col">FitScale</th><th scope="col">顶栏余量</th><th scope="col">底部余量</th></tr></thead><tbody><tr><td>749×381</td><td>0.8347</td><td>7.84 px</td><td>5.58 px</td></tr><tr><td>800×360</td><td>0.7747</td><td>7.90 px</td><td>5.59 px</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="post-combat-tutorial-mask-softlock">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>战斗教程结束后，小提示不再只留一层黑色遮罩把玩家卡住</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">新手引导</span><span class="tag">界面交互</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>小提示要玩家点的按钮有时在屏幕外，有时藏在收起的菜单里。提示照常把整个画面压暗，玩家却看不到能点的地方，也没法继续操作。</p></div>
+		<div><h4>修复</h4><p><code>SystemHUDController</code> 和 <code>TutorialController</code> 一起更新 <code>RunHud</code>、<code>ButtonsCollapsed</code>、More / Less 按钮文字和布局。菜单收起导致引导走不下去时会恢复菜单。当前停在 Runes 页时，也能引导玩家切到 Jobs。</p><p>先看目标有没有一部分落在屏幕内。完全看不到就不开遮罩，提示框和 Skip 按钮都留在屏幕安全区内。另核对了 22 类弹窗，其他弹窗打开时小提示让路，小提示自己要打开的窗口仍能操作。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在 Studio 编辑模式下单独测试了界面恢复、<strong>22 类</strong>弹窗的避让和 <strong>640 组</strong>布局，全部通过。</li><li>按 iPhone 17 Pro 尺寸试玩通过，日志 0 报错。</li></ul>
+
+
+
+</section>
+<section class="fix" id="purchased-dummy-owned-label">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>买下的训练假人，头顶统一显示绿色 OWNED</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">训练系统</span><span class="tag">界面表现</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>通过通行证或商店直购买下训练假人后，头顶还写着需要重生几次。已经买过的玩家看不出自己是否拥有。</p></div>
+		<div><h4>修复</h4><p><code>DummyTagController</code> 先看是否买过。买过就收起所有条件图标和文字，换成大一号的绿色 <strong>OWNED</strong>。只靠重生次数解锁的，继续用绿色显示重生要求。没解锁的，仍显示条件和价格。</p><p>拥有状态一变就重画标签，无需再等下一轮 2 秒检查。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>核对了服务器上 4 条购买路径，都会保存 <code>Owns_&lt;TierId&gt;</code>，服务端无需改动。</li><li>编辑模式 <strong>28 项</strong>单独测试全部通过，进游戏试玩也通过。</li></ul>
+
+
+
+</section>
+<section class="fix" id="shop-dummy-viewport-preview">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>商店里四款训练假人改用游戏内的 3D 模型预览</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">商店界面</span><span class="tag">3D 预览</span><span class="tag">功能新增</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>Ninja、Ronin、Samurai 和 Shogun 原来各用一张静态图标。光看商品卡片，很难看出买到的假人实际长什么样。</p></div>
+		<div><h4>改动</h4><p><code>ShopController</code> 用 <code>ViewportFrame</code> 显示实际模型。预览副本去掉多余粒子，固定网格，沿用备份里的光照设置。找不到模型时仍能看到原图标。</p><p>四座假人的大小不同。统一让世界坐标 +Y 朝上、−X 朝前，镜头偏航 20°、俯仰 6.843°、视野角 32°。把所有可见网格的顶点投到画面上，逐款算出镜头距离，让可见网格高度占预览框的 83%–87%，包围盒占比上限为 91%。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机分别检查单列、双列布局。<strong>70×88</strong> 的预览框横向占 x=2–72，右边的 Mana 图标从 x=74 开始，两者相隔 2 px。</li><li>桌面和 iPhone 17 Pro 尺寸的试玩都通过。</li></ul>
+
+	<div class="tablewrap"><table><caption>四款训练假人的取景实测</caption><thead><tr><th scope="col">假人</th><th scope="col">可见包围盒（X × Y × Z）</th><th scope="col">相机距离</th><th scope="col">网格高度占比</th></tr></thead><tbody><tr><td>Ninja</td><td>3.86 × 9.67 × 3.28</td><td>20.535</td><td>86.85%</td></tr><tr><td>Ronin</td><td>5.74 × 12.56 × 5.69</td><td>28.478</td><td>83.12%</td></tr><tr><td>Samurai</td><td>5.56 × 18.00 × 6.38</td><td>38.544</td><td>85.87%</td></tr><tr><td>Shogun</td><td>8.96 × 25.79 × 9.48</td><td>55.993</td><td>85.44%</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="mana-popup-motion">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>获得 Mana 时，数字从中心弹出，向上飘一小段再淡出</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">战斗反馈</span><span class="tag">界面动效</span><span class="tag">功能新增</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>原来获得 Mana 时，数字直接出现在画面上。连续拿到几次时，每一下的变化不够明显。</p></div>
+		<div><h4>改动</h4><p><code>UIEffectsController</code> 按参考视频把淡入、弹出、转正、上浮和淡出叠在一起。大额数字仍放大到 <strong>1.45 倍</strong>，出现时倾斜得更多一点。</p><p>开了 <code>ReducedMotion</code> 就留在原地，只做 0.10 秒淡入和 0.25 秒淡出。全局 <code>UIMotionEnabled = false</code> 保持不变，描边也跟着文字一起变透明。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>编辑模式和试玩都记录了弹窗的缩放中心和存活数。连发时最多同时显示 <strong>45 个</strong>，中途销毁也能正确扣除，结束后计数回到 <strong>0</strong>。</li></ul>
+
+	<div class="tablewrap"><table><thead><tr><th scope="col">动作</th><th scope="col">出现后的时间</th><th scope="col">缓动曲线</th><th scope="col">画面变化</th></tr></thead><tbody><tr><td>淡入</td><td>0–0.06 秒</td><td>Quad.Out</td><td>文字和描边显现</td></tr><tr><td>弹出</td><td>0–0.18 秒</td><td>Back.Out</td><td>从中心由 15% 放大到 100%</td></tr><tr><td>转正</td><td>0–0.26 秒</td><td>Quad.Out</td><td>倾角回到 0°</td></tr><tr><td>上浮</td><td>0–0.88 秒</td><td>Cubic.Out</td><td>纵向上移 0.15，横向微漂 ±0.015</td></tr><tr><td>淡出</td><td>0.50–0.88 秒</td><td>Quad.In</td><td>逐渐消失，缩到 78%</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="intro-statue-ssg-head-transition">
+	<header>
+		<span class="num">06</span>
+		<div>
+			<h3>片头神像换上 Smiling Stone God 的头部，分四拍从闭目转为狞笑</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">过场动画</span><span class="tag">美术表现</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>片头里，神像先平静地闭着眼睛，随后露出狞笑。两种表情要用同一个头型，最后一拍还要和游戏里的 Smiling Stone God 对得上。</p></div>
+		<div><h4>改动</h4><p>取用 <code>ReplicatedStorage.Assets.Monsters[&quot;Smiling Stone God&quot;]</code> 的头部网格 <code>111389166944388</code> 和狞笑贴图 <code>130245909545339</code>，原怪物资产保持不动。按这个头型画了闭目参考图（<code>125043880638444</code>），投到焊在 <code>TempleFall.GodCalmHeadSSG</code> 上的面层。</p><p><code>IntroTempleFilm</code> 里先是闭目和青色裂纹。日食的阴影扫过时，红色瞳点显露，平静的面层逐渐溶解。碎石和尘土爆开，露出完整的狞笑。最后灯光定住，神像偏头 3°，向下压近。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>用 <code>Film.Still</code> 逐张检查 <strong>5.40、6.34、6.48、7.20 秒</strong>四个画面，试玩时再用 <code>Film.Preview</code> 核对 5.40 和 7.15 秒。没看到透明面顺序错乱或两层表面交替闪烁。</li><li>减少动态效果（<code>ReducedMotion</code>）和资源预加载检查通过。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>跨创作者的网格没有导出权限，没能用 <code>generate_texture</code> 生成和原网格 UV 对应的闭目贴图。现在用已确认的参考图投影，不依赖 <code>EditableMesh</code> 或 <code>EditableImage</code>。</li></ul>
+
+	<h4>美术参考</h4><div class="gallery"><figure class="shot">
+	<a href="media/2026-12-17/ssg-calm-ref.jpg" data-zoom><img loading="lazy" src="media/2026-12-17/ssg-calm-ref.jpg" alt="闭目神像正面，蓝紫色石质面部，头后有一圈尖刺"></a>
+	<figcaption><span class="kind">参考图</span>神像变化前的闭目表情，供制作平静面层时参考。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="earshot-sfx-overhaul-and-combat-cues">
+	<header>
+		<span class="num">07</span>
+		<div>
+			<h3>用 Earshot 重制 133 条音效，重做匕首命中声，调高整体音量并补上 4 处战斗提示</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">音效</span><span class="tag">战斗手感</span><span class="tag">功能新增</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>原来的声音来源不一，一些关键动作没有声音。第一版重制后，冲刺刺中怪物听起来像金属相撞，部分音效还容易被约 −16 dB RMS 的背景音乐盖住。</p><p>反击冲刺成功、连续冲刺击杀、Boss 对峙时按对或按错，都缺少单独的声音。</p></div>
+		<div><h4>改动</h4><p>用 <code>Leonxlnx/earshot</code> 生成声音，打成 5 个音色库和 5 个可无缝循环的独立文件，统一用 48 kHz 立体声 OGG。<code>ReplicatedStorage.Modules.Sfx</code> 只预加载这 10 个资源。同一种声音随机选取时，连续两次不会选中同一条。切片尾部留 40 毫秒余量，再用 <code>PlaybackRegion</code> 限制播放范围，避免串到下一条。</p><p><strong>匕首命中</strong>。把第 2 个音色库里的 <code>NormalImpact</code> 3 条、<code>HitImpact</code> 3 条和 <code>KillImpact</code> 1 条全部换成匕首刺入或切入肉体的声音。</p><p><strong>新增 10 处声音</strong>。普通和大额 Mana、领取任务奖励、锁定弱点、连击升档、击中假人分别使用 <code>ManaPop</code>、<code>ManaPopBig</code>、<code>QuestClaim</code>、<code>WeakPointLock</code>、<code>ComboTier</code>、<code>DummyHit</code>。另有 4 处用于战斗，见下表。</p><p>按 5 份清单里实测的响度（LUFS）分档重算全部 133 条音量。原来漏分组的 12 个模板补入 <code>SoundService.SfxGroup</code>。把 <code>Sfx.Play</code> 的调用倍率限制在 4.0 以内，降低削波风险。另在调用处校正了 <code>Open_Crate = 1.40</code>、<code>Boss_Death = 0.91</code> 和 <code>Boss_Explode = 1.17</code>。</p><p>切回旧版时保留完整资源地址，修掉了 <code>rbxasset://</code> 地址被截断的问题。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>Open Cloud 显示 <strong>10/10</strong> 个音频资源均已通过审核（Approved）。试玩读到新版 Bank 2 时长 <strong>40.758 秒</strong>，共 32 条。</li><li>重做的 7 条命中声，CLAP 的金属项得分在 −0.18 到 −0.13 之间，AST 排名前 10 的标签里没有金属声。</li><li>试玩检查了 <strong>131/131</strong> 个非背景音乐模板，全部归入 <code>SfxGroup</code>。抽测的 <strong>10/10</strong> 个切片都能播出，1 秒后没有残留副本。用 <code>SetPass</code> 来回切换新旧版本，<strong>133/133</strong> 条通过。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>声音分类和音量读数只能说明一部分效果。还要用真实手机扬声器多玩几轮，听连续战斗时的命中声、提示声和背景音乐能否听清。</li></ul>
+	<div class="tablewrap"><table><caption>四处新增战斗提示</caption><thead><tr><th scope="col">声音</th><th scope="col">触发位置</th><th scope="col">何时播放</th></tr></thead><tbody><tr><td><code>CounterDash</code></td><td><code>MultiHitController.PlayDodgeCounter</code></td><td>成功反击冲刺</td></tr><tr><td><code>ChainKill</code></td><td><code>DashController.RunChainHops</code></td><td>连杀每跳升调 8%，最高 1.48 倍</td></tr><tr><td><code>StandoffSuccess</code></td><td><code>BossStandoffController</code></td><td>对峙输入成功</td></tr><tr><td><code>StandoffFail</code></td><td><code>BossStandoffController</code></td><td>超时、BossAttack、End 三条失败路径，同一次失败只播一次</td></tr></tbody></table></div>
+<div class="tablewrap"><table><caption>133 条音效的混音分档</caption><thead><tr><th scope="col">档位</th><th scope="col">声音</th><th scope="col">目标响度（LUFS）</th><th scope="col">条数</th><th scope="col">音量范围</th><th scope="col">中位数</th></tr></thead><tbody><tr><td>1</td><td>核心重击、大招、Boss、大奖励、<code>StandoffSuccess</code></td><td>−10.0</td><td>21</td><td>0.91–2.16</td><td>1.82</td></tr><tr><td>2</td><td>战斗命中、反击、连杀、冲刺、怪物、障碍、经济</td><td>−11.2，双层冲刺叠加时为 −13.5</td><td>67</td><td>1.08–2.23</td><td>1.62</td></tr><tr><td>3</td><td>界面交互、拾取、弱点锁定、连击段位</td><td>−12.8</td><td>26</td><td>1.47–2.42</td><td>2.17</td></tr><tr><td>4</td><td>高频提示和脚步</td><td><code>UI.Hover</code> −16.5，<code>ManaPop</code> −15.5，<code>Steps.*</code> −15.2</td><td>14</td><td>1.63–1.78</td><td>1.74</td></tr><tr><td>5</td><td>无缝循环</td><td><code>BG.Bloodmoon</code> −15.5，其余 4 条 −14.0</td><td>5</td><td>1.58–2.23</td><td>1.78</td></tr></tbody></table></div>
+<div class="tablewrap"><table><caption>已上传并通过审核的 10 个音频资产（Approved）</caption><thead><tr><th scope="col">资源</th><th scope="col">内容</th><th scope="col">条数</th><th scope="col">时长（秒）</th><th scope="col">资产 ID</th></tr></thead><tbody><tr><td>Bank 1</td><td>界面与经济</td><td>34</td><td>43.023</td><td>100031099576251</td></tr><tr><td>Bank 2 v2</td><td>战斗、移动、训练，含 7 条匕首命中和 4 条新战斗音效</td><td>32</td><td>40.758</td><td>91316449108605</td></tr><tr><td>Bank 3</td><td>猎人职业技能与冲刺</td><td>23</td><td>30.58</td><td>84449592815078</td></tr><tr><td>Bank 4</td><td>怪物、Boss、追逐者</td><td>19</td><td>33.65</td><td>113936036380449</td></tr><tr><td>Bank 5</td><td>脚步与关卡障碍</td><td>20</td><td>23.391</td><td>138988086026973</td></tr><tr><td>BG.Bloodmoon</td><td>无缝循环</td><td>1</td><td>12.00</td><td>70932431466655</td></tr><tr><td>Generic.SpecterLoop</td><td>无缝循环</td><td>1</td><td>8.00</td><td>71225359677096</td></tr><tr><td>Generic.Heartbeat</td><td>无缝循环</td><td>1</td><td>3.60</td><td>136631530944019</td></tr><tr><td>Generic.Drawing</td><td>无缝循环</td><td>1</td><td>3.50</td><td>110612369427729</td></tr><tr><td>Skills.BlademasterCharge</td><td>无缝循环</td><td>1</td><td>3.20</td><td>122389100798839</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="dash-camera-monster-occlusion">
+	<header>
+		<span class="num">08</span>
+		<div>
+			<h3>冲刺穿过怪物时，镜头不再被怪物身体挡住而突然拉近</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">相机</span><span class="tag">战斗体验</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>冲刺刚穿过怪物，镜头距离会从约 28 格掉到 2.7–4.4 格。怪物身体占满画面约 6 帧（0.1 秒）。</p><p><code>MonsterController</code> 原来只在模型放进场景前关一次碰撞。放进去以后，引擎又给 23 个 R6 模板的躯干打开了 <code>Torso.CanCollide</code>，镜头避障（<code>PopperCam</code>）因此把镜头往前推了 23.33 格。</p></div>
+		<div><h4>修复</h4><p>现在放进场景前先设 <code>Humanoid.EvaluateStateMachine = false</code>，防止物理状态机重新打开碰撞。放进去后再把各部件的 <code>CanCollide</code> 关一次。无需每帧检查。</p><p>保留每个部件原来的 <code>CanQuery</code>，冲刺和职业技能（<code>DashController</code>、<code>ClassAbilityController</code>）仍能用射线瞄准怪物。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在编辑模式下检查全部 <strong>41 个</strong>模板（27 个 R6、14 个 R15，共 305 个部件），镜头被推近的距离降到 <strong>0 格</strong>。</li><li>试玩中让物理模拟持续运行，场上 19 只 R6 怪物可碰撞部件数为 <strong>0</strong>，动画仍在播放（<strong>19/19</strong>）。从怪物正中穿过，测到 <code>GetLargestCutoffDistance = 0.000</code>。</li></ul>
+
+
+
+</section>
+<section class="fix" id="mobile-text-audit-and-flicker-fix">
+	<header>
+		<span class="num">09</span>
+		<div>
+			<h3>手机上数字更新时不再闪大，复查了 29 个窗口的 339 处文字</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">移动端</span><span class="tag">文字</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>上一次查了 iPhone 13 尺寸下 7 个窗口的 245 处文字。扩大范围后发现，最大字号下，背包（Inventory）和图鉴（Index）的搜索框仍会溢出。</p><p>计数和倒计时每次改字，<code>TextFit</code> 会先把可见文字的 <code>MaxTextSize</code> 放到 100，等下一帧再读取。实际字号一度出现 <code>13 → 100 → 9 → 13</code>，看起来就是字突然闪大一下。</p><p>关掉再开的窗口、稍后才排好位置的控件、增删 <code>UIScale</code>、更换相机和单行改多行，也有漏算的情况。</p></div>
+		<div><h4>修复</h4><p><code>ReplicatedStorage.SystemUI.TextFit</code> 改在看不见的屏幕外副本上试字号。玩家看到的文字直接用算好的结果，单行 <code>TextBox</code> 的占位文字也参与适配。</p><p>补上共同上层控件的 <code>Visible</code>、<code>Enabled</code> 和 <code>AbsoluteSize</code> 变化，调整测量先后顺序。字号约束被其他脚本删掉时会重建。<code>StarterPlayerScripts.ResponsiveUI</code> 追踪缩放控件的增删和 <code>CurrentCamera</code> 的替换。<code>ReplicatedStorage.Modules.UITextFloor</code> 切换多行时清掉残留的最小字号。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在引擎里单独试过，同级并排的 <code>UIScale</code> 只有第一个生效，上下层嵌套才相乘。原来的 <code>chainScale</code> 算法保留。</li><li>模拟三款手机，每款跑四档字号，覆盖 StarterGui 全部 <strong>29 个窗口、339 处</strong>有效定号文字。修复前有 <strong>2 处</strong>溢出，修复后各组合均为 <strong>0</strong>。</li><li>动态计数连续更新 <strong>24 帧</strong>，字号稳定，没有闪大。试玩日志 0 报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>默认字号（Medium）下是否把小于 9 px 的字整体调大，仍按原策略处理。模拟检查的是文字能否放下，真实手机上读起来是否足够清楚还要另看。</li></ul>
+	<div class="tablewrap"><table><caption>修复后放不下的文字数（修复前为两个搜索框，未分机型列数）</caption><thead><tr><th scope="col">模拟机型</th><th scope="col">画面</th><th scope="col">Medium</th><th scope="col">Large</th><th scope="col">Larger</th><th scope="col">Largest</th></tr></thead><tbody><tr><td>Galaxy A06</td><td>800×360</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>iPhone 13</td><td>844×390</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>iPhone 17 Pro</td><td>874×402</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="tutorial-hold-copy-and-daily-defer">
+	<header>
+		<span class="num">10</span>
+		<div>
+			<h3>教程第三步改成“Click &amp; hold!”，每日奖励等职业提示结束后再弹</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">新手引导</span><span class="tag">界面交互</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>第三步等玩家按住鼠标时，短提示写的是“Hold click!”，读起来不自然。</p><p>主教程一结束，<code>TutorialActive</code> 就变成 <code>false</code>。职业小提示刚出来，每日奖励或共用 <code>DailyController.Free()</code> 的更新日志就可能盖上去。抽卡消耗碎片后，服务器每秒一次的检查还可能在 2.2 秒的展示中途取消提示。</p></div>
+		<div><h4>修复</h4><p><code>TutorialController</code> 把鼠标短提示改为 <strong>Click &amp; hold!</strong>，和“Click!”、“Click on red!”的写法一致。</p><p>职业提示即将出现时，<code>TutorialService</code> 先设好 <code>TutorialTipBusy</code>，抽卡展示期间也不会因碎片减少而取消提示。客户端的 <code>Shared.IsBusy()</code> 一直管到小提示、抽卡展示和完成横幅都结束。</p><p><code>DailyController.Free()</code> 同时查看服务器和客户端状态。等待期间延长超时时间，等提示处理完约 1 秒再弹窗。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>新短提示实测宽 <strong>94 px</strong>。编辑模式下 <strong>10 类</strong>测试全部通过，包括停留在抽卡界面 135 秒后仍能弹出每日奖励。</li><li>试玩时第 2 天的奖励可以领取（<code>DailyDay = 2</code>），职业提示进行中（<code>TutorialTipBusy = true</code>），读到 <code>Daily.Main.Visible = false</code>，每日奖励没有打断提示。</li></ul>
+
+
+
+</section>
+<section class="fix" id="early-shop-click-after-join">
+	<header>
+		<span class="num">11</span>
+		<div>
+			<h3>刚进游戏就点 Shop，商店也能打开并显示商品</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">商店界面</span><span class="tag">启动时序</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>左边的 Shop 按钮已经看得见，点下去有时没反应，有时只打开空白页。</p><p><code>HUD.LocalScript</code> 原来要等依赖加载、<code>WaitForChild</code> 返回和 <code>ShopUI</code> 注册完成才接收点击。<code>ShopController.OnStart()</code> 又等 <code>ShopMotion</code> 就绪才监听 <code>Visible</code>。如果商店已在这之前打开，就错过了构建页面的时机。</p></div>
+		<div><h4>修复</h4><p><code>StarterGui.HUD.LocalScript</code> 在第一次 <code>require</code> 或等待之前就接收点击。窗口还没注册就先记下请求，注册好立即执行。通过 <code>ShopRequest</code> 直接打开 KiBoost 也一样。</p><p><code>ShopController</code> 提前监听 <code>Visible</code> 和 <code>ShopCard</code>，启动时马上检查商店是否已经打开。页面建好后才写入缓存，<code>ShopMotion</code> 等可以稍后加载的部分单独在后台初始化。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>编辑模式下，调整启动先后顺序的 <strong>31/31</strong> 个回归用例通过。</li><li>试玩分别通过 <code>PanelRequest</code> 和 <code>ShopRequest(&quot;Open&quot;, &quot;KiBoost&quot;)</code> 打开商店，两次都能看到商品卡片。<code>PriceAudit</code> 检查 <strong>159 项，0 异常</strong>。</li></ul>
+
+
+
+</section>
+<section class="fix" id="tutorial-yellow-pad-dash-route">
+	<header>
+		<span class="num">12</span>
+		<div>
+			<h3>教程要求回到黄色平台时，即使已解锁第 2 关，冲刺也会落在平台上</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">新手引导</span><span class="tag">冲刺移动</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>清完怪后，教程让玩家站上黄色平台返回基地，这时 <code>TutorialStage</code> 已清空。如果解锁了第 2 关，<code>DashController.ExitDestination</code> 会先选 <code>Zone2.EntranceLanding</code>。有时还会受 <code>burstOn</code> 到期或下一关的目标锁定影响。</p></div>
+		<div><h4>修复</h4><p><code>TutorialService</code> 在这一步单独设置 <code>TutorialReturnPad = true</code>。回基地、开始假人训练、跳过或完成教程、重置、重玩、重生、离场都会清掉这个标记。</p><p>只有这一步，<code>DashController</code> 把鼠标、触屏、手柄和提前缓存的点击都优先送到第 1 关的黄色平台。下一关是否解锁、<code>burstOn</code> 是否过期、140 格距离限制，以及怪物或宝箱锁定都不会改变落点。落地后不会滑走，普通游玩仍按原规则选目标。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>单独测试 <strong>220 组</strong>冲刺路线选择，全部通过。再按实际平台的位置和形状模拟 <strong>12 组</strong>落点，全部通过。</li></ul>
+
+
+
+</section>
+<section class="fix" id="backup-cleanup-and-draft-commit">
+	<header>
+		<span class="num">13</span>
+		<div>
+			<h3>清理 57 处历史备份（131,940 个实例），提交全部 12 份脚本草稿</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">工程维护</span><span class="tag">资源清理</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p><code>ServerStorage</code> 和 <code>Teams</code> 里留下了多批旧界面、特效和脚本备份，合计超过 13 万个实例。打开工程要加载这些副本，搜索时也很难分清哪份还在使用。</p><p>另有 12 份改动还在 Studio 编辑器的草稿里，尚未写回脚本。</p></div>
+		<div><h4>清理与保存</h4><p>检查了 640 个脚本和 260,831 个实例的引用，确认运行时没有用到这批备份。分 6 批删除 <strong>57 个备份根对象，共 131,940 个实例</strong>。每处理 200 个实例就暂停一次，让主线程处理其他工作。</p><p>其中 56 项在 <code>ServerStorage</code> 下，包括 <code>*Backup*</code>、<code>*_old*</code>、<code>PausedWork_*</code> 和 <code>PublishStage_*</code>，另 1 项是 <code>Teams.ShopUI</code>。</p><p>保留了全部 36 项仍用于运行或制作的资产，包括 <code>EndlessSource</code>、<code>PityBackfill</code>、<code>ImportedHalloween</code>、<code>MoonAnimator2Saves</code>、<code>SystemUIBuilders</code> 和 <code>SyncMenuLayouts</code> 引用的 <code>ServerStorage.Folder</code>。</p><p>12 份草稿逐一编译通过后，全部提交到 <code>Script.Source</code>，保存为 Team Create 云端版本 <strong>v552</strong>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>640/640</strong> 个脚本编译通过，未提交草稿 <strong>0 份</strong>，没有残留测试标记。</li><li>启动试玩时，<code>EndlessService</code> 正常加载 99 块赛道、6,109 个部件。<code>ShopService</code>、<code>MonsterService</code>、<code>TutorialService</code> 和 <code>Sfx</code> 都正常启动，日志 0 报错。</li></ul>
+
+	<div class="tablewrap"><table><caption>清理前后对比（脚本编译通过 640/640）</caption><thead><tr><th scope="col">检查项目</th><th scope="col">清理前</th><th scope="col">清理后</th></tr></thead><tbody><tr><td>本次清理的备份根对象</td><td>57</td><td>0</td></tr><tr><td>两处存储位置的备份实例总数</td><td>131,940</td><td>0</td></tr><tr><td>ServerStorage 后代</td><td>257,215</td><td>128,787</td></tr><tr><td>未提交的脚本草稿</td><td>12</td><td>0</td></tr><tr><td>保留的运行和制作资产</td><td>36</td><td>36</td></tr></tbody></table></div>
+
+</section>
+<section class="fix" id="twilight-skybox-and-global-lighting">
+	<header>
+		<span class="num">14</span>
+		<div>
+			<h3>重绘二次元暗幻想暮光天空盒，调整大厅和峡谷的全局光照</h3>
+			<p class="tags"><span class="tag">已保存 · v552</span><span class="tag">场景美术</span><span class="tag">天空盒与光照</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>原来的天空是阴天的蓝白云。大厅里有灰蓝金属、金色灯带和紫蓝传送门，峡谷里有暖橙色火盆，两处都很难从天空看出场景里的冷暖变化。</p><p>环境光偏灰，金属表面没有环境反光。雾色发白，颜色校正也没有实际效果，大厅里的金色边缘显得平，峡谷暗处的层次不清楚。</p></div>
+		<div><h4>改动</h4><p>重绘了一张 <strong>360° 暮光全景</strong>。深靛色星空下是青紫色的魔力裂隙，低处的夕阳照亮积云边缘，向下过渡到靛蓝色雾层。先接好全景左右两边、平滑两极，再投影成 6 张 1024×1024 的 PNG 贴图。</p><p>六张图都通过了 Roblox 审核，已用于 <code>Lighting.__WORLDFX</code>、<code>Assets.Skies.Default</code>、<code>World1</code> 和 <code>World2</code>。<code>SkyDirector</code> 仍可切换到 <code>Bloodmoon</code>、<code>Purple</code>、<code>World4</code> 和 <code>World5</code> 等天空。</p><p>调整时间和纬度，让引擎里的太阳对准画中的夕阳。环境光改为偏蓝的冷光，恢复金属反光。雾层从淡紫蓝逐渐过渡到深靛色，同时控制泛光和太阳光束的强度，避免高光盖住怪物轮廓。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>逐像素比对立方体的 <strong>12 条接缝</strong>，两侧一致。检查 4 个高空斜角和天顶、天底的截图，都没有看到接缝或拉伸。引擎太阳与手绘夕阳的方向向量点积为 <strong>0.99999607</strong>。</li><li>对照大厅和第 1 关改动前后的画面，大厅的金色灯带能映在金属表面，峡谷里能分清火盆暖光和靛蓝阴影，极光下的怪物轮廓也更清楚。</li><li>试玩读到 <code>Sky = __WORLDFX</code>、<code>ClockTime = 8.05</code>、<code>Spec = 0.64</code>，日志 0 报错。</li></ul>
+
+	<div class="tablewrap"><table><caption>环境光与后处理对比</caption><thead><tr><th scope="col">项目</th><th scope="col">调整前</th><th scope="col">v552</th></tr></thead><tbody><tr><td>天空</td><td>阴天蓝白云</td><td>深靛星空、青紫极光和金边暮光云</td></tr><tr><td><code>Ambient</code></td><td>(157,157,157)</td><td>(145,164,222)</td></tr><tr><td><code>OutdoorAmbient</code></td><td>(70,70,70)</td><td>(165,186,238)</td></tr><tr><td><code>EnvironmentSpecularScale</code></td><td>0</td><td>0.64</td></tr><tr><td><code>Atmosphere</code></td><td>雾色发白</td><td>淡紫蓝雾、深靛衰减，Density 0.27、Glare 0.25、Haze 1.46</td></tr><tr><td><code>ColorCorrection</code></td><td>没有可见效果</td><td>Contrast 0.08、Saturation 0.11</td></tr></tbody></table></div>
+<div class="tablewrap"><table><caption>v552 的太阳方向、亮度和高光设置</caption><thead><tr><th scope="col">项目</th><th scope="col">参数</th></tr></thead><tbody><tr><td>太阳位置</td><td><code>ClockTime = 8.05</code>，<code>GeographicLatitude = -24</code></td></tr><tr><td>亮度和曝光</td><td><code>Brightness = 2.55</code>，<code>ExposureCompensation = 0.13</code></td></tr><tr><td>环境漫反射</td><td><code>EnvironmentDiffuseScale = 0.80</code></td></tr><tr><td><code>Bloom</code></td><td>Intensity 0.46，Threshold 1.30</td></tr><tr><td><code>SunRays</code></td><td>Intensity 0.025</td></tr></tbody></table></div>
+<div class="tablewrap"><table><caption>天空盒六面贴图（均已通过审核）</caption><thead><tr><th scope="col">贴图面</th><th scope="col">资产 ID</th></tr></thead><tbody><tr><td>Bk（后）</td><td>108565607069263</td></tr><tr><td>Dn（下）</td><td>113596813414993</td></tr><tr><td>Ft（前）</td><td>103320469959640</td></tr><tr><td>Lf（左）</td><td>110454388477029</td></tr><tr><td>Rt（右）</td><td>71689167311968</td></tr><tr><td>Up（上）</td><td>84740636281267</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
+	<a href="media/2026-12-17/sky-final-lobby.jpg" data-zoom><img loading="lazy" src="media/2026-12-17/sky-final-lobby.jpg" alt="猎人协会大厅。暮光映在灰蓝色金属上，金色灯带的反光更明显。"></a>
+	<figcaption><span class="kind">重制后</span>猎人协会大厅。暮光映在灰蓝色金属上，金色灯带的反光更明显。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-17/sky-final-stage1.jpg" data-zoom><img loading="lazy" src="media/2026-12-17/sky-final-stage1.jpg" alt="第 1 关 Goblin Burrow。暖橙色火盆照亮峡谷，远处是冷靛色阴影和金边暮光云。"></a>
+	<figcaption><span class="kind">重制后</span>第 1 关 Goblin Burrow。暖橙色火盆照亮峡谷，远处是冷靛色阴影和金边暮光云。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-17/sky-stage-rift-aurora.jpg" data-zoom><img loading="lazy" src="media/2026-12-17/sky-stage-rift-aurora.jpg" alt="从峡谷裂隙向上看，青紫色魔力极光横跨夕阳照亮的云层。"></a>
+	<figcaption><span class="kind">重制后</span>从峡谷裂隙向上看，青紫色魔力极光横跨夕阳照亮的云层。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-17/sky-zenith.jpg" data-zoom><img loading="lazy" src="media/2026-12-17/sky-zenith.jpg" alt="仰望天顶，星空和青紫极光延伸到四周的云冠，没有看到极点拉伸或接缝。"></a>
+	<figcaption><span class="kind">重制后</span>仰望天顶，星空和青紫极光延伸到四周的云冠，没有看到极点拉伸或接缝。</figcaption>
+</figure></div>
+</section>
+</section>
+<section class="day-group" id="day-2026-12-16">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-16">2026-12-16</time> 八批线上发布记录<span class="cnt">25 项</span></h2>
+		<p>从 12 月 16 日 19:56 到次日 11:45，共发布八批。包括追逐怪物的动作、商店和新手教程、手机大字号适配、冲刺提速等改动。最后一项记录每批发布前的整体检查。</p>
+		<details><summary>各批发布时间与验证说明</summary><p>2026-12-16 晚至次日上午分八批发布到线上:19:56 第一批,21:29 第二批(标有“第二批”的 3 项),22:19 第三批(标有“第三批”的 1 项),23:40 第四批(标有“第四批”的 1 项),次日 01:32 第五批(标有“第五批”的 3 项),02:37 第六批(标有“第六批”的 1 项),05:57 第七批(标有“第七批”的 2 项),次日 11:45 第八批(标有“第八批”的 3 项)。每一项都写明了问题、改法、验证方式,以及验证时留下的截图或录屏。验证全部在 Roblox Studio 的试玩中完成,使用全新存档;没有覆盖到的情况在各项里单独列出。</p></details>
+	</header>
 <section class="fix" id="specter-legs">
 	<header>
 		<span class="num">01</span>
 		<div>
-			<h2>追逐怪物(Shadow Stalker)腿部穿进地面</h2>
+			<h3>追逐怪物(Shadow Stalker)腿部穿进地面</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">怪物表现</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>Shadow Stalker 身高约 21 studs,但游戏摆放它时把地面当成只在它中心下方约 8 studs 处。于是它每次从暗影门里站起来,腿都会伸到地面以下最多约 3 studs。</p><p>蹲伏和咆哮时小腿和脚被地面切掉(蹲伏时最深 3.3 studs,咆哮时 1.7 studs),门关上后腿还卡在平地里;屏幕左侧的后视小窗回放也有同样的问题。</p></div>
-		<div><h3>修复</h3><p>只改“画在哪里”:每一帧测量怪物盔甲在当前姿势下的最低点,把整个身体抬高到这个最低点正好离它升起的地面 0.35 studs。</p><p>抬升立即生效,回落限制在每秒 1 stud,避免上下抖动;从门里升起的过程中不介入,飞走时脚下的参考地面平滑交接给追逐所用的地面。后视小窗用同样的抬升,并重新对准镜头保证兜帽在画面内。追逐位置、速度、距离和抓捕判定都没有动。</p></div>
+		<div><h4>问题</h4><p>Shadow Stalker 身高约 21 studs,但游戏摆放它时把地面当成只在它中心下方约 8 studs 处。于是它每次从暗影门里站起来,腿都会伸到地面以下最多约 3 studs。</p><p>蹲伏和咆哮时小腿和脚被地面切掉(蹲伏时最深 3.3 studs,咆哮时 1.7 studs),门关上后腿还卡在平地里;屏幕左侧的后视小窗回放也有同样的问题。</p></div>
+		<div><h4>修复</h4><p>只改“画在哪里”:每一帧测量怪物盔甲在当前姿势下的最低点,把整个身体抬高到这个最低点正好离它升起的地面 0.35 studs。</p><p>抬升立即生效,回落限制在每秒 1 stud,避免上下抖动;从门里升起的过程中不介入,飞走时脚下的参考地面平滑交接给追逐所用的地面。后视小窗用同样的抬升,并重新对准镜头保证兜帽在画面内。追逐位置、速度、距离和抓捕判定都没有动。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>在真实模型上逐帧读取“盔甲最低点 − 地面高度”:修复前蹲伏 −3.3、咆哮 −1.7 studs,修复后各阶段稳定在 <strong>+0.35</strong> studs(三种升起时长离线计算为 0.350 / 0.347 / 0.350)。</li><li><strong>发布候选</strong>上全新存档的首次追逐重新读数(共 112 帧):咆哮 0.350、俯冲 0.350、停在门口 0.350、追逐 0.350、抓捕 0.350 studs,全程最小值 0.350。</li><li><strong>发布候选</strong>上重新录屏(见“动画重做”一项的第一段录屏):停在门口的 1.3–3.1 秒里双腿和靴子完整露在传送门圆盘和地面之上(下图取自 1.93 秒)。</li><li>追逐时间线与验收时一致:约 2.7 秒开始追逐,约 8.1 秒抓到玩家;日志没有任何游戏脚本的错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>金色(Golden)变体揭示瞬间的镜头抖动会让离地间隙在单帧降到 0.21 studs(仍在地面以上),推近镜头有两帧会裁掉部分头部;这是原有的揭示镜头设计,本次未改。</li><li>跑道上的追逐和抓捕画面里,怪物下半身被玩家所在平台的边缘挡住,画面无法判断离地间隙,这一段以读数为准。</li><li>另一种独立测量(从模型向下打射线)在追逐阶段出现过 1 个异常读数,判断是射线打到了头顶的场景物体,没有来得及复核;按地面高度计算的读数全程正常。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>金色(Golden)变体揭示瞬间的镜头抖动会让离地间隙在单帧降到 0.21 studs(仍在地面以上),推近镜头有两帧会裁掉部分头部;这是原有的揭示镜头设计,本次未改。</li><li>跑道上的追逐和抓捕画面里,怪物下半身被玩家所在平台的边缘挡住,画面无法判断离地间隙,这一段以读数为准。</li><li>另一种独立测量(从模型向下打射线)在追逐阶段出现过 1 个异常读数,判断是射线打到了头顶的场景物体,没有来得及复核;按地面高度计算的读数全程正常。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/specter/candidate-legs-above-gate.jpg" data-zoom><img loading="lazy" src="media/specter/candidate-legs-above-gate.jpg" alt="升起后停在门口(录屏 1.93 秒):双腿和靴子站在传送门圆盘之上,没有插进地面。"></a>
 	<figcaption><span class="kind">发布候选</span>升起后停在门口(录屏 1.93 秒):双腿和靴子站在传送门圆盘之上,没有插进地面。</figcaption>
 </figure>
@@ -118,19 +430,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">02</span>
 		<div>
-			<h2>追逐怪物(Shadow Stalker)动画重做</h2>
+			<h3>追逐怪物(Shadow Stalker)动画重做</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">怪物表现</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>原来的 Shadow Stalker 是几个僵硬姿势之间的切换和混合:一个左右对称的 T 字形咆哮,然后突然跳进追逐状态;等待时整个定住不动。</p></div>
-		<div><h3>修复</h3><p>现在每个肢体独立运动、带重量感:先伸爪抓地,分三次把自己从门里拽出来,蜷身、弓背、扬臂、仰头咆哮,再后仰蓄力扑进追逐。</p><p>追逐中双臂交替向前扒,躯干反向扭转,双腿像尾巴一样拖在后面,头始终锁定玩家;距离越近,节奏越快、幅度越大,贴近时约每秒挥一次爪。等待时悬浮、呼吸、转移重心。抓到玩家时双爪前击。Golden 和 Lucky 变体在变色揭示前弓身、揭示瞬间张开双臂。后视小窗使用同一套动画。</p><p>追逐速度、时间点和抓捕判定不变(新玩家首次约 8.1 秒被抓,普通一次约 6.9 秒)。</p></div>
+		<div><h4>问题</h4><p>原来的 Shadow Stalker 是几个僵硬姿势之间的切换和混合:一个左右对称的 T 字形咆哮,然后突然跳进追逐状态;等待时整个定住不动。</p></div>
+		<div><h4>修复</h4><p>现在每个肢体独立运动、带重量感:先伸爪抓地,分三次把自己从门里拽出来,蜷身、弓背、扬臂、仰头咆哮,再后仰蓄力扑进追逐。</p><p>追逐中双臂交替向前扒,躯干反向扭转,双腿像尾巴一样拖在后面,头始终锁定玩家;距离越近,节奏越快、幅度越大,贴近时约每秒挥一次爪。等待时悬浮、呼吸、转移重心。抓到玩家时双爪前击。Golden 和 Lucky 变体在变色揭示前弓身、揭示瞬间张开双臂。后视小窗使用同一套动画。</p><p>追逐速度、时间点和抓捕判定不变(新玩家首次约 8.1 秒被抓,普通一次约 6.9 秒)。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>上全新存档的首次追逐录屏(第一段):0.7 秒从传送门升起,1.1 秒张臂咆哮,1.3–1.7 秒俯身,随后站定、转身伸爪开始追逐;切回玩家视角后,怪物从跑道尽头逼近,约 8.1 秒扑上抓到玩家。</li><li>这段录屏为了看清追逐,测试脚本在过场结束后把镜头转向了身后;真实玩家首次追逐时面朝前方,只会在最后看到扑上来的爪子。</li><li>旧动作里单帧最大转角 72°,现在为 19°;每帧开销约 0.1 毫秒。</li><li>新玩家追逐速度实测 27.6 studs/s,首次约 8.1 秒被抓,与改动前的设计值一致;日志没有任何游戏脚本的错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>Lucky 变体没有单独实测;普通追逐速度(46 studs/s)下的抓捕时间来自计算,没有单独录屏。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>Lucky 变体没有单独实测;普通追逐速度(46 studs/s)下的抓捕时间来自计算,没有单独录屏。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/specter/candidate-first-run-poster.jpg" src="media/specter/candidate-first-run.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:首次追逐全程——升起、咆哮、追逐、抓捕(8 秒,截到角色重生之前)。 <a class="dl" href="media/specter/candidate-first-run.mp4" download>下载 MP4(0.8 MB)</a></figcaption>
 </figure>
@@ -155,19 +467,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">03</span>
 		<div>
-			<h2>主界面 Index 入口按钮偶尔点不开</h2>
+			<h3>主界面 Index 入口按钮偶尔点不开</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">界面交互</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>部分玩家发现主界面的 Index 按钮有时点了没有反应。通常出现在第一次重生之后,例如跳过新手教程后第一次死亡。</p><p>原因:Index 是游戏里唯一一个设置成“每次重生都销毁重建”的窗口。主界面在进入游戏时把按钮连到第一份窗口上,之后窗口被换掉也不知道,于是按钮一直在“打开”一个已经不存在的窗口。</p></div>
-		<div><h3>修复</h3><p>两层修复:Index 窗口现在和其他窗口一样在重生后保留;主界面还会监视窗口被替换、移除或新增的情况,自动把按钮重新连到新窗口上,并且不再相信一个自称已打开但实际不在屏幕上的窗口。</p><p>同时排查了其他入口按钮,顺带修了两个同类隐患:首领对峙过场中死亡或重生,不会再让界面一直隐藏;已经彻底关闭的窗口现在会如实报告自己是关闭状态。</p></div>
+		<div><h4>问题</h4><p>部分玩家发现主界面的 Index 按钮有时点了没有反应。通常出现在第一次重生之后,例如跳过新手教程后第一次死亡。</p><p>原因:Index 是游戏里唯一一个设置成“每次重生都销毁重建”的窗口。主界面在进入游戏时把按钮连到第一份窗口上,之后窗口被换掉也不知道,于是按钮一直在“打开”一个已经不存在的窗口。</p></div>
+		<div><h4>修复</h4><p>两层修复:Index 窗口现在和其他窗口一样在重生后保留;主界面还会监视窗口被替换、移除或新增的情况,自动把按钮重新连到新窗口上,并且不再相信一个自称已打开但实际不在屏幕上的窗口。</p><p>同时排查了其他入口按钮,顺带修了两个同类隐患:首领对峙过场中死亡或重生,不会再让界面一直隐藏;已经彻底关闭的窗口现在会如实报告自己是关闭状态。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>修复前,在原版本上按“跳过教程 → 死亡并重生 → 点击 Index”复现:窗口没有打开(见截图与当时的读数)。</li><li>修复后同样步骤:窗口打开;并且在“让引擎照旧把窗口整个换掉”的最严格情况下,新窗口依然能被按钮打开。</li><li><strong>发布候选</strong>上重新走了一遍(全新存档,见录屏):跳过新手教程 → 角色死亡并重生 → 关闭 Daily 窗口 → 点击 Index,窗口打开(读数 <code>Index.Main.Visible = true</code>,主界面登记为“已打开”)。</li><li>同一次试玩里接着点击 Shop、Inventory:各自正常打开,前一个窗口自动关闭。</li><li>这次试玩客户端和服务器日志均为 0 个错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>没有在线上服务器和真实手机上测试。</li><li>同一条反馈后来查出第二个原因(自动弹出的每日奖励把刚打开的窗口顶掉),在第四批修复,见“自动弹出的每日奖励,不再顶掉玩家刚打开的窗口”。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>没有在线上服务器和真实手机上测试。</li><li>同一条反馈后来查出第二个原因(自动弹出的每日奖励把刚打开的窗口顶掉),在第四批修复,见“自动弹出的每日奖励,不再顶掉玩家刚打开的窗口”。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/index-button/candidate-respawn-index-opens-poster.jpg" src="media/index-button/candidate-respawn-index-opens.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:跳过教程并重生之后,关闭 Daily 窗口,点击左侧 Index 按钮,窗口打开。 <a class="dl" href="media/index-button/candidate-respawn-index-opens.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
 </figure>
@@ -188,19 +500,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">04</span>
 		<div>
-			<h2>新手引导“Equip best”一步点了没反应、引导不结束</h2>
+			<h3>新手引导“Equip best”一步点了没反应、引导不结束</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">新手引导</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>新手引导的“Equip best”一步,原本在等玩家从 Equip Best 按钮弹出的小菜单里选一项。后来 Equip Best 改成了一键直接穿上最好的装备,那个菜单不再出现,引导也就永远等不到。</p><p>而新装备本来就会自动穿上,所以这一下点击往往在画面上没有任何变化,引导就停在那里。</p></div>
-		<div><h3>修复</h3><p>现在只要按下 Equip Best 按钮本身就算完成这一步,不论装备有没有变化:引导显示“All set!”并关闭背包。从小菜单里选一项仍然有效。</p><p>改动只有三处,共 28 行,限定在这一步的判定里;其他阶段按这个按钮不会结束任何东西。</p></div>
+		<div><h4>问题</h4><p>新手引导的“Equip best”一步,原本在等玩家从 Equip Best 按钮弹出的小菜单里选一项。后来 Equip Best 改成了一键直接穿上最好的装备,那个菜单不再出现,引导也就永远等不到。</p><p>而新装备本来就会自动穿上,所以这一下点击往往在画面上没有任何变化,引导就停在那里。</p></div>
+		<div><h4>修复</h4><p>现在只要按下 Equip Best 按钮本身就算完成这一步,不论装备有没有变化:引导显示“All set!”并关闭背包。从小菜单里选一项仍然有效。</p><p>改动只有三处,共 28 行,限定在这一步的判定里;其他阶段按这个按钮不会结束任何东西。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>上用全新存档走完整流程(见录屏):片头结束后跳过战斗教程 → 拿到 10 颗召唤石 → 十连召唤 → 引导提示“Wear your new equipment” → 打开背包,提示圈落在 Equip best 按钮上。</li><li>此时新装备已经自动穿上(界面显示“5 of 5 worn”),也就是原来必定卡住的情况:按下 Equip best 前后穿戴的装备完全相同。</li><li>按下按钮后:提示卡显示“All set!”,提示圈和四块遮罩全部隐藏,背包关闭,引导结束;服务器恰好收到 1 次“装备完成”。</li><li>再次打开背包并再按一次 Equip best:没有任何新的引导事件,按钮照常工作,服务器的“装备完成”计数仍为 1。</li><li>这次试玩客户端和服务器日志均为 0 个错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>只在 Studio 桌面端用模拟点击测试,没有在手机和线上服务器上测试。</li><li>从小菜单里选一项的旧完成方式没有在发布候选上重测。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>只在 Studio 桌面端用模拟点击测试,没有在手机和线上服务器上测试。</li><li>从小菜单里选一项的旧完成方式没有在发布候选上重测。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/equip-best/candidate-press-ends-step-poster.jpg" src="media/equip-best/candidate-press-ends-step.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:打开背包后提示圈落在 Equip best 上(中间约 10 秒是测试工具的等待),按下后显示“All set!”并关闭背包。 <a class="dl" href="media/equip-best/candidate-press-ends-step.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
 </figure>
@@ -217,19 +529,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">05</span>
 		<div>
-			<h2>商店界面增加动效</h2>
+			<h3>商店界面增加动效</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">商店</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>商店界面完全静态:打开、切换标签、浏览卡片时都没有任何动态反馈,高价值卡片也没有吸引视线的表现。</p></div>
-		<div><h3>修复</h3><p>新增一个独立的商店动效模块,不改动商店原有的任何界面对象:打开时卡片依次弹入;切换标签时标签闪光;卡片表面周期性扫光;奖励小图标的高光掠过;卡片主图背后有一圈向外扩散的光环。</p><p>光环按卡片底色自动选择明暗(橙、红、紫底用亮环加暗边,金色底用暗环加亮边),保证四种底色上都看得清。</p><p>手机上只保留扫光以控制开销;低画质和系统“减少动态效果”设置下自动降级或关闭;关闭商店时全部清理。模块加载失败时商店照常工作。</p></div>
+		<div><h4>问题</h4><p>商店界面完全静态:打开、切换标签、浏览卡片时都没有任何动态反馈,高价值卡片也没有吸引视线的表现。</p></div>
+		<div><h4>修复</h4><p>新增一个独立的商店动效模块,不改动商店原有的任何界面对象:打开时卡片依次弹入;切换标签时标签闪光;卡片表面周期性扫光;奖励小图标的高光掠过;卡片主图背后有一圈向外扩散的光环。</p><p>光环按卡片底色自动选择明暗(橙、红、紫底用亮环加暗边,金色底用暗环加亮边),保证四种底色上都看得清。</p><p>手机上只保留扫光以控制开销;低画质和系统“减少动态效果”设置下自动降级或关闭;关闭商店时全部清理。模块加载失败时商店照常工作。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>上全新存档、桌面端、正常速度录了一段完整浏览(见第一段录屏):约 1.4 秒窗口弹入、卡片主图依次弹出;约 4.9 / 7.9 / 10.9 秒切换三个标签各闪光一次;停在礼包页后,扫光在紫、橙、红、金四张卡片上各出现一次(约 12.2 / 16.4 / 20.0 / 23.9 秒),光环出现在橙色(14.6 秒)、红色(19.9 秒)、金色(22.3 秒)卡片上,奖励小图标高光一次(18.4 秒)。</li><li>同一次试玩里读取模块计数:关闭商店后延时、补间、创建的对象都回到 0,连接数回到打开前的基线;整段试玩动效脚本总耗时 16.7 毫秒;日志 0 个错误。</li><li>光环在正常速度录屏(每秒 10 帧取样)里的可见帧数:金色 5 帧、橙色 5 帧、红色 6 帧、紫色 4 帧;标题、标签、图标和按钮区域的像素在光环播放期间没有变化。</li><li>桌面端开启与关闭动效的同一段操作录屏对比;手机模拟下只出现扫光。</li><li>常驻开销每帧约 0.0028 毫秒;16 次光环播放合计 8.06 毫秒。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>扫光在金色和橙色卡片上偏弱(只有标题条约三成区域明显变亮),已在第五批调整,见“商店扫光在浅色卡片上不再偏弱”。</li><li>发布候选的这段录屏里,红色卡片上的那一次光环是用测试开关手动触发的(当时自动轮播只轮到过橙色),橙色和金色两次是自动出现的;紫色卡片在这段录屏里没有轮到。</li><li>录屏约每秒 10 帧,持续 0.3 秒左右的小图标高光只能录到一两帧。没有在真实手机上测试。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>扫光在金色和橙色卡片上偏弱(只有标题条约三成区域明显变亮),已在第五批调整,见“商店扫光在浅色卡片上不再偏弱”。</li><li>发布候选的这段录屏里,红色卡片上的那一次光环是用测试开关手动触发的(当时自动轮播只轮到过橙色),橙色和金色两次是自动出现的;紫色卡片在这段录屏里没有轮到。</li><li>录屏约每秒 10 帧,持续 0.3 秒左右的小图标高光只能录到一两帧。没有在真实手机上测试。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/shop/candidate-tour-poster.jpg" src="media/shop/candidate-tour.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选,桌面端正常速度:打开商店、切换 Passes / Boosts / Packs 三个标签,然后停在礼包页看扫光和光环。 <a class="dl" href="media/shop/candidate-tour.mp4" download>下载 MP4(0.9 MB)</a></figcaption>
 </figure>
@@ -270,19 +582,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">06</span>
 		<div>
-			<h2>移动端调大系统字号后界面文字溢出、重叠</h2>
+			<h3>移动端调大系统字号后界面文字溢出、重叠</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">移动端</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>Roblox 设置里的“文字大小”(Large / Larger / Largest)会给每个固定字号的文字加上固定的屏幕像素:Large +4、Larger +10、Largest +14 像素字高,与界面缩放无关。</p><p>手机上界面整体缩小到约 0.62 倍,文字框跟着缩小,加出来的像素却不缩:一个 13 像素的说明文字在默认字号下是 8 像素,在 Larger 下变成 18 像素,而它的框只有 9 像素高。结果是按钮说明、任务卡、提示条等大量文字溢出、被裁切或互相重叠。</p></div>
-		<div><h3>修复</h3><p>新增一个文字适配模块:只在玩家调大了文字大小时工作,逐个检查界面里的文字,只给放不下的那些加一个上限,让它在自己的框里尽量大,但绝不小于默认字号下的大小;有空间的文字照常变大。</p><p>默认字号(绝大多数玩家)下它什么都不做:不创建任何对象、不改任何属性,界面与修复前完全相同。切回默认字号时所有上限都会被撤掉。</p></div>
+		<div><h4>问题</h4><p>Roblox 设置里的“文字大小”(Large / Larger / Largest)会给每个固定字号的文字加上固定的屏幕像素:Large +4、Larger +10、Largest +14 像素字高,与界面缩放无关。</p><p>手机上界面整体缩小到约 0.62 倍,文字框跟着缩小,加出来的像素却不缩:一个 13 像素的说明文字在默认字号下是 8 像素,在 Larger 下变成 18 像素,而它的框只有 9 像素高。结果是按钮说明、任务卡、提示条等大量文字溢出、被裁切或互相重叠。</p></div>
+		<div><h4>修复</h4><p>新增一个文字适配模块:只在玩家调大了文字大小时工作,逐个检查界面里的文字,只给放不下的那些加一个上限,让它在自己的框里尽量大,但绝不小于默认字号下的大小;有空间的文字照常变大。</p><p>默认字号(绝大多数玩家)下它什么都不做:不创建任何对象、不改任何属性,界面与修复前完全相同。切回默认字号时所有上限都会被撤掉。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>手机模拟(785×389)、<strong>Largest</strong> 字号,大厅主界面加“Welcome back”弹窗:有问题的文字 25/32 → 1/32(剩下的 1 处是弹窗标题,修复前同样存在)。</li><li>同上,提示条“A dangerous presence has appeared”:修复前折成 2 行、超出框高,修复后 1 行放得下。</li><li>手机模拟、<strong>Larger</strong> 字号:Daily 44/55 → 9/55,Class 59/78 → 3/78,大厅 12/20 → 0/20,Inventory 39/49 → 3/49,Index 84/95 → 6/95。</li><li>所有状态下没有任何文字比默认字号时更小;没有发现新的裁切或重叠。</li><li>默认字号下模块读数:未激活、跟踪 0 个文字、耗时 0;从 Largest 切回默认后恢复未激活,残留对象 0 个。</li><li>开启开销:Largest 下首次适配共 108 毫秒,最差单帧 4.2 毫秒。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>Daily 窗口里仍被裁切的奖励说明,以及 Summon、Rebirth、Merge 面板在 Largest 字号下的逐个检查,已在第二批完成,见“大字号下多行文字被截掉一行”。</li><li>1920×1080 默认字号的逐像素对比、其他机型分辨率、真实手机都没有测试。</li><li>世界里的悬浮文字(头顶牌子等)同样会被系统字号放大,不在本次修复范围内。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>Daily 窗口里仍被裁切的奖励说明,以及 Summon、Rebirth、Merge 面板在 Largest 字号下的逐个检查,已在第二批完成,见“大字号下多行文字被截掉一行”。</li><li>1920×1080 默认字号的逐像素对比、其他机型分辨率、真实手机都没有测试。</li><li>世界里的悬浮文字(头顶牌子等)同样会被系统字号放大,不在本次修复范围内。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/mobile-text/lobby-largest-before.jpg" data-zoom><img loading="lazy" src="media/mobile-text/lobby-largest-before.jpg" alt="手机模拟、Largest 字号:按钮说明、弹窗文字、任务卡、等级条文字溢出和重叠(25/32 处有问题)。"></a>
 	<figcaption><span class="kind">修复前</span>手机模拟、Largest 字号:按钮说明、弹窗文字、任务卡、等级条文字溢出和重叠(25/32 处有问题)。</figcaption>
 </figure>
@@ -311,37 +623,37 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">07</span>
 		<div>
-			<h2>音效整体替换与补全</h2>
+			<h3>音效整体替换与补全</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">音效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>多个高频音效存在明显问题:冲刺音效起音慢、带削波;最常听到的命中音只有一个带削波的样本;破防音长达 2.1 秒且严重削波;窗口开关音几乎听不见;有些事件根本没有声音(弱点冲刺、落地、喝药、连击、追逐怪物的动作)。</p><p>音量也不统一:过场音效是整个音效库里最响的,脚步类音效之间相差 16 dB。</p></div>
-		<div><h3>修复</h3><p>从 Roblox 免费音效库中重新挑选并替换问题音效,补上缺失的事件,并统一音量。每个改动都是一条可单独开关的配置,可逐条或整体还原为原来的声音。</p><p>追逐怪物新增一整套音效:升起时的抓地、拖拽、咆哮、俯冲,追逐中的挥爪,抓到玩家的重击,以及 Golden / Lucky 变体揭示时的重击;每次升起只咆哮一次。</p></div>
+		<div><h4>问题</h4><p>多个高频音效存在明显问题:冲刺音效起音慢、带削波;最常听到的命中音只有一个带削波的样本;破防音长达 2.1 秒且严重削波;窗口开关音几乎听不见;有些事件根本没有声音(弱点冲刺、落地、喝药、连击、追逐怪物的动作)。</p><p>音量也不统一:过场音效是整个音效库里最响的,脚步类音效之间相差 16 dB。</p></div>
+		<div><h4>修复</h4><p>从 Roblox 免费音效库中重新挑选并替换问题音效,补上缺失的事件,并统一音量。每个改动都是一条可单独开关的配置,可逐条或整体还原为原来的声音。</p><p>追逐怪物新增一整套音效:升起时的抓地、拖拽、咆哮、俯冲,追逐中的挥爪,抓到玩家的重击,以及 Golden / Lucky 变体揭示时的重击;每次升起只咆哮一次。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>58 条音效配置逐条检查;124 个音效资源全部能正常加载。</li><li>两轮全新存档试玩(记录每个音效的实际播放时刻和音量):控制台 0 个错误;追逐怪物 2 次升起对应 2 次咆哮、1 次升起对应 1 次咆哮;挥爪音效每秒最多 1 次;抓捕重击与“被抓到”在同一帧触发。</li><li>打开再关闭一个窗口:开窗音 1 次、关窗音 1 次;一次关闭全部窗口只播 1 次关窗音。</li><li>所有音量数值来自对波形的离线测量(下表)。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:选音依据是资源信息和波形测量,试玩验证的是“是否在正确的时刻以正确的音量触发”。听感需要人工试听确认;游戏内附带了一个试听面板,可逐条对比新旧音效。</li><li>关卡入口“Enter”按钮的音效没有随第一批发布;已在第二批补上,见“Enter 按钮与训练假人音效”。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>事件</th><th>原来</th><th>现在</th></tr></thead><tbody><tr><td>冲刺</td><td>起音慢、带削波的 0.59 秒样本(−10.2 dB)</td><td>干净利落的 0.41 秒破风声(−16.9 dB)</td></tr><tr><td>弱点冲刺破风声</td><td>无声(资源缺失)</td><td>正常播放</td></tr><tr><td>挥剑命中(最高频)</td><td>单个带削波的样本</td><td>3 个变体轮换,带小幅音高变化,无削波</td></tr><tr><td>破防</td><td>2.1 秒,844 个削波采样</td><td>0.7 秒干净的盾碎声</td></tr><tr><td>窗口打开 / 关闭</td><td>−43.9 dB / −46.9 dB,几乎听不见;部分窗口关闭无声</td><td>−30.1 dB / −31.8 dB,所有窗口都有</td></tr><tr><td>标签、开关、装备按钮</td><td>通用点击声</td><td>各自独立的音效(新增)</td></tr><tr><td>召唤</td><td>−42.4 dB</td><td>−22.0 dB</td></tr><tr><td>落地</td><td>无</td><td>身体落地声,按下落速度调整音量(新增)</td></tr><tr><td>喝药</td><td>从未播放</td><td>开始或补充药水效果时播放</td></tr><tr><td>连击</td><td>无声</td><td>10 / 20 / 30 / 40 连击时提示音,音高逐级升高</td></tr><tr><td>职业冲刺</td><td>最响的偏大,前段有空白;脚步类音量相差 16 dB</td><td>最响的降低 4–5 dB,去掉前段空白;相差缩小到 5 dB</td></tr><tr><td>过场音效</td><td>−7.7 dB(全库最响)</td><td>−12.7 dB;首领和升级提示音降低 4–7 dB</td></tr><tr><td>追逐怪物</td><td>只有一个提示音</td><td>抓地、拖拽、咆哮、俯冲、挥爪、抓捕重击、变体揭示重击(新增)</td></tr></tbody></table></div>
-	
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:选音依据是资源信息和波形测量,试玩验证的是“是否在正确的时刻以正确的音量触发”。听感需要人工试听确认;游戏内附带了一个试听面板,可逐条对比新旧音效。</li><li>关卡入口“Enter”按钮的音效没有随第一批发布;已在第二批补上,见“Enter 按钮与训练假人音效”。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">事件</th><th scope="col">原来</th><th scope="col">现在</th></tr></thead><tbody><tr><td>冲刺</td><td>起音慢、带削波的 0.59 秒样本(−10.2 dB)</td><td>干净利落的 0.41 秒破风声(−16.9 dB)</td></tr><tr><td>弱点冲刺破风声</td><td>无声(资源缺失)</td><td>正常播放</td></tr><tr><td>挥剑命中(最高频)</td><td>单个带削波的样本</td><td>3 个变体轮换,带小幅音高变化,无削波</td></tr><tr><td>破防</td><td>2.1 秒,844 个削波采样</td><td>0.7 秒干净的盾碎声</td></tr><tr><td>窗口打开 / 关闭</td><td>−43.9 dB / −46.9 dB,几乎听不见;部分窗口关闭无声</td><td>−30.1 dB / −31.8 dB,所有窗口都有</td></tr><tr><td>标签、开关、装备按钮</td><td>通用点击声</td><td>各自独立的音效(新增)</td></tr><tr><td>召唤</td><td>−42.4 dB</td><td>−22.0 dB</td></tr><tr><td>落地</td><td>无</td><td>身体落地声,按下落速度调整音量(新增)</td></tr><tr><td>喝药</td><td>从未播放</td><td>开始或补充药水效果时播放</td></tr><tr><td>连击</td><td>无声</td><td>10 / 20 / 30 / 40 连击时提示音,音高逐级升高</td></tr><tr><td>职业冲刺</td><td>最响的偏大,前段有空白;脚步类音量相差 16 dB</td><td>最响的降低 4–5 dB,去掉前段空白;相差缩小到 5 dB</td></tr><tr><td>过场音效</td><td>−7.7 dB(全库最响)</td><td>−12.7 dB;首领和升级提示音降低 4–7 dB</td></tr><tr><td>追逐怪物</td><td>只有一个提示音</td><td>抓地、拖拽、咆哮、俯冲、挥爪、抓捕重击、变体揭示重击(新增)</td></tr></tbody></table></div>
+
 </section>
 <section class="fix" id="loading-skip">
 	<header>
 		<span class="num">08</span>
 		<div>
-			<h2>加载界面增加 Skip 按钮</h2>
+			<h3>加载界面增加 Skip 按钮</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">加载界面</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>加载界面即使游戏已经准备好,也要等标志的最短展示时间、徽章动画、提示语和收尾的“System ready”播完才离开,玩家无法提前进入。</p></div>
-		<div><h3>修复</h3><p>加载界面出现约 1 秒后,右下角显示 <strong>Skip</strong> 按钮,支持鼠标点击、触摸、空格 / 回车键和手柄 A 键。</p><p>它只去掉“为了好看”的等待:标志最短展示时间、徽章动画、提示语、收尾动画,以及可选图片的等待(这些图片在后台继续加载)。</p><p>它不跳过真正的加载:游戏本体、玩家存档、角色和界面仍然必须就绪;新玩家还要等开场过场准备好(过场和教程本身不会被跳过)。按早了,按钮会变暗表示正在等待,一切就绪的那一刻界面只离开一次,并用更快的淡出。游戏本来就准备好时,结尾和以前完全一样。</p></div>
+		<div><h4>问题</h4><p>加载界面即使游戏已经准备好,也要等标志的最短展示时间、徽章动画、提示语和收尾的“System ready”播完才离开,玩家无法提前进入。</p></div>
+		<div><h4>修复</h4><p>加载界面出现约 1 秒后,右下角显示 <strong>Skip</strong> 按钮,支持鼠标点击、触摸、空格 / 回车键和手柄 A 键。</p><p>它只去掉“为了好看”的等待:标志最短展示时间、徽章动画、提示语、收尾动画,以及可选图片的等待(这些图片在后台继续加载)。</p><p>它不跳过真正的加载:游戏本体、玩家存档、角色和界面仍然必须就绪;新玩家还要等开场过场准备好(过场和教程本身不会被跳过)。按早了,按钮会变暗表示正在等待,一切就绪的那一刻界面只离开一次,并用更快的淡出。游戏本来就准备好时,结尾和以前完全一样。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>上的真实进入(全新存档):Skip 按钮在加载界面出现约 0.6 秒后显示;按下后界面没有立刻消失,而是等片头准备好(约 2 秒)才淡出,不会把玩家放进还没加载完的游戏;界面只移除 1 次,“Loaded”统计事件只发送 1 次,片头随即开始。</li><li><strong>发布候选</strong>上在同一客户端重新启动加载界面并录屏(见录屏):按钮出现 → 按下后按钮变暗进入等待 → 存档就绪后界面淡出;界面创建 1 次、移除 1 次,没有残留。</li><li>加载界面在同一个运行中的客户端里反复启动并按下 Skip:“Loaded”统计事件每次结束恰好发送 1 次(15 次结束对应 15 次事件)。</li><li>连续快速点击 11 次:只有第一次生效,其余被忽略;空格、回车键同样生效;按键绑定在按钮显示期间存在,界面离开后解除。</li><li>手机(iPhone 13 / iPhone 7 横屏)和手柄(Xbox)模拟下按钮位置避开安全区,手柄显示 A 键图标。</li><li>发布候选上的两次试玩日志均为 0 个错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>已知交互问题(已在第三批修复)</strong>:加载界面的 Skip 和随后片头自己的 Skip 按钮在屏幕右下角几乎同一个位置。发布候选的真实进入测试里,加载界面消失后继续落在同一位置的点击把片头也跳过了(片头只播了约 1.3 秒)。22:19 发布的第三批给片头的 Skip 加了防误触,见“连点加载界面的 Skip,不再把首次片头一起跳过”一项。</li><li>真实进入这一段只有事件日志、没有录屏(Studio 里加载太快,录屏来不及开始);录屏是在同一客户端里重新启动加载界面录的。</li><li>全部在 Studio 里用模拟设备和模拟输入完成:没有真实触摸、真实手柄、真实片头广告、线上慢速加载的测试。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已知交互问题(已在第三批修复)</strong>:加载界面的 Skip 和随后片头自己的 Skip 按钮在屏幕右下角几乎同一个位置。发布候选的真实进入测试里,加载界面消失后继续落在同一位置的点击把片头也跳过了(片头只播了约 1.3 秒)。22:19 发布的第三批给片头的 Skip 加了防误触,见“连点加载界面的 Skip,不再把首次片头一起跳过”一项。</li><li>真实进入这一段只有事件日志、没有录屏(Studio 里加载太快,录屏来不及开始);录屏是在同一客户端里重新启动加载界面录的。</li><li>全部在 Studio 里用模拟设备和模拟输入完成:没有真实触摸、真实手柄、真实片头广告、线上慢速加载的测试。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/loading-skip/candidate-press-wait-leave-poster.jpg" src="media/loading-skip/candidate-press-wait-leave.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:加载界面右下角出现 Skip(1.5 秒)→ 按下后按钮变暗等待(3.4 秒)→ 存档就绪后界面淡出(6.1 秒)。 <a class="dl" href="media/loading-skip/candidate-press-wait-leave.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
 </figure>
@@ -370,19 +682,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">09</span>
 		<div>
-			<h2>大厅武器摊位显示“已拥有 / 已装备”状态</h2>
+			<h3>大厅武器摊位显示“已拥有 / 已装备”状态</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">大厅</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>大厅里每个武器摊位一直只显示价格,即使这把武器玩家已经买过,看不出哪些已拥有、哪把正在使用。</p></div>
-		<div><h3>修复</h3><p>武器名下面的牌子现在显示玩家与这把武器的关系:正在使用的显示绿色 <strong>Equipped</strong>,已拥有但没在用的显示白色 <strong>Owned</strong>,两者都带一个小对勾。</p><p>还没买的继续显示价格:现在买得起是黄色,买不起是红色。购买、在摊位或背包里换武器、Magic Cores 攒够、重生时,牌子都会立即更新;进入大厅第一眼看到的就是正确状态。价格、按 E 的行为和摊位配色都没有变。</p></div>
+		<div><h4>问题</h4><p>大厅里每个武器摊位一直只显示价格,即使这把武器玩家已经买过,看不出哪些已拥有、哪把正在使用。</p></div>
+		<div><h4>修复</h4><p>武器名下面的牌子现在显示玩家与这把武器的关系:正在使用的显示绿色 <strong>Equipped</strong>,已拥有但没在用的显示白色 <strong>Owned</strong>,两者都带一个小对勾。</p><p>还没买的继续显示价格:现在买得起是黄色,买不起是红色。购买、在摊位或背包里换武器、Magic Cores 攒够、重生时,牌子都会立即更新;进入大厅第一眼看到的就是正确状态。价格、按 E 的行为和摊位配色都没有变。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>上用全新存档按“发 100 Magic Cores → 购买 Flint Knife → 换回 Rusty Dagger → 重生”走一遍(见录屏),每一步读取前 6 个摊位的牌子文字、文字颜色、对勾、摊位配色和按 E 的提示文字,与预期表逐格比对:<strong>54 / 54 全部一致</strong>。</li><li>发 100 Magic Cores:25 和 80 两档价格由红变黄,其余仍为红色。买下 Flint Knife(余 75):它显示绿色 Equipped,原来的 Rusty Dagger 变为白色 Owned,80 那档因为买不起又变回红色。</li><li>换回 Rusty Dagger:两把的 Equipped / Owned 互换。重生:重生事件触发的同一刻读数已经正确,之后 0.6 秒、1.2 秒也一致,没有先闪回价格。</li><li>服务器端的实际数据(余额 0 → 100 → 75,装备和拥有的武器)在每一步都与牌子一致。</li><li>价格、按 E 的提示设置和摊位四种配色与修复前逐项比对没有变化;这次试玩日志 0 个错误。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>没有在真实手机上测试(只用了 Studio 的手机模拟)。</li><li>发布候选上“在摊位换武器”一步是直接调用按 E 时发出的同一个服务器请求(测试角色离摊位较远),真实按 E 在修复完成时测过,没有在候选上重复。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>没有在真实手机上测试(只用了 Studio 的手机模拟)。</li><li>发布候选上“在摊位换武器”一步是直接调用按 E 时发出的同一个服务器请求(测试角色离摊位较远),真实按 E 在修复完成时测过,没有在候选上重复。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/stands/candidate-give-buy-equip-respawn-poster.jpg" src="media/stands/candidate-give-buy-equip-respawn.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:约 3 秒时价格变黄,约 9 秒购买(出现游戏自带的购买提示),约 15 秒换回原武器,约 22 秒重生后牌子保持正确。 <a class="dl" href="media/stands/candidate-give-buy-equip-respawn.mp4" download>下载 MP4(0.5 MB)</a></figcaption>
 </figure>
@@ -403,19 +715,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">10</span>
 		<div>
-			<h2>楼梯与斜坡:可以直接走上去,薄桥面下方加了实体</h2>
+			<h3>楼梯与斜坡:可以直接走上去,薄桥面下方加了实体</h3>
 			<p class="tags"><span class="tag">已发布</span><span class="tag">场景</span><span class="tag">碰撞</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>反馈的问题是:玩家会卡在楼梯里,甚至掉出地图;希望楼梯和斜坡能直接走上去。</p><p>排查到的原因:大型梯田楼梯每一级高 4 studs,角色直走上不去,只能靠跳;按手机的自动跳跃方式,每跳只能前进 12–19 studs,三个最高的梯田(Zone24 / 30 / 33)连跳 6–8 次也到不了顶。桥面斜坡只有一层薄板,两侧没有挡边,稍微走偏就会从侧面掉下去。</p></div>
-		<div><h3>修复</h3><p>每段楼梯和斜坡里加了一个<strong>看不见的实心斜面</strong>(沿台阶的棱线铺设),角色不用跳就能直接走上去。覆盖 5 个梯田楼梯、7 处单级台阶、18 段桥面斜坡(其中 4 段是 Endless 模式用的模板)和大厅的 3 组台阶。</p><p>桥面斜坡两侧加了看不见的矮挡边(高 3.5 studs),两端的缝隙封住;原来只有一层薄板的地方,下面现在是 6 studs 厚的实体。</p><p>最高的 10 段楼梯 / 斜坡下方另铺了一层服务器检测面:如果玩家真的穿到了斜面下方,会立刻被放回这段楼梯的顶面(每人 2 秒冷却)。正常掉进坑里或陷阱里不会触发。</p><p>外观完全不变:没有改动任何现有的场景物体和脚本,新增 93 个不可见的碰撞体和 1 个服务器脚本,可以整体撤销。</p></div>
+		<div><h4>问题</h4><p>反馈的问题是:玩家会卡在楼梯里,甚至掉出地图;希望楼梯和斜坡能直接走上去。</p><p>排查到的原因:大型梯田楼梯每一级高 4 studs,角色直走上不去,只能靠跳;按手机的自动跳跃方式,每跳只能前进 12–19 studs,三个最高的梯田(Zone24 / 30 / 33)连跳 6–8 次也到不了顶。桥面斜坡只有一层薄板,两侧没有挡边,稍微走偏就会从侧面掉下去。</p></div>
+		<div><h4>修复</h4><p>每段楼梯和斜坡里加了一个<strong>看不见的实心斜面</strong>(沿台阶的棱线铺设),角色不用跳就能直接走上去。覆盖 5 个梯田楼梯、7 处单级台阶、18 段桥面斜坡(其中 4 段是 Endless 模式用的模板)和大厅的 3 组台阶。</p><p>桥面斜坡两侧加了看不见的矮挡边(高 3.5 studs),两端的缝隙封住;原来只有一层薄板的地方,下面现在是 6 studs 厚的实体。</p><p>最高的 10 段楼梯 / 斜坡下方另铺了一层服务器检测面:如果玩家真的穿到了斜面下方,会立刻被放回这段楼梯的顶面(每人 2 秒冷却)。正常掉进坑里或陷阱里不会触发。</p><p>外观完全不变:没有改动任何现有的场景物体和脚本,新增 93 个不可见的碰撞体和 1 个服务器脚本,可以整体撤销。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>真实角色在 Zone3 梯田的复制品上直走(见录屏):修复前走了 5.5 秒,被第一级 4 studs 的台阶挡住;修复后 1.8 秒走到顶,全程没有跳。</li><li>假人批量行走(28 条路线 × 两种速度,不跳):修复前 108 次里 14 次卡住(13 次卡在台阶,1 次是大厅原有的问题);修复后 108 次里 107 次通过,剩下 1 次是同一个原有问题。</li><li>假人带自动跳跃:修复前 52 次里 6 次卡住、8 次靠跳才通过;修复后 52 次全部不跳通过。</li><li>桥面斜坡外侧行走(故意向外偏 6 studs,共 27 次):修复前 9 次从侧面掉下去;修复后 12 次被挡边挡住、11 次通过、4 次仍然掉下去(见下方限制)。</li><li>真实角色的冲刺落地(与击杀怪物后的冲刺使用同一段落地代码):修复后 38 次全部干净落地并立即能继续走,其中 12 次用的是最大体型(1.75 倍)。</li><li>检测面:在真实斜坡上把角色放到斜面下方 5 studs,0.23 秒后被放回顶面;掉进 Zone5 的坑(设计内的死亡)不触发;整场约 100 次测试里只有那 1 次触发。</li><li>发布前逐个检查 93 个新碰撞体:全部透明、已固定、不投射阴影,检测面不参与碰撞。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>“掉出地图”没有复现</strong>:在干净的测试条件下,修复前直走上楼梯 108 次、冲刺落地 18 次都没有掉落;能确认的掉落只有“从桥面斜坡的侧面走出去”。所以这次对“掉出地图”做的是预防(薄板下加实体、挡边、封口、检测面),不能保证正好是反馈里遇到的那种情况。另一个可能的来源:等级不够的玩家进入高等级区域时,游戏会立刻把人送回大厅,看起来也像“掉出地图”。</li><li><strong>副作用</strong>:斜面沿台阶棱线铺设,所以在梯田楼梯上角色脚底会比台阶面高出平均约 1.8 studs、最多约 3.7 studs,看起来略微悬空。</li><li>检测面有一个已知漏洞:把角色放在斜面下方约 3.2 studs 这个特定深度时,角色会被向下挤出并穿过检测面,没有被救回。测试里没有找到靠行走或冲刺到达这个深度的方式(把冲刺落点设在斜面内 5.3 studs 也能正常落地),但不能完全排除。</li><li>挡边挡不住的 4 条外侧路线(Zone2 的两段斜坡和 Zone8 的一段)仍然可以从侧面走出去掉落。</li><li>真实角色爬梯田只在复制品上测过(现场的梯田被关卡流程锁住);击杀怪物的真实冲刺没有测到(Studio 里没有刷出怪物),用同一段落地代码代替;Endless 模式运行中的斜坡没有实测;没有在真实手机上测试。</li><li>大厅 Endless 入口的台阶在高速下行时会卡住,最大体型下也过不去(被头顶的 “Coming Soon” 牌子挡住)。前者修复前就存在;后者判断同样是原有问题,但修复前没有用最大体型做对照。本次未处理。</li><li>故意设计成跳跃挑战的平台(Zone32、Zone23 的几处平台、几座竖直塔)保持原样,没有加斜面。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>“掉出地图”没有复现</strong>:在干净的测试条件下,修复前直走上楼梯 108 次、冲刺落地 18 次都没有掉落;能确认的掉落只有“从桥面斜坡的侧面走出去”。所以这次对“掉出地图”做的是预防(薄板下加实体、挡边、封口、检测面),不能保证正好是反馈里遇到的那种情况。另一个可能的来源:等级不够的玩家进入高等级区域时,游戏会立刻把人送回大厅,看起来也像“掉出地图”。</li><li><strong>副作用</strong>:斜面沿台阶棱线铺设,所以在梯田楼梯上角色脚底会比台阶面高出平均约 1.8 studs、最多约 3.7 studs,看起来略微悬空。</li><li>检测面有一个已知漏洞:把角色放在斜面下方约 3.2 studs 这个特定深度时,角色会被向下挤出并穿过检测面,没有被救回。测试里没有找到靠行走或冲刺到达这个深度的方式(把冲刺落点设在斜面内 5.3 studs 也能正常落地),但不能完全排除。</li><li>挡边挡不住的 4 条外侧路线(Zone2 的两段斜坡和 Zone8 的一段)仍然可以从侧面走出去掉落。</li><li>真实角色爬梯田只在复制品上测过(现场的梯田被关卡流程锁住);击杀怪物的真实冲刺没有测到(Studio 里没有刷出怪物),用同一段落地代码代替;Endless 模式运行中的斜坡没有实测;没有在真实手机上测试。</li><li>大厅 Endless 入口的台阶在高速下行时会卡住,最大体型下也过不去(被头顶的 “Coming Soon” 牌子挡住)。前者修复前就存在;后者判断同样是原有问题,但修复前没有用最大体型做对照。本次未处理。</li><li>故意设计成跳跃挑战的平台(Zone32、Zone23 的几处平台、几座竖直塔)保持原样,没有加斜面。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/stairs/terrace-before-blocked-after-walks-up-poster.jpg" src="media/stairs/terrace-before-blocked-after-walks-up.mp4"></video>
 	<figcaption><span class="kind">录屏</span>同一段梯田楼梯(复制品):前 5.7 秒是修复前,直走被第一级台阶挡住;之后是修复后,不跳直接走到顶。画面较暗是因为当时新手提示的遮罩开着,录屏已整体提亮。 <a class="dl" href="media/stairs/terrace-before-blocked-after-walks-up.mp4" download>下载 MP4(0.5 MB)</a></figcaption>
 </figure>
@@ -436,19 +748,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">11</span>
 		<div>
-			<h2>关卡入口 “Enter” 按钮的出发音效,训练假人挥击音的起点</h2>
+			<h3>关卡入口 “Enter” 按钮的出发音效,训练假人挥击音的起点</h3>
 			<p class="tags"><span class="tag">已发布 · 第二批 21:29</span><span class="tag">音效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>在 Gates 窗口里按 “Enter” 进入关卡时,只有按钮本身的点击或购买声,没有“出发了”的反馈;第一批发布时测试工具点不到这个按钮,所以没有带上。</p><p>训练假人的挥击音文件开头有约 0.065 秒的空白,声音比动作慢半拍。</p></div>
-		<div><h3>修复</h3><p>“Enter” 被服务器接受时加一声低沉的破风声(音量 0.3、速度 0.75)。服务器对连续进入有 2 秒冷却,客户端按同样的 2 秒判断,所以只有真正出发的那一次才会响:Cores 不够时不响,2 秒内重复按也不响。</p><p>训练假人的挥击音从 0.065 秒处开始播放,跳过开头的空白。</p></div>
+		<div><h4>问题</h4><p>在 Gates 窗口里按 “Enter” 进入关卡时,只有按钮本身的点击或购买声,没有“出发了”的反馈;第一批发布时测试工具点不到这个按钮,所以没有带上。</p><p>训练假人的挥击音文件开头有约 0.065 秒的空白,声音比动作慢半拍。</p></div>
+		<div><h4>修复</h4><p>“Enter” 被服务器接受时加一声低沉的破风声(音量 0.3、速度 0.75)。服务器对连续进入有 2 秒冷却,客户端按同样的 2 秒判断,所以只有真正出发的那一次才会响:Cores 不够时不响,2 秒内重复按也不响。</p><p>训练假人的挥击音从 0.065 秒处开始播放,跳过开头的空白。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>发布候选上的真实试玩(全新存档,用真实鼠标点击 Gates 窗口里的 Enter 按钮,同时记录每一次音效调用和服务器收到的请求),四种情况全部与预期一致(下表,见录屏)。</li><li>训练假人:召唤后挥击音由游戏自己创建的那个声音对象播放,开始播放时的位置读数为 0.065 秒(下一帧仍为 0.065);命中音从 0 开始,未受影响。</li><li>整场试玩客户端和服务器均为 0 报错。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:验证的是“在正确的时刻触发、起点和音量参数正确”,录屏没有声音,右下角的文字是音效调用日志。听感需要人工试听确认。</li><li>只按了第 1、2 关的 Enter;手机上没有测试。</li><li>试玩里训练假人每次召唤只记录到一次“挥击音开始播放”的事件。23:45 做了逐帧测量,确认这是计数方式造成的假象,挥击并没有停:挥击动画每 0.45 秒重新开始一次(前 3 秒 7 次),挥击音和命中音的播放位置在同样的时刻被重新定位(3 秒内各 6 次),声音全程处于播放状态;引擎对一个仍在播放的声音再次调用播放时不会再发出“开始播放”事件,所以按事件计数只会得到 1。挥击循环与上一版相同,没有改动。</li><li>2 秒内重复按 Enter 时窗口照常关闭但不会再次传送,这是原有行为,这次没有改。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>按下 Enter 时的情况</th><th>预期</th><th>实际</th></tr></thead><tbody><tr><td>第 2 关,Cores 不够(14)</td><td>只有“不足”提示音;不响破风声;窗口不关</td><td>一致;服务器未扣费、未传送</td></tr><tr><td>第 2 关,Cores 足够(44)</td><td>购买声 + 一声破风声 + 关窗;扣 15</td><td>一致;44 → 29,传送成功</td></tr><tr><td>0.93 秒后再按一次(冷却内)</td><td>不响破风声</td><td>一致;服务器拒绝,未扣费、未传送</td></tr><tr><td>第 1 关(免费)</td><td>点击声 + 一声破风声 + 关窗</td><td>一致;未扣费,传送成功</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>没有人实际听过这些声音</strong>:验证的是“在正确的时刻触发、起点和音量参数正确”,录屏没有声音,右下角的文字是音效调用日志。听感需要人工试听确认。</li><li>只按了第 1、2 关的 Enter;手机上没有测试。</li><li>试玩里训练假人每次召唤只记录到一次“挥击音开始播放”的事件。23:45 做了逐帧测量,确认这是计数方式造成的假象,挥击并没有停:挥击动画每 0.45 秒重新开始一次(前 3 秒 7 次),挥击音和命中音的播放位置在同样的时刻被重新定位(3 秒内各 6 次),声音全程处于播放状态;引擎对一个仍在播放的声音再次调用播放时不会再发出“开始播放”事件,所以按事件计数只会得到 1。挥击循环与上一版相同,没有改动。</li><li>2 秒内重复按 Enter 时窗口照常关闭但不会再次传送,这是原有行为,这次没有改。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">按下 Enter 时的情况</th><th scope="col">预期</th><th scope="col">实际</th></tr></thead><tbody><tr><td>第 2 关,Cores 不够(14)</td><td>只有“不足”提示音;不响破风声;窗口不关</td><td>一致;服务器未扣费、未传送</td></tr><tr><td>第 2 关,Cores 足够(44)</td><td>购买声 + 一声破风声 + 关窗;扣 15</td><td>一致;44 → 29,传送成功</td></tr><tr><td>0.93 秒后再按一次(冷却内)</td><td>不响破风声</td><td>一致;服务器拒绝,未扣费、未传送</td></tr><tr><td>第 1 关(免费)</td><td>点击声 + 一声破风声 + 关窗</td><td>一致;未扣费,传送成功</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/sfx/enter-four-presses-candidate.jpg" src="media/sfx/enter-four-presses-candidate.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:依次按四次 Enter(Cores 不够 → 足够 → 冷却内重复 → 免费关卡)。无声;右下角是每次音效调用的实时日志。 <a class="dl" href="media/sfx/enter-four-presses-candidate.mp4" download>下载 MP4(0.5 MB)</a></figcaption>
 </figure></div>
@@ -457,19 +769,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">12</span>
 		<div>
-			<h2>移动端大字号:多行文字被悄悄截掉一行</h2>
+			<h3>移动端大字号:多行文字被悄悄截掉一行</h3>
 			<p class="tags"><span class="tag">已发布 · 第二批 21:29</span><span class="tag">移动端</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>第一批发布的文字适配靠“文字实际占用的范围有没有超出文字框”来判断放不放得下。但多行文字的框不够高时,引擎会直接不画放不下的那几行,此时“占用的范围”只包含画出来的行,看起来反而放得下。</p><p>结果在 Largest 字号的手机上,一些两行的说明只剩一行:例如 Daily 窗口第 6 天的 “Mystery equipment”(框 80×18)只显示 “Mystery”;抽取概率说明、技能描述这类长文字则完全没有被缩小,后面几行直接消失。</p></div>
-		<div><h3>修复</h3><p>判断时增加引擎自己给出的“文字是否完整显示”这一项:占用范围不超出、并且引擎确认完整显示,两项都满足才算放得下。其余不变:只缩小放不下的文字,且不会小于默认字号下的大小。</p><p>默认字号下模块依旧完全不工作。</p></div>
+		<div><h4>问题</h4><p>第一批发布的文字适配靠“文字实际占用的范围有没有超出文字框”来判断放不放得下。但多行文字的框不够高时,引擎会直接不画放不下的那几行,此时“占用的范围”只包含画出来的行,看起来反而放得下。</p><p>结果在 Largest 字号的手机上,一些两行的说明只剩一行:例如 Daily 窗口第 6 天的 “Mystery equipment”(框 80×18)只显示 “Mystery”;抽取概率说明、技能描述这类长文字则完全没有被缩小,后面几行直接消失。</p></div>
+		<div><h4>修复</h4><p>判断时增加引擎自己给出的“文字是否完整显示”这一项:占用范围不超出、并且引擎确认完整显示,两项都满足才算放得下。其余不变:只缩小放不下的文字,且不会小于默认字号下的大小。</p><p>默认字号下模块依旧完全不工作。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>iPhone 13 画面(785×389)、Largest 字号,逐个面板统计有问题的文字数(下表)。Daily、Summon、Rebirth、Merge、Class 的“本次”一列来自发布候选;Inventory、Index 来自发布前同一份代码的试玩。</li><li>“引擎判定显示不完整”的文字:7 个面板合计 13 处 → 0 处。</li><li>逐个文字对比第一批与本次(264 个文字):250 个大小不变,13 个变小(全部是此前被截掉的),1 个变大;没有任何原本显示完整的文字变小。</li><li>剩余的标记都不是“文字放不下”:窗口右上角的关闭按钮和压在窗口边框上的标题条(设计如此),以及 Index 里几个 “???” 占位。</li><li>切回默认字号:适配对象 0 个,模块回到未激活。发布候选试玩 0 报错,最差单帧 3.1 毫秒;首次适配共 199 毫秒,分散在多帧(第一批为 197 毫秒)。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>相邻文字互相挤压当时没有处理(Summon 概率列表里 “S-Rank”、“National” 的最后一个字母被数字盖住;Merge 的 “Auto merge” 与它的说明相贴),已在第五批修复,见“最大字号下概率列表不再重叠”。</li><li>本次改动没有在 Large / Larger 字号、平板、大屏手机、1920×1080 桌面,以及主界面以外的窗口(传送、更新日志、商店各窗口、赛季、教程界面等)上重新检查。</li><li>窗口弹出动画期间(约 0.6 秒)文字还没完成适配;真实手机没有测试。</li><li>没有留下修复前同一画面的截图(下图只有修复后)。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>面板</th><th>默认字号</th><th>Largest · 未适配</th><th>Largest · 第一批</th><th>Largest · 本次</th></tr></thead><tbody><tr><td>Daily</td><td>0/34</td><td>34/34</td><td>6/34</td><td><strong>1/34</strong></td></tr><tr><td>Summon</td><td>0/28</td><td>24/28</td><td>2/28</td><td>2/28</td></tr><tr><td>Rebirth</td><td>0/22</td><td>19/22</td><td>4/22</td><td><strong>2/22</strong></td></tr><tr><td>Merge</td><td>0/19</td><td>17/19</td><td>2/19</td><td>2/19</td></tr><tr><td>Class</td><td>—</td><td>—</td><td>5/57</td><td><strong>2/57</strong></td></tr><tr><td>Inventory</td><td>—</td><td>—</td><td>3/29</td><td><strong>2/29</strong></td></tr><tr><td>Index</td><td>—</td><td>—</td><td>6/75</td><td><strong>5/75</strong></td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>相邻文字互相挤压当时没有处理(Summon 概率列表里 “S-Rank”、“National” 的最后一个字母被数字盖住;Merge 的 “Auto merge” 与它的说明相贴),已在第五批修复,见“最大字号下概率列表不再重叠”。</li><li>本次改动没有在 Large / Larger 字号、平板、大屏手机、1920×1080 桌面,以及主界面以外的窗口(传送、更新日志、商店各窗口、赛季、教程界面等)上重新检查。</li><li>窗口弹出动画期间(约 0.6 秒)文字还没完成适配;真实手机没有测试。</li><li>没有留下修复前同一画面的截图(下图只有修复后)。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">面板</th><th scope="col">默认字号</th><th scope="col">Largest · 未适配</th><th scope="col">Largest · 第一批</th><th scope="col">Largest · 本次</th></tr></thead><tbody><tr><td>Daily</td><td>0/34</td><td>34/34</td><td>6/34</td><td><strong>1/34</strong></td></tr><tr><td>Summon</td><td>0/28</td><td>24/28</td><td>2/28</td><td>2/28</td></tr><tr><td>Rebirth</td><td>0/22</td><td>19/22</td><td>4/22</td><td><strong>2/22</strong></td></tr><tr><td>Merge</td><td>0/19</td><td>17/19</td><td>2/19</td><td>2/19</td></tr><tr><td>Class</td><td>—</td><td>—</td><td>5/57</td><td><strong>2/57</strong></td></tr><tr><td>Inventory</td><td>—</td><td>—</td><td>3/29</td><td><strong>2/29</strong></td></tr><tr><td>Index</td><td>—</td><td>—</td><td>6/75</td><td><strong>5/75</strong></td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/mobile-text/daily-largest-wrapped-lines-after.jpg" data-zoom><img loading="lazy" src="media/mobile-text/daily-largest-wrapped-lines-after.jpg" alt="Daily 窗口,iPhone 13 画面、Largest 字号:第 6、7 天的两行说明(Mystery equipment / Mystery hunter job)和其余各天的奖励说明都完整显示(1/34,剩下的 1 处是关闭按钮)。"></a>
 	<figcaption><span class="kind">发布候选</span>Daily 窗口,iPhone 13 画面、Largest 字号:第 6、7 天的两行说明(Mystery equipment / Mystery hunter job)和其余各天的奖励说明都完整显示(1/34,剩下的 1 处是关闭按钮)。</figcaption>
 </figure></div>
@@ -478,19 +790,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">13</span>
 		<div>
-			<h2>新手教程:明明按住了冲刺,却被判成没按住、要求重试</h2>
+			<h3>新手教程:明明按住了冲刺,却被判成没按住、要求重试</h3>
 			<p class="tags"><span class="tag">已发布 · 第二批 21:29</span><span class="tag">新手引导</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>教程第 2 步要求“怪物闪红时再按一次并按住”。原来的判定只看一个瞬间:服务器的确认到达客户端的那一刻(按下后约 0.25 秒,网络有延迟时 0.45–0.6 秒),按键是否正被按着。</p><p>于是三种真实的“按住”会被判失败并提示重试:按住途中接触短暂中断了几十毫秒;按够了时间,但在确认到达前已经松开(网络越慢越容易发生);手机上 DASH 按钮被隐藏或重建时,界面自己发出了“松开”信号,而手指其实还按着。</p></div>
-		<div><h3>修复</h3><p>判定改为跟踪整个按压过程,加入三条很窄的规则(都按真实秒数计,不随游戏速度变化):按住满 0.25 秒就算按住,即使在确认到达前松开;松开不超过 0.12 秒又用同一种输入重新按下,算同一次按住;按键仍处于按下状态时界面发来的“松开”不算松开(真正的抬手由系统的输入结束事件报告)。</p><p>轻点(不足 0.25 秒)仍然判为没按住。只改动了一个输入判定模块;普通关卡里的连续冲刺用的是同一套判定,一并受益。</p></div>
+		<div><h4>问题</h4><p>教程第 2 步要求“怪物闪红时再按一次并按住”。原来的判定只看一个瞬间:服务器的确认到达客户端的那一刻(按下后约 0.25 秒,网络有延迟时 0.45–0.6 秒),按键是否正被按着。</p><p>于是三种真实的“按住”会被判失败并提示重试:按住途中接触短暂中断了几十毫秒;按够了时间,但在确认到达前已经松开(网络越慢越容易发生);手机上 DASH 按钮被隐藏或重建时,界面自己发出了“松开”信号,而手指其实还按着。</p></div>
+		<div><h4>修复</h4><p>判定改为跟踪整个按压过程,加入三条很窄的规则(都按真实秒数计,不随游戏速度变化):按住满 0.25 秒就算按住,即使在确认到达前松开;松开不超过 0.12 秒又用同一种输入重新按下,算同一次按住;按键仍处于按下状态时界面发来的“松开”不算松开(真正的抬手由系统的输入结束事件报告)。</p><p>轻点(不足 0.25 秒)仍然判为没按住。只改动了一个输入判定模块;普通关卡里的连续冲刺用的是同一套判定,一并受益。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>发布候选上的真实试玩(全新存档,教程和普通关卡的真实流程与服务器判定):同一组输入分别交给旧判定和新判定,10 行结果全部与预期一致(下表)。</li><li>上线前的另一场试玩同样复现了旧判定的误失败,并确认新判定不会把轻点、按 0.2 秒就松开、松开 0.2 秒后再按当成按住。</li><li>离线推演(同一段判定代码,模拟单程 100 毫秒延迟):按住 0.27 秒及以上通过,0.23 秒及以下不通过。</li><li>试玩期间控制台没有来自相关脚本的报错。</li><li><strong>真实鼠标补测</strong>(23:35,第四批的发布候选,冲刺相关脚本与线上完全相同):红光出现 0.69 秒后用真实鼠标按下并保持约 1 秒,服务器判定为按住成功(按下后 0.27 秒给出判定);按下时鼠标并没有对准怪物(偏了约 99 像素),同样成功。教程第 1 步的真实点击也正常冲刺并命中。</li><li>真实鼠标对照(第五批发布窗口内,00:57,与线上完全相同的代码,同一场试玩):<strong>轻点</strong>(红光后 0.48 秒按下,按住 0.13 秒)→ 这一下闪避成立,但被判为“需要按住”,0.80 秒后进入重试;<strong>按住</strong>(红光后 0.40 秒按下,按住 1.00 秒)→ 成功,进入下一段战斗。两次都是真实鼠标输入,两种结果都与预期一致。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>主要验证用的是在游戏输入处理入口注入的模拟触摸,没有用真实手指或真实手机测试。真实鼠标补测了“按住”和“轻点”各一次(见上):补测时为了让真实鼠标赶得上,红光窗口从 0.5 秒临时放宽到 3 秒(仅测试会话内);鼠标并没有点在怪物身上,游戏仍把它当作闪避按键处理;轻点失败后的重新教学提示在这一场没有出现,因为测试脚本 0.43 秒后就继续了下一次冲刺,提示被取消,玩家停下等待时的提示没有在这一场验证。</li><li>网络延迟只做了离线推演;丢包没有测试。</li><li>有一种情况不在本次修复内:红光出现时按键已经处于按下状态(没有新的按下动作)。它和教程辅助、冲刺手感调整一起在后续处理。</li><li>为了在普通关卡里打出需要“按住”的多段战斗,测试时临时把怪物的受击次数调高(仅测试会话内,未进入发布版本)。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>输入</th><th>旧判定</th><th>新判定(已发布)</th></tr></thead><tbody><tr><td>教程:按下 0.12 秒 → 中断 0.05 秒 → 再按住</td><td>失败,提示重试</td><td><strong>成功</strong></td></tr><tr><td>教程:按住途中界面发出“松开”(按键未抬起)</td><td>失败,提示重试</td><td><strong>成功</strong></td></tr><tr><td>教程:一直按住</td><td>成功(上线前试玩)</td><td>成功</td></tr><tr><td>教程:轻点 0.1 秒</td><td>失败(离线推演)</td><td>失败(应当如此)</td></tr><tr><td>普通关卡:按下 0.12 秒 → 中断 0.05 秒 → 再按住</td><td>失败,连冲接不上</td><td><strong>成功,连冲接上</strong></td></tr><tr><td>普通关卡:一直按住</td><td>—</td><td>成功,连冲接上</td></tr><tr><td>普通关卡:轻点 0.1 秒</td><td>—</td><td>失败(应当如此)</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>主要验证用的是在游戏输入处理入口注入的模拟触摸,没有用真实手指或真实手机测试。真实鼠标补测了“按住”和“轻点”各一次(见上):补测时为了让真实鼠标赶得上,红光窗口从 0.5 秒临时放宽到 3 秒(仅测试会话内);鼠标并没有点在怪物身上,游戏仍把它当作闪避按键处理;轻点失败后的重新教学提示在这一场没有出现,因为测试脚本 0.43 秒后就继续了下一次冲刺,提示被取消,玩家停下等待时的提示没有在这一场验证。</li><li>网络延迟只做了离线推演;丢包没有测试。</li><li>有一种情况不在本次修复内:红光出现时按键已经处于按下状态(没有新的按下动作)。它和教程辅助、冲刺手感调整一起在后续处理。</li><li>为了在普通关卡里打出需要“按住”的多段战斗,测试时临时把怪物的受击次数调高(仅测试会话内,未进入发布版本)。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">输入</th><th scope="col">旧判定</th><th scope="col">新判定(已发布)</th></tr></thead><tbody><tr><td>教程:按下 0.12 秒 → 中断 0.05 秒 → 再按住</td><td>失败,提示重试</td><td><strong>成功</strong></td></tr><tr><td>教程:按住途中界面发出“松开”(按键未抬起)</td><td>失败,提示重试</td><td><strong>成功</strong></td></tr><tr><td>教程:一直按住</td><td>成功(上线前试玩)</td><td>成功</td></tr><tr><td>教程:轻点 0.1 秒</td><td>失败(离线推演)</td><td>失败(应当如此)</td></tr><tr><td>普通关卡:按下 0.12 秒 → 中断 0.05 秒 → 再按住</td><td>失败,连冲接不上</td><td><strong>成功,连冲接上</strong></td></tr><tr><td>普通关卡:一直按住</td><td>—</td><td>成功,连冲接上</td></tr><tr><td>普通关卡:轻点 0.1 秒</td><td>—</td><td>失败(应当如此)</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/dash-hold/candidate-tutorial-counter-step.jpg" data-zoom><img loading="lazy" src="media/dash-hold/candidate-tutorial-counter-step.jpg" alt="被测试的教程步骤(第 2 步:红光时再按一次并按住)在发布候选上的自动化试玩画面。判定结果以读数为准,见上表。"></a>
 	<figcaption><span class="kind">发布候选</span>被测试的教程步骤(第 2 步:红光时再按一次并按住)在发布候选上的自动化试玩画面。判定结果以读数为准,见上表。</figcaption>
 </figure></div>
@@ -499,19 +811,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">14</span>
 		<div>
-			<h2>连点加载界面的 Skip,不再把首次片头一起跳过</h2>
+			<h3>连点加载界面的 Skip,不再把首次片头一起跳过</h3>
 			<p class="tags"><span class="tag">已发布 · 第三批 22:19</span><span class="tag">加载界面 / 片头</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>第一批加入的加载界面 Skip 按钮,和随后首次片头自己的 Skip 按钮在屏幕右下角几乎同一个位置(加载按钮的中心点落在片头 Skip 的点击范围内)。</p><p>片头的 Skip 在片头开始约 1 秒后出现。还在连点加载按钮的新玩家,下一次点击正好落在它上面:首次片头只播了一秒多就被跳过。</p></div>
-		<div><h3>修复</h3><p>片头的 Skip 加了防误触判定(按钮、空格键、手柄 B 键共用):从片头开始起记录每一次点按;只要点按一直很密(相邻两次不到 0.8 秒),按在 Skip 上不响应,片头继续播放。</p><p>两种情况下恢复正常:<strong>停顿后再按</strong>——某次点按距离上一次(或距离片头开始)已有 0.8 秒,此后整段片头里每次按 Skip 都有效;或 <strong>Skip 显示满 2.5 秒</strong>——这时还在连点,说明玩家确实想跳过,下一次就放行。</p><p>没有连点的玩家感觉不到区别:Skip 一出现就能按。加载界面、两个按钮的位置和外观都没有改;只改动了片头模块一个脚本。</p></div>
+		<div><h4>问题</h4><p>第一批加入的加载界面 Skip 按钮,和随后首次片头自己的 Skip 按钮在屏幕右下角几乎同一个位置(加载按钮的中心点落在片头 Skip 的点击范围内)。</p><p>片头的 Skip 在片头开始约 1 秒后出现。还在连点加载按钮的新玩家,下一次点击正好落在它上面:首次片头只播了一秒多就被跳过。</p></div>
+		<div><h4>修复</h4><p>片头的 Skip 加了防误触判定(按钮、空格键、手柄 B 键共用):从片头开始起记录每一次点按;只要点按一直很密(相邻两次不到 0.8 秒),按在 Skip 上不响应,片头继续播放。</p><p>两种情况下恢复正常:<strong>停顿后再按</strong>——某次点按距离上一次(或距离片头开始)已有 0.8 秒,此后整段片头里每次按 Skip 都有效;或 <strong>Skip 显示满 2.5 秒</strong>——这时还在连点,说明玩家确实想跳过,下一次就放行。</p><p>没有连点的玩家感觉不到区别:Skip 一出现就能按。加载界面、两个按钮的位置和外观都没有改;只改动了片头模块一个脚本。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>发布候选上的真实进入(全新存档,真实鼠标点击):按下加载界面的 Skip → 片头开始 → 继续连点。落在已显示的片头 Skip 上的 4 次点击全部不响应、片头继续播放;停顿 2.4 秒后点一次,0.14 秒后跳过,进入新手教程(下表与录屏)。</li><li>上线前的另一场真实进入(21:55)结果相同(4 次连点全部被拒,停顿后一次跳过);随后重播片头、每 0.4 秒按一次空格且不停顿:Skip 显示后的 6 次全部被拒,显示满 2.5 秒后的下一次(第 2.60 秒)放行。</li><li>更早的一场(21:40):片头里没有连点,开始 1.89 秒后点 Skip,立即跳过(没有连点的玩家不受影响);连按空格被拒,停顿 1.33 秒后再按(当时离 2.5 秒上限还有 0.24 秒)跳过,说明“停顿后再按”这条规则单独生效。</li><li>离线推演 53 项全部通过(同一段判定代码,模拟时间):间隔 0.2–0.79 秒的连点、触摸与鼠标事件成对出现、上限边界(2.49 秒拒绝 / 2.51 秒放行)、停顿边界(0.75 秒拒绝 / 0.85 秒放行)。</li><li>各场试玩的控制台里没有来自片头或 Skip 的报错。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>“修复前会误跳过”没有在本轮重拍:依据是第一批发布候选的真实进入日志(片头只播了约 1.3 秒就被跳过)和原因定位。</li><li>手柄 B 键没有测试(它和空格键走同一个判定);没有真实触摸和真实手机,点击是在 Studio 里注入的真实鼠标事件。</li><li>录屏里看不到鼠标指针,每次点击的时刻以日志读数为准(见上表)。</li><li>一直连点、完全不停的玩家,会在片头 Skip 显示 2.5 秒后跳过片头。这是有意的取舍:此时仍在点,按“确实想跳过”处理。</li><li>第一次补录因测试脚本的时间没对上而作废(片头比预计晚开始约 2 秒,连点没有发出),重录一次后得到上面的结果。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>时刻(以片头 Skip 出现为 0)</th><th>操作</th><th>结果</th></tr></thead><tbody><tr><td>出现前 3.15 秒</td><td>在加载界面按下 Skip</td><td>加载界面收尾;片头在 2.1 秒后开始(期间显示“Preparing intro”)</td></tr><tr><td>出现前 0.47 / 0.07 秒</td><td>继续连点 2 次</td><td>落空:片头 Skip 还没有显示</td></tr><tr><td>+0.33 / +0.67 / +1.06 / +1.47 秒</td><td>连点 4 次,全部点在片头 Skip 上</td><td><strong>4 次都不响应,片头继续播放</strong></td></tr><tr><td>+2.50 秒</td><td>(没有操作)</td><td>上限到达,防误触解除</td></tr><tr><td>+3.86 秒</td><td>停顿 2.39 秒后点一次 Skip</td><td><strong>0.14 秒后跳过</strong>,新手教程开始</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video wide">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>“修复前会误跳过”没有在本轮重拍:依据是第一批发布候选的真实进入日志(片头只播了约 1.3 秒就被跳过)和原因定位。</li><li>手柄 B 键没有测试(它和空格键走同一个判定);没有真实触摸和真实手机,点击是在 Studio 里注入的真实鼠标事件。</li><li>录屏里看不到鼠标指针,每次点击的时刻以日志读数为准(见上表)。</li><li>一直连点、完全不停的玩家,会在片头 Skip 显示 2.5 秒后跳过片头。这是有意的取舍:此时仍在点,按“确实想跳过”处理。</li><li>第一次补录因测试脚本的时间没对上而作废(片头比预计晚开始约 2 秒,连点没有发出),重录一次后得到上面的结果。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">时刻(以片头 Skip 出现为 0)</th><th scope="col">操作</th><th scope="col">结果</th></tr></thead><tbody><tr><td>出现前 3.15 秒</td><td>在加载界面按下 Skip</td><td>加载界面收尾;片头在 2.1 秒后开始(期间显示“Preparing intro”)</td></tr><tr><td>出现前 0.47 / 0.07 秒</td><td>继续连点 2 次</td><td>落空:片头 Skip 还没有显示</td></tr><tr><td>+0.33 / +0.67 / +1.06 / +1.47 秒</td><td>连点 4 次,全部点在片头 Skip 上</td><td><strong>4 次都不响应,片头继续播放</strong></td></tr><tr><td>+2.50 秒</td><td>(没有操作)</td><td>上限到达,防误触解除</td></tr><tr><td>+3.86 秒</td><td>停顿 2.39 秒后点一次 Skip</td><td><strong>0.14 秒后跳过</strong>,新手教程开始</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline muted poster="media/loading-skip/intro-skip-guard-candidate.jpg" src="media/loading-skip/intro-skip-guard-candidate.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:加载界面按下 Skip(约第 2.5 秒)→ 片头开始 → 连点 4 次都没有跳过(第 5.9–7.1 秒)→ 停顿后点一次,片头结束(第 9.6 秒)。无声;录屏里看不到鼠标指针。 <a class="dl" href="media/loading-skip/intro-skip-guard-candidate.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
 </figure>
@@ -524,19 +836,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">15</span>
 		<div>
-			<h2>自动弹出的每日奖励,不再顶掉玩家刚打开的窗口</h2>
+			<h3>自动弹出的每日奖励,不再顶掉玩家刚打开的窗口</h3>
 			<p class="tags"><span class="tag">已发布 · 第四批 23:40</span><span class="tag">界面交互</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>点主界面左侧的入口按钮(Index、Shop 等)后,窗口打开一秒多就消失,换成了每日奖励窗口,看起来像“点了没反应”。这是最初反馈的“跳过新手教程后点 Index 点不开”的第二个原因(第一个原因见“主界面 Index 入口按钮偶尔点不开”)。</p><p>原因:每日奖励会在两个时刻自动弹出,进入游戏约 5 秒后,以及新手教程结束后。弹出前它本该先检查“玩家是不是正开着别的窗口”,但这段检查读的是一个早已没有任何代码创建的模糊效果对象,所以永远得出“没有窗口开着”;而界面同一时间只显示一个窗口,于是它一弹出就把玩家刚打开的窗口换掉。更新日志的自动弹出里有同一处失效的检查。</p><p>跳过教程后的真实流程(本轮实测):先是一段过场和追逐,期间左侧按钮栏隐藏,时长取决于玩家何时点击(实测 9 秒到 37 秒不等);按钮栏回来约 1 秒后,每日奖励弹出。这 1 秒内点开的窗口就会被顶掉。</p></div>
-		<div><h3>修复</h3><p>每日奖励和更新日志的自动弹出,改为读取窗口系统自己维护的“有主窗口打开”标记(任何主窗口打开或正在打开时为真,手机上同样有效)。有窗口开着时,弹窗<strong>推迟而不是取消</strong>:玩家关掉窗口约 1.2 秒后再弹出。</p><p>两处防重复:等待期间玩家自己打开过每日奖励,就不再自动弹;自动弹出开始等待时每日奖励已经在屏幕上,也不会在关闭后再弹一次。</p><p>没有开着窗口的玩家不受影响,弹出时刻与之前相同。只改了两个客户端脚本,界面外观没有变化。</p></div>
+		<div><h4>问题</h4><p>点主界面左侧的入口按钮(Index、Shop 等)后,窗口打开一秒多就消失,换成了每日奖励窗口,看起来像“点了没反应”。这是最初反馈的“跳过新手教程后点 Index 点不开”的第二个原因(第一个原因见“主界面 Index 入口按钮偶尔点不开”)。</p><p>原因:每日奖励会在两个时刻自动弹出,进入游戏约 5 秒后,以及新手教程结束后。弹出前它本该先检查“玩家是不是正开着别的窗口”,但这段检查读的是一个早已没有任何代码创建的模糊效果对象,所以永远得出“没有窗口开着”;而界面同一时间只显示一个窗口,于是它一弹出就把玩家刚打开的窗口换掉。更新日志的自动弹出里有同一处失效的检查。</p><p>跳过教程后的真实流程(本轮实测):先是一段过场和追逐,期间左侧按钮栏隐藏,时长取决于玩家何时点击(实测 9 秒到 37 秒不等);按钮栏回来约 1 秒后,每日奖励弹出。这 1 秒内点开的窗口就会被顶掉。</p></div>
+		<div><h4>修复</h4><p>每日奖励和更新日志的自动弹出,改为读取窗口系统自己维护的“有主窗口打开”标记(任何主窗口打开或正在打开时为真,手机上同样有效)。有窗口开着时,弹窗<strong>推迟而不是取消</strong>:玩家关掉窗口约 1.2 秒后再弹出。</p><p>两处防重复:等待期间玩家自己打开过每日奖励,就不再自动弹;自动弹出开始等待时每日奖励已经在屏幕上,也不会在关闭后再弹一次。</p><p>没有开着窗口的玩家不受影响,弹出时刻与之前相同。只改了两个客户端脚本,界面外观没有变化。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(线上已发布的代码,23:18,全新存档,真实鼠标点击):点 Index,0.10 秒后窗口打开,第 1.55 秒每日奖励弹出并把它换掉,Index 只显示了 1.45 秒(录屏)。</li><li><strong>修复后</strong>(发布候选,23:25,同样操作):Index 保持打开 3.59 秒,直到手动关闭;关闭后 1.25 秒每日奖励才弹出;关掉每日奖励后 9.75 秒内没有再次弹出(录屏)。</li><li>同一场候选试玩里的三个附加情形:每日奖励已经开着时又触发一次自动弹出,关闭后 12.7 秒内没有第二次弹出;不点任何按钮,每日奖励照常在 1.55 秒弹出;Index 开着时玩家自己点开每日奖励再关闭,10 秒内没有再弹。</li><li>发布前在开发版本上的更大范围测试(22:00、22:24、22:40,真实点击):改动前,在弹窗前 0.33–1.13 秒各时刻点开的 7 个窗口(Shop、Index)全部在 1.53–1.58 秒被顶掉;改动后同样 7 次全部保持打开。进入游戏的情形:改动前 Shop 打开 4.85 秒后被顶掉;改动后保持打开(31.5 秒后手动关闭),关闭后 1.25 秒每日奖励弹出。不点按钮时,进入游戏后每日奖励的弹出时刻不变(5.42 秒,改动前 5.40 秒)。</li><li>各场试玩的客户端和服务器日志均为 0 个错误;候选那一场的控制台输出由审阅者另行读过。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>录屏里的触发方式:跳过职业小提示后,测试脚本在点下 Index 的同一刻触发一次每日奖励的自动弹出(与教程结束时游戏自己触发的是同一段代码);其余全部是真实鼠标点击。原因是真实流程里从按钮栏回来到弹窗只有约 1 秒,时刻也不固定,无法稳定对准。</li><li>跳过教程后的完整真实流程只在线上版本上走过三遍用来确认时间线(过场、追逐、按钮栏回来、约 1 秒后每日奖励弹出),录屏没有放上页面。</li><li>更新日志的自动弹出改了同一处检查,但没有端到端验证:全新存档当天不会弹更新日志。</li><li>没有真实手机和真实触摸;没有在线上服务器上测试。</li><li>录屏里看不到鼠标指针,时刻以日志读数为准;角色头顶的名牌做了模糊处理。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th></th><th>修复前(线上版本)</th><th>修复后(发布候选)</th></tr></thead><tbody><tr><td>点下 Index</td><td>0.10 秒后窗口打开</td><td>0.10 秒后窗口打开</td></tr><tr><td>每日奖励自动弹出</td><td>点击后 <strong>1.55 秒</strong>弹出,顶掉 Index(只显示了 1.45 秒)</td><td>Index 开着期间<strong>不弹出</strong>(保持打开 3.59 秒,直到手动关闭)</td></tr><tr><td>关闭 Index 之后</td><td>(窗口已被顶掉)</td><td><strong>1.25 秒</strong>后每日奖励弹出</td></tr><tr><td>关闭每日奖励之后</td><td>(由测试脚本关闭)</td><td>9.75 秒内没有再次弹出</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>录屏里的触发方式:跳过职业小提示后,测试脚本在点下 Index 的同一刻触发一次每日奖励的自动弹出(与教程结束时游戏自己触发的是同一段代码);其余全部是真实鼠标点击。原因是真实流程里从按钮栏回来到弹窗只有约 1 秒,时刻也不固定,无法稳定对准。</li><li>跳过教程后的完整真实流程只在线上版本上走过三遍用来确认时间线(过场、追逐、按钮栏回来、约 1 秒后每日奖励弹出),录屏没有放上页面。</li><li>更新日志的自动弹出改了同一处检查,但没有端到端验证:全新存档当天不会弹更新日志。</li><li>没有真实手机和真实触摸;没有在线上服务器上测试。</li><li>录屏里看不到鼠标指针,时刻以日志读数为准;角色头顶的名牌做了模糊处理。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">修复前(线上版本)</th><th scope="col">修复后(发布候选)</th></tr></thead><tbody><tr><td>点下 Index</td><td>0.10 秒后窗口打开</td><td>0.10 秒后窗口打开</td></tr><tr><td>每日奖励自动弹出</td><td>点击后 <strong>1.55 秒</strong>弹出,顶掉 Index(只显示了 1.45 秒)</td><td>Index 开着期间<strong>不弹出</strong>(保持打开 3.59 秒,直到手动关闭)</td></tr><tr><td>关闭 Index 之后</td><td>(窗口已被顶掉)</td><td><strong>1.25 秒</strong>后每日奖励弹出</td></tr><tr><td>关闭每日奖励之后</td><td>(由测试脚本关闭)</td><td>9.75 秒内没有再次弹出</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/entry-daily/before-index-replaced-by-daily.jpg" src="media/entry-daily/before-index-replaced-by-daily.mp4"></video>
 	<figcaption><span class="kind">录屏</span>修复前(线上已发布版本):跳过职业小提示(第 1.3、2.2 秒)→ 点 Index(第 3.8 秒)→ 窗口打开 → 第 5.35 秒每日奖励弹出,把 Index 顶掉。无声;看不到鼠标指针。 <a class="dl" href="media/entry-daily/before-index-replaced-by-daily.mp4" download>下载 MP4(0.7 MB)</a></figcaption>
 </figure>
@@ -549,19 +861,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">16</span>
 		<div>
-			<h2>被追上后的复活提示框,不再被小提示的遮罩和每日奖励盖住</h2>
+			<h3>被追上后的复活提示框,不再被小提示的遮罩和每日奖励盖住</h3>
 			<p class="tags"><span class="tag">已发布 · 第五批 01:32</span><span class="tag">界面交互</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>被追上之后,玩家回到大厅,屏幕右侧会出现“You fell / First revive is free!”提示框:倒计时 5 秒,点“Revive FREE”可以回到刚才被追上的位置继续。它是一个限时的选择,但线上版本里有两样东西会在这 5 秒内盖到它上面。</p><p><strong>每日奖励</strong>:自动弹出前检查“有没有窗口开着”时,不把这个提示框算在内。实测提示框出现 1.10 秒后,每日奖励就弹出一个占大半个屏幕的窗口,提示框叠在它上面;复活回到关卡后,每日奖励窗口还留在屏幕上。</p><p><strong>新手小提示</strong>(例如“Roll your first hunter job”):小提示显示时会给整个屏幕加一层拦截点击的暗色遮罩,只留出它指向的按钮。如果小提示恰好在提示框出现时显示,遮罩排在“Revive FREE”按钮之上(实测持续 1.13 秒,直到每日奖励弹出把小提示收起)。</p><p>这是第四批修复每日奖励时观察到、当时记在“未完成”里的问题。</p></div>
-		<div><h3>修复</h3><p>每日奖励的自动弹出:复活提示框在屏幕上时,视为“有东西开着”,推迟到提示框消失之后再弹出(沿用第四批的推迟逻辑,不取消)。</p><p>小提示:把复活提示框加入“小提示需要让路”的名单(与抽卡结果弹窗同一机制)。提示框在屏幕上时小提示不显示,提示框消失后再出现;小提示本身的遮罩设计没有改动。</p><p>两个客户端脚本各改一处,界面外观没有变化。两处是一起发布的:只推迟每日奖励而不处理小提示的话,遮罩压在按钮上的时间会从约 1 秒变成约 4.5 秒(开发版本上按命中顺序实测)。</p></div>
+		<div><h4>问题</h4><p>被追上之后,玩家回到大厅,屏幕右侧会出现“You fell / First revive is free!”提示框:倒计时 5 秒,点“Revive FREE”可以回到刚才被追上的位置继续。它是一个限时的选择,但线上版本里有两样东西会在这 5 秒内盖到它上面。</p><p><strong>每日奖励</strong>:自动弹出前检查“有没有窗口开着”时,不把这个提示框算在内。实测提示框出现 1.10 秒后,每日奖励就弹出一个占大半个屏幕的窗口,提示框叠在它上面;复活回到关卡后,每日奖励窗口还留在屏幕上。</p><p><strong>新手小提示</strong>(例如“Roll your first hunter job”):小提示显示时会给整个屏幕加一层拦截点击的暗色遮罩,只留出它指向的按钮。如果小提示恰好在提示框出现时显示,遮罩排在“Revive FREE”按钮之上(实测持续 1.13 秒,直到每日奖励弹出把小提示收起)。</p><p>这是第四批修复每日奖励时观察到、当时记在“未完成”里的问题。</p></div>
+		<div><h4>修复</h4><p>每日奖励的自动弹出:复活提示框在屏幕上时,视为“有东西开着”,推迟到提示框消失之后再弹出(沿用第四批的推迟逻辑,不取消)。</p><p>小提示:把复活提示框加入“小提示需要让路”的名单(与抽卡结果弹窗同一机制)。提示框在屏幕上时小提示不显示,提示框消失后再出现;小提示本身的遮罩设计没有改动。</p><p>两个客户端脚本各改一处,界面外观没有变化。两处是一起发布的:只推迟每日奖励而不处理小提示的话,遮罩压在按钮上的时间会从约 1 秒变成约 4.5 秒(开发版本上按命中顺序实测)。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(与线上完全相同的代码,01:02,全新存档,跳过教程后用真实按键起跑、被追上):提示框出现 0.07 秒后,小提示的遮罩出现,按点击命中顺序排在“Revive FREE”之上,持续 1.13 秒;提示框出现 1.10 秒后每日奖励弹出,把小提示收起;真实鼠标点击在提示框出现 1.99 秒时点中按钮,复活成功,回到关卡时每日奖励窗口留在屏幕上(录屏)。</li><li><strong>修复后</strong>(发布候选,01:11,同样的操作):提示框在屏幕上期间,小提示的遮罩一次也没有出现,点击命中顺序里提示框的按钮始终在最前;每日奖励没有弹出;真实鼠标点击在提示框出现 2.06 秒时点中按钮,0.15 秒后复活成功,回到关卡(录屏)。</li><li><strong>不点按钮的情形</strong>(发布候选,01:13,另一份全新存档):提示框显示 5.17 秒后自行消失,期间 11 次采样里每日奖励都判定“不能弹出”,小提示遮罩没有出现;提示框消失 0.08 秒后小提示出现,1.08 秒后每日奖励弹出。关掉所有窗口后 0.20 秒小提示重新出现,没有丢。</li><li>第四批的内容在候选上重新走了一遍(同一场试玩,真实点击):点 Index 0.09 秒后打开,3.68 秒时手动关闭,关闭后 1.03 秒每日奖励弹出一次,之后 23 秒内没有再弹;每日奖励已开着时再触发自动弹出,关闭后 11.9 秒内没有第二次;不点任何按钮时每日奖励在 1.53 秒照常弹出。</li><li>修复前另有一场没有小提示的对照(00:51,线上代码):每日奖励在提示框出现 1.10 秒后弹出,在提示框背后停留 4.1 秒。</li><li>候选上三场试玩的客户端和服务器日志 0 个错误;最后一场的控制台输出由审阅者另行读过。</li><li><strong>发布后补测:第二次被追上时的付费提示框</strong>(次日 02:54):免费复活用掉后再次起跑、被追上,“Keep your run going?”提示框(12 Robux)出现。在购买和 Skip 两个按钮的中心读点击命中顺序,提示框的按钮都排在可点击元素的最前,情况与免费提示框相同;提示框在屏幕上期间没有小提示遮罩,每日奖励没有弹出。真实点击 Skip,0.17 秒后提示框关闭,玩家留在大厅;随后小提示(0.07 秒后)和每日奖励(1.1 秒后)照常出现。全程没有点购买。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>小提示出现的时刻是测试脚本对准的:在提示框出现的同一帧,用游戏自带的调试指令发出一次职业小提示(与游戏自己发小提示走的是同一段代码)。真实流程里小提示的时刻由服务器安排,跳过教程后第一次被追上时通常并不会正好出现(00:51 那一场就没有),所以这种重叠平时不一定遇得到。</li><li>“遮罩压着按钮时点击会被吞掉”没有用真实点击测到:修复前那一场的点击落在每日奖励已经把小提示收起之后,点中了。遮罩排在按钮之上是按点击命中顺序的读数判断的。</li><li>候选上观察到一个小瑕疵:复活回到关卡的瞬间,被推迟的小提示会闪现约 0.6 秒再收起(游戏本来就规定离开大厅后收起小提示)。只在跌落时恰好有小提示待显示才会出现,这次没有处理。</li><li>付费提示框上的购买按钮没有点(测试里不进行 Robux 购买),只验证了它没有被遮挡、Skip 可用;提示框出现 2.5 秒时的整框遮挡检查没有跑到(提示框在 1.28 秒时已被 Skip 关闭)。补测跑在已发布的版本 428 加上教程、冲刺两项未发布的草稿上,本项涉及的脚本没有草稿。</li><li>更新日志的自动弹出没有改,也没有测;没有真实手机和真实触摸;没有在线上服务器上测试。</li><li>录屏里看不到鼠标指针,时刻以日志读数为准;角色头顶的名牌和排行榜上的名字做了模糊处理。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th></th><th>修复前(线上版本)</th><th>修复后(发布候选)</th></tr></thead><tbody><tr><td>小提示的遮罩</td><td>提示框出现 <strong>0.07 秒</strong>后出现,排在 Revive FREE 之上,持续 1.13 秒</td><td>提示框在屏幕上期间<strong>不出现</strong></td></tr><tr><td>每日奖励自动弹出</td><td>提示框出现 <strong>1.10 秒</strong>后弹出,提示框叠在它上面</td><td>提示框在屏幕上期间<strong>不弹出</strong>;不点按钮时,提示框消失 1.08 秒后才弹出</td></tr><tr><td>真实点击 Revive FREE</td><td>1.99 秒时点中(此时每日奖励已把小提示收起),复活成功</td><td>2.06 秒时点中,复活成功</td></tr><tr><td>复活回到关卡后</td><td>每日奖励窗口留在屏幕上</td><td>没有窗口;被推迟的小提示闪现约 0.6 秒后收起</td></tr><tr><td>不点按钮,留在大厅</td><td>(这一场没有测)</td><td>提示框 5.17 秒后消失,0.08 秒后小提示出现</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>小提示出现的时刻是测试脚本对准的:在提示框出现的同一帧,用游戏自带的调试指令发出一次职业小提示(与游戏自己发小提示走的是同一段代码)。真实流程里小提示的时刻由服务器安排,跳过教程后第一次被追上时通常并不会正好出现(00:51 那一场就没有),所以这种重叠平时不一定遇得到。</li><li>“遮罩压着按钮时点击会被吞掉”没有用真实点击测到:修复前那一场的点击落在每日奖励已经把小提示收起之后,点中了。遮罩排在按钮之上是按点击命中顺序的读数判断的。</li><li>候选上观察到一个小瑕疵:复活回到关卡的瞬间,被推迟的小提示会闪现约 0.6 秒再收起(游戏本来就规定离开大厅后收起小提示)。只在跌落时恰好有小提示待显示才会出现,这次没有处理。</li><li>付费提示框上的购买按钮没有点(测试里不进行 Robux 购买),只验证了它没有被遮挡、Skip 可用;提示框出现 2.5 秒时的整框遮挡检查没有跑到(提示框在 1.28 秒时已被 Skip 关闭)。补测跑在已发布的版本 428 加上教程、冲刺两项未发布的草稿上,本项涉及的脚本没有草稿。</li><li>更新日志的自动弹出没有改,也没有测;没有真实手机和真实触摸;没有在线上服务器上测试。</li><li>录屏里看不到鼠标指针,时刻以日志读数为准;角色头顶的名牌和排行榜上的名字做了模糊处理。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col"></th><th scope="col">修复前(线上版本)</th><th scope="col">修复后(发布候选)</th></tr></thead><tbody><tr><td>小提示的遮罩</td><td>提示框出现 <strong>0.07 秒</strong>后出现,排在 Revive FREE 之上,持续 1.13 秒</td><td>提示框在屏幕上期间<strong>不出现</strong></td></tr><tr><td>每日奖励自动弹出</td><td>提示框出现 <strong>1.10 秒</strong>后弹出,提示框叠在它上面</td><td>提示框在屏幕上期间<strong>不弹出</strong>;不点按钮时,提示框消失 1.08 秒后才弹出</td></tr><tr><td>真实点击 Revive FREE</td><td>1.99 秒时点中(此时每日奖励已把小提示收起),复活成功</td><td>2.06 秒时点中,复活成功</td></tr><tr><td>复活回到关卡后</td><td>每日奖励窗口留在屏幕上</td><td>没有窗口;被推迟的小提示闪现约 0.6 秒后收起</td></tr><tr><td>不点按钮,留在大厅</td><td>(这一场没有测)</td><td>提示框 5.17 秒后消失,0.08 秒后小提示出现</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/revive-card/before-tip-dim-and-daily-on-card.jpg" src="media/revive-card/before-tip-dim-and-daily-on-card.mp4"></video>
 	<figcaption><span class="kind">录屏</span>修复前(线上版本的代码):被追上回到大厅,右侧“You fell”提示框刚出现,职业小提示和它的暗色遮罩就一起出现(画面变暗,只有 Class 按钮是亮的)→ 约第 1.1 秒每日奖励窗口弹出,提示框叠在它上面 → 约第 2.0 秒点 Revive FREE → 约第 3 秒回到关卡,每日奖励窗口还在。无声;看不到鼠标指针。 <a class="dl" href="media/revive-card/before-tip-dim-and-daily-on-card.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
 </figure>
@@ -578,19 +890,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">17</span>
 		<div>
-			<h2>最大字号下,Summon 概率列表和 Merge 的一行说明不再重叠</h2>
+			<h3>最大字号下,Summon 概率列表和 Merge 的一行说明不再重叠</h3>
 			<p class="tags"><span class="tag">已发布 · 第五批 01:32</span><span class="tag">移动端</span><span class="tag">文字</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>把游戏内的文字大小调到最大一档(Largest)时,手机画面上 Summon 窗口左侧的概率列表有两行互相压住:“S-Rank 0.09%”和“National 0.01%”这两行里,稀有度名称和概率数字重叠(iPhone 13 尺寸下各 8.8 个设计像素),名称的最后一个字母被数字盖住。Merge 窗口底部的 “Auto merge” 和它右边的说明文字连在一起(重叠 1.4 个设计像素)。默认的 Medium 字号下两处都正常。</p><p>原因:每一行里名称和数字两个文字框是按固定比例摆放的,两个框本身就有一段重叠;字号放大后两段文字都变宽,就压到了一起。</p><p>第四批时的第一版改法消除了重叠,但实测会让 14 个标签里的 9 个缩小 10–15%,其中 5 个所在的行原本并不重叠,所以当时没有发布。</p></div>
-		<div><h3>修复</h3><p>概率列表改为按每一行数字的实际宽度分配空间:先量出这一行概率数字的文字宽度,数字框取它的 3.3 倍,但最多占一行的 42%;剩下的宽度全部给稀有度名称。两个框不再重叠。</p><p>Merge 窗口:把右侧说明文字向右挪 10 个设计像素,“Auto merge” 标签本身不变。</p><p>只改了一个客户端脚本和一处界面位置。默认的 Medium 字号下,概率列表 14 个标签的大小和位置与改动前完全相同。</p></div>
+		<div><h4>问题</h4><p>把游戏内的文字大小调到最大一档(Largest)时,手机画面上 Summon 窗口左侧的概率列表有两行互相压住:“S-Rank 0.09%”和“National 0.01%”这两行里,稀有度名称和概率数字重叠(iPhone 13 尺寸下各 8.8 个设计像素),名称的最后一个字母被数字盖住。Merge 窗口底部的 “Auto merge” 和它右边的说明文字连在一起(重叠 1.4 个设计像素)。默认的 Medium 字号下两处都正常。</p><p>原因:每一行里名称和数字两个文字框是按固定比例摆放的,两个框本身就有一段重叠;字号放大后两段文字都变宽,就压到了一起。</p><p>第四批时的第一版改法消除了重叠,但实测会让 14 个标签里的 9 个缩小 10–15%,其中 5 个所在的行原本并不重叠,所以当时没有发布。</p></div>
+		<div><h4>修复</h4><p>概率列表改为按每一行数字的实际宽度分配空间:先量出这一行概率数字的文字宽度,数字框取它的 3.3 倍,但最多占一行的 42%;剩下的宽度全部给稀有度名称。两个框不再重叠。</p><p>Merge 窗口:把右侧说明文字向右挪 10 个设计像素,“Auto merge” 标签本身不变。</p><p>只改了一个客户端脚本和一处界面位置。默认的 Medium 字号下,概率列表 14 个标签的大小和位置与改动前完全相同。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(与线上完全相同的代码,01:07,iPhone 13 尺寸 785×389,Largest 字号):概率列表 7 行里有 2 行重叠(S-Rank 0.09% 和 National 0.01%,各 8.8 个设计像素);Merge 的 “Auto merge” 与说明文字重叠 1.4 个设计像素(截图)。同一场里 Medium 字号下两处都不重叠。</li><li><strong>修复后</strong>(发布候选,01:25,同样的画面和字号):7 行全部不重叠,名称和数字之间最近的一行还隔着 9.5 个设计像素;Merge 的两段文字之间有 8.6 个设计像素的间隔,说明文字到右侧 “Merge all” 按钮还有 24.9 个屏幕像素。Merge 两段文字的字号没有变(截图)。</li><li>Medium 字号(同一场候选试玩):概率列表 14 个标签逐个比对,大小和位置的差值都是 0;Merge 只有说明文字右移了约 5 个屏幕像素,字号不变。</li><li><strong>发布后补测</strong>(线上版本的代码,发布后 01:51 和 02:05 两场试玩,iPhone 13 尺寸):Large 字号下,概率列表改动前后画出来完全一样(名称 11 像素、数字 10 像素,每行至少还有 44 个设计像素的余量);Larger 字号下改动前后都不重叠,最近的一行间隔从 0.4 变为 9.5 个设计像素。Merge 的 “Auto merge” 与说明文字在这两档下改动前同样重叠 1.4 个设计像素,现在间隔 8.6,字号不变。</li><li>发布前在开发版本上用同样的参数还量过另外两种画面:iPhone 7 尺寸(666×374)Largest 字号下,重叠从 3 行变为 0 行;桌面窗口(1097×586)改动前后都不重叠。</li><li>修复前后两场试玩的客户端日志均为 0 个错误;候选那一场的控制台输出由审阅者另行读过,两张 Largest 截图也由审阅者逐张看过。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>代价:Largest 字号下,14 个标签里有 9 个比改动前小。前五行每个标签最多小 1 像素;原本重叠的两行为了放得下,数字从 18、19 像素降到 14、16 像素(最多小 22%),名称各小 1 像素。C-Rank 的名称反而大了 1 像素。逐行数字见下表。</li><li>Larger 字号下,概率列表 14 个标签里有 7 个比改动前小 1–2 像素(S-Rank 一行的数字从 16 降到 14 像素,另有六个名称各小 1 像素),而这一档改动前本来就不重叠。Large、Larger 两档只在 iPhone 13 尺寸上量过;iPhone 7 尺寸和桌面窗口只量了 Largest 和 Medium。</li><li>桌面窗口(1097×586)Largest 字号下,14 个标签里有 3 个比原来小 1–2 像素(B-Rank、A-Rank、National 三行的名称)。</li><li>数字框“最多占一行的 42%”这个上限,可用范围很窄(大约 41.4%–42.2% 之间才能既不重叠、前五行又基本不缩小)。它只在 iPhone 13、iPhone 7 和一种桌面窗口尺寸上量过,其他屏幕宽度没有测。</li><li>没有做“按每行文字长度自动调整字号”这种更彻底的改法;没有在真实手机上测试。</li><li>截图顶部的黄色文字条是测试工具加的说明,不属于游戏画面。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>iPhone 13 尺寸,Largest 字号</th><th>修复前(线上版本)</th><th>修复后(发布候选)</th></tr></thead><tbody><tr><td>E-Rank 56%(名称 / 数字的绘制字号,像素)</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>D-Rank 28%</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>C-Rank 12%</td><td>16 / 20</td><td>17 / 20</td></tr><tr><td>B-Rank 3.5%</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>A-Rank 0.4%</td><td>15 / 20</td><td>14 / 19</td></tr><tr><td>S-Rank 0.09%</td><td>16 / 18,<strong>重叠 8.8</strong></td><td>15 / 14,不重叠</td></tr><tr><td>National 0.01%</td><td>13 / 19,<strong>重叠 8.8</strong></td><td>12 / 16,不重叠</td></tr><tr><td>Merge 的 “Auto merge” 与说明文字</td><td><strong>重叠 1.4</strong></td><td>间隔 8.6</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>代价:Largest 字号下,14 个标签里有 9 个比改动前小。前五行每个标签最多小 1 像素;原本重叠的两行为了放得下,数字从 18、19 像素降到 14、16 像素(最多小 22%),名称各小 1 像素。C-Rank 的名称反而大了 1 像素。逐行数字见下表。</li><li>Larger 字号下,概率列表 14 个标签里有 7 个比改动前小 1–2 像素(S-Rank 一行的数字从 16 降到 14 像素,另有六个名称各小 1 像素),而这一档改动前本来就不重叠。Large、Larger 两档只在 iPhone 13 尺寸上量过;iPhone 7 尺寸和桌面窗口只量了 Largest 和 Medium。</li><li>桌面窗口(1097×586)Largest 字号下,14 个标签里有 3 个比原来小 1–2 像素(B-Rank、A-Rank、National 三行的名称)。</li><li>数字框“最多占一行的 42%”这个上限,可用范围很窄(大约 41.4%–42.2% 之间才能既不重叠、前五行又基本不缩小)。它只在 iPhone 13、iPhone 7 和一种桌面窗口尺寸上量过,其他屏幕宽度没有测。</li><li>没有做“按每行文字长度自动调整字号”这种更彻底的改法;没有在真实手机上测试。</li><li>截图顶部的黄色文字条是测试工具加的说明,不属于游戏画面。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">iPhone 13 尺寸,Largest 字号</th><th scope="col">修复前(线上版本)</th><th scope="col">修复后(发布候选)</th></tr></thead><tbody><tr><td>E-Rank 56%(名称 / 数字的绘制字号,像素)</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>D-Rank 28%</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>C-Rank 12%</td><td>16 / 20</td><td>17 / 20</td></tr><tr><td>B-Rank 3.5%</td><td>16 / 20</td><td>15 / 20</td></tr><tr><td>A-Rank 0.4%</td><td>15 / 20</td><td>14 / 19</td></tr><tr><td>S-Rank 0.09%</td><td>16 / 18,<strong>重叠 8.8</strong></td><td>15 / 14,不重叠</td></tr><tr><td>National 0.01%</td><td>13 / 19,<strong>重叠 8.8</strong></td><td>12 / 16,不重叠</td></tr><tr><td>Merge 的 “Auto merge” 与说明文字</td><td><strong>重叠 1.4</strong></td><td>间隔 8.6</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/mobile-text-odds/before-summon-odds-largest.jpg" data-zoom><img loading="lazy" src="media/mobile-text-odds/before-summon-odds-largest.jpg" alt="Summon 窗口,iPhone 13 尺寸、Largest 字号:左侧概率列表的最后两行,“S-Rank”和“National”的末尾被数字压住。"></a>
 	<figcaption><span class="kind">修复前(线上版本)</span>Summon 窗口,iPhone 13 尺寸、Largest 字号:左侧概率列表的最后两行,“S-Rank”和“National”的末尾被数字压住。</figcaption>
 </figure>
@@ -611,19 +923,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">18</span>
 		<div>
-			<h2>商店卡片的扫光,在金色和橙色卡片上不再偏弱</h2>
+			<h3>商店卡片的扫光,在金色和橙色卡片上不再偏弱</h3>
 			<p class="tags"><span class="tag">已发布 · 第五批 01:32</span><span class="tag">商店</span><span class="tag">视觉</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>商店里每张礼包卡片每隔几秒会有一道斜向的亮带扫过(扫光,第一批加入的动效)。亮带是固定 22% 不透明度的白色:在红色、紫色这类深色卡片上很明显,在金色、橙色这类本身就很亮的卡片上几乎看不出来。</p><p>实测(桌面窗口,扫光最亮一帧与静止画面的灰度差):金色卡片比红、紫两张的平均值弱 43%,橙色弱 25%。</p></div>
-		<div><h3>修复</h3><p>扫光的不透明度改为按卡片底色的亮度计算:底色越亮,不透明度越高,最高 45%;深色卡片保持 22% 不变。按现在的四种卡片,金色用 33%,橙色用 26%,红色和紫色仍是 22%。</p><p>只改了商店动效模块里的扫光强度,扫光的时长、角度、宽度和出现间隔都没有变。</p></div>
+		<div><h4>问题</h4><p>商店里每张礼包卡片每隔几秒会有一道斜向的亮带扫过(扫光,第一批加入的动效)。亮带是固定 22% 不透明度的白色:在红色、紫色这类深色卡片上很明显,在金色、橙色这类本身就很亮的卡片上几乎看不出来。</p><p>实测(桌面窗口,扫光最亮一帧与静止画面的灰度差):金色卡片比红、紫两张的平均值弱 43%,橙色弱 25%。</p></div>
+		<div><h4>修复</h4><p>扫光的不透明度改为按卡片底色的亮度计算:底色越亮,不透明度越高,最高 45%;深色卡片保持 22% 不变。按现在的四种卡片,金色用 33%,橙色用 26%,红色和紫色仍是 22%。</p><p>只改了商店动效模块里的扫光强度,扫光的时长、角度、宽度和出现间隔都没有变。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>发布候选</strong>(01:21,桌面窗口,同一场试玩里连续触发三次扫光:本次改动的强度、用测试参数设回线上版本的固定 22%、一组更强的对照参数)。金色、橙色卡片与红紫两张平均值的差距,用三种量法比较:灰度差,金色从弱 43.1% 变为弱 13.7%,橙色从弱 25.2% 变为弱 14.5%;对比度,金色从弱 40.8% 变为弱 4.6%,橙色从弱 18.3% 变为弱 3.7%;感知亮度差,金色从弱 27.2% 变为强 11.5%,橙色从弱 10.0% 变为强 4.0%。三种量法下都在 ±15% 以内(录屏、截图)。</li><li>手机画面(发布前在开发版本上用同样的参数,00:40,iPhone 13 横屏 749×389):金色为弱 15.7% / 弱 7.1% / 强 9.5%,橙色为弱 14.9% / 弱 7.7% / 强 1.5%(同样三种量法;另外两种取样方式的结果相近)。同一场里固定 22% 时,金色为弱 44.9% / 43.3% / 29.8%。</li><li>更强的两组对照参数没有采用:它们让金色卡片的感知亮度差反过来比红紫卡片强 21%–28%。</li><li>扫光结束、关闭商店后 1.6 秒和 3.1 秒各查一次,动效占用的资源计数都回到基线;客户端和服务器 0 个错误,控制台输出由审阅者另行读过。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>差别是量出来的,肉眼看比较细微:单帧截图里不容易看出,录屏放慢到一半速度后能看到金色卡片上的亮带更清楚一些。</li><li>按灰度差这一种量法,金色和橙色仍比红紫卡片弱约 14%(手机上金色为弱 15.3%–15.7%,略超出 ±15%);没有继续调高,是因为按感知亮度量它们已经比红紫卡片强了。</li><li>手机竖屏没有测;没有在真实手机上测试。</li><li>录屏约每秒 14 帧(有丢帧),0.65 秒的扫光只有 9 帧左右;读数取的是连续 3–4 帧都稳定的峰值。</li><li>以后新增其他底色的卡片会自动按亮度取值,但没有逐一实测。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>桌面窗口,发布候选</th><th>线上版本(固定 22%)</th><th>本次改动</th></tr></thead><tbody><tr><td>金色卡片的扫光不透明度</td><td>22%</td><td>33%</td></tr><tr><td>橙色卡片</td><td>22%</td><td>26%</td></tr><tr><td>红色、紫色卡片</td><td>22%</td><td>22%(不变)</td></tr><tr><td>金色与红紫平均的差距(灰度差 / 对比度 / 感知亮度差)</td><td><strong>−43.1%</strong> / −40.8% / −27.2%</td><td>−13.7% / −4.6% / +11.5%</td></tr><tr><td>橙色与红紫平均的差距</td><td><strong>−25.2%</strong> / −18.3% / −10.0%</td><td>−14.5% / −3.7% / +4.0%</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>差别是量出来的,肉眼看比较细微:单帧截图里不容易看出,录屏放慢到一半速度后能看到金色卡片上的亮带更清楚一些。</li><li>按灰度差这一种量法,金色和橙色仍比红紫卡片弱约 14%(手机上金色为弱 15.3%–15.7%,略超出 ±15%);没有继续调高,是因为按感知亮度量它们已经比红紫卡片强了。</li><li>手机竖屏没有测;没有在真实手机上测试。</li><li>录屏约每秒 14 帧(有丢帧),0.65 秒的扫光只有 9 帧左右;读数取的是连续 3–4 帧都稳定的峰值。</li><li>以后新增其他底色的卡片会自动按亮度取值,但没有逐一实测。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">桌面窗口,发布候选</th><th scope="col">线上版本(固定 22%)</th><th scope="col">本次改动</th></tr></thead><tbody><tr><td>金色卡片的扫光不透明度</td><td>22%</td><td>33%</td></tr><tr><td>橙色卡片</td><td>22%</td><td>26%</td></tr><tr><td>红色、紫色卡片</td><td>22%</td><td>22%(不变)</td></tr><tr><td>金色与红紫平均的差距(灰度差 / 对比度 / 感知亮度差)</td><td><strong>−43.1%</strong> / −40.8% / −27.2%</td><td>−13.7% / −4.6% / +11.5%</td></tr><tr><td>橙色与红紫平均的差距</td><td><strong>−25.2%</strong> / −18.3% / −10.0%</td><td>−14.5% / −3.7% / +4.0%</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/shop-sheen/sheen-published-then-candidate.jpg" src="media/shop-sheen/sheen-published-then-candidate.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选上的同一场试玩,放慢到一半速度:前半段是用测试参数设回线上版本固定 22% 时的一次扫光,后半段是本次改动的强度。看左上的金色卡片和右下的橙色卡片。无声;画面只截取了商店窗口,顶部的文字条是后期加的说明。 <a class="dl" href="media/shop-sheen/sheen-published-then-candidate.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
 </figure>
@@ -636,19 +948,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">19</span>
 		<div>
-			<h2>片头里的石像换上新建模的脸,并从平静连续变形成狞笑</h2>
+			<h3>片头里的石像换上新建模的脸,并从平静连续变形成狞笑</h3>
 			<p class="tags"><span class="tag">已发布 · 第六批 02:37</span><span class="tag">片头</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>片头(神殿那一段,约 28 秒)里,石像在第 6.4 秒从平静变成狞笑。原来的做法是在 6.4 秒把整张脸的贴图直接换成狞笑的脸,只有嘴、眼、牙三处的顶点随后移动。</p><p>这一项是重做:用 Sculta 重新建一个头部模型,并让整张脸连续变形,而不是换贴图。</p></div>
-		<div><h3>修复</h3><p>头部换成用 Sculta 建的新模型,平静和狞笑两个形态各 8,748 个顶点、10,540 个面;五官和尖牙是模型本身的形状,不再靠贴图。</p><p>6.4–7.0 秒之间,3,171 个顶点从平静形态移向狞笑形态:嘴张开、眼睛眯成缝、露出尖牙是一次连续的变形。眼部的光、脸色的升温和额头裂纹的消退跟随同一条曲线。</p><p>原来的脸完整保留作为回退:平台接口不可用、新模型加载不到,或加载到的数据与预期不符时,影片自动使用原来的脸,不报错,片头其余部分不受影响。</p><p>另有一个总开关(片头资源上的一个属性),不改脚本就能切回原来的脸。</p><p>变形过程中被 Skip 打断时,影片照常收尾并释放新脸占用的资源。</p></div>
+		<div><h4>问题</h4><p>片头(神殿那一段,约 28 秒)里,石像在第 6.4 秒从平静变成狞笑。原来的做法是在 6.4 秒把整张脸的贴图直接换成狞笑的脸,只有嘴、眼、牙三处的顶点随后移动。</p><p>这一项是重做:用 Sculta 重新建一个头部模型,并让整张脸连续变形,而不是换贴图。</p></div>
+		<div><h4>修复</h4><p>头部换成用 Sculta 建的新模型,平静和狞笑两个形态各 8,748 个顶点、10,540 个面;五官和尖牙是模型本身的形状,不再靠贴图。</p><p>6.4–7.0 秒之间,3,171 个顶点从平静形态移向狞笑形态:嘴张开、眼睛眯成缝、露出尖牙是一次连续的变形。眼部的光、脸色的升温和额头裂纹的消退跟随同一条曲线。</p><p>原来的脸完整保留作为回退:平台接口不可用、新模型加载不到,或加载到的数据与预期不符时,影片自动使用原来的脸,不报错,片头其余部分不受影响。</p><p>另有一个总开关(片头资源上的一个属性),不改脚本就能切回原来的脸。</p><p>变形过程中被 Skip 打断时,影片照常收尾并释放新脸占用的资源。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>变形进行到一半时按 Skip</strong>(发布候选,全新存档的真实首次进入):在影片时间 6.73 秒、变形进度 0.913 时按下(变形区间是 6.4–7.0 秒)。片头直接结束,镜头回到玩家,片头相关的标记全部清除,教程第一步正常出现。发布前在开发版本上排练过两次,落点相同(6.73 秒,进度 0.914 和 0.912),同样干净结束。</li><li><strong>新脸的整段影片</strong>(发布候选,同一场试玩内重播):从头播到尾(27.6 秒处结束),结束时变形进度为 1,镜头和状态恢复正常。</li><li><strong>强制回退的整段影片</strong>(发布候选,用只在 Studio 里生效的测试开关模拟“接口被拒绝”):影片改用原来的脸播完(27.5 秒处结束),没有报错或警告,镜头和状态恢复正常。</li><li><strong>线上代码对照</strong>:装入本批内容之前,在与线上完全相同的代码上录下了整段影片(27.6 秒处结束),本页的“旧脸”画面来自这一段。</li><li><strong>开销</strong>:变形的 0.6 秒内,片头脚本每帧耗时平均 0.71–0.78 毫秒(最高 1.10 毫秒),其中变形本身约 0.5 毫秒;影片其余时间约 0.23 毫秒,回退到旧脸时同一段为 0.26 毫秒。整段影片最慢的一帧是 13.0 毫秒(新脸)和 11.4 毫秒(回退),来自影片自身的其他事件,两者相当。首次进入时新脸的预加载用了 2.74 秒,回退时 0.62 秒。</li><li><strong>报错</strong>:三段候选影片所在的整场试玩里,客户端日志共 7 行,没有任何一行来自片头或脸部脚本,0 条报错。</li><li><strong>代码复核</strong>:片头脚本的 19 处改动逐处读过;被删掉的 10 行在不使用新头部时都以相同的数值保留,也就是回退时的行为与线上版本一致。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>上线后要看到新脸,需要在 dash 体验的设置里开启“Allow Mesh / Image APIs”</strong>(体验设置里的安全一栏)。这是体验所有者才能改的设置,本次没有改动。未开启时玩家看到的是原来的石像,片头照常播放。</li><li>平台真正拒绝接口的情况在 Studio 里做不出来,只验证了用测试开关强制回退的情况。设置开启后,新模型在线上能否正常加载、在真实手机上的表现,需要在线上实际进一次游戏才能确认。</li><li>变形进行到一半时如果某一步失败,脸会停在当时的形态直到片头结束(不报错,片头继续)。这种情况没有出现过,在 Studio 里也没有办法制造出来。</li><li>眼缝上的光是一层始终显示在最前面的界面元素,Studio 的截图和录屏工具不绘制它,所以本页的录屏里都看不到这层光(旧脸的红眼睛画在贴图上,所以能看到)。新脸眼缝上橙色光的位置和形状是用一份能被录到的替身比对的,真实效果没有录屏。</li><li>新脸和回退的整段影片是同一场试玩里的重播,不是全新进入;全新进入只录了按 Skip 的那一段。</li><li>录屏约 10 帧/秒,0.6 秒的变形在录屏里只有 6 帧左右,游戏里实际更连贯。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>录制的影片</th><th>条件</th><th>结果</th></tr></thead><tbody><tr><td>变形中途按 Skip</td><td>发布候选,全新存档首次进入;6.73 秒按下,变形进度 0.913</td><td><strong>干净结束</strong>,教程第一步出现</td></tr><tr><td>新脸整段</td><td>发布候选,重播</td><td>播完(27.6 秒),状态正常</td></tr><tr><td>强制回退整段</td><td>发布候选,测试开关模拟接口被拒绝</td><td>旧脸播完(27.5 秒),无报错无警告</td></tr><tr><td>线上代码整段</td><td>装入本批内容之前</td><td>旧脸播完(27.6 秒)</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>上线后要看到新脸,需要在 dash 体验的设置里开启“Allow Mesh / Image APIs”</strong>(体验设置里的安全一栏)。这是体验所有者才能改的设置,本次没有改动。未开启时玩家看到的是原来的石像,片头照常播放。</li><li>平台真正拒绝接口的情况在 Studio 里做不出来,只验证了用测试开关强制回退的情况。设置开启后,新模型在线上能否正常加载、在真实手机上的表现,需要在线上实际进一次游戏才能确认。</li><li>变形进行到一半时如果某一步失败,脸会停在当时的形态直到片头结束(不报错,片头继续)。这种情况没有出现过,在 Studio 里也没有办法制造出来。</li><li>眼缝上的光是一层始终显示在最前面的界面元素,Studio 的截图和录屏工具不绘制它,所以本页的录屏里都看不到这层光(旧脸的红眼睛画在贴图上,所以能看到)。新脸眼缝上橙色光的位置和形状是用一份能被录到的替身比对的,真实效果没有录屏。</li><li>新脸和回退的整段影片是同一场试玩里的重播,不是全新进入;全新进入只录了按 Skip 的那一段。</li><li>录屏约 10 帧/秒,0.6 秒的变形在录屏里只有 6 帧左右,游戏里实际更连贯。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">录制的影片</th><th scope="col">条件</th><th scope="col">结果</th></tr></thead><tbody><tr><td>变形中途按 Skip</td><td>发布候选,全新存档首次进入;6.73 秒按下,变形进度 0.913</td><td><strong>干净结束</strong>,教程第一步出现</td></tr><tr><td>新脸整段</td><td>发布候选,重播</td><td>播完(27.6 秒),状态正常</td></tr><tr><td>强制回退整段</td><td>发布候选,测试开关模拟接口被拒绝</td><td>旧脸播完(27.5 秒),无报错无警告</td></tr><tr><td>线上代码整段</td><td>装入本批内容之前</td><td>旧脸播完(27.6 秒)</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/god-face/face-old-vs-new.jpg" src="media/god-face/face-old-vs-new.mp4"></video>
 	<figcaption><span class="kind">录屏</span>同一段影片(约第 5–8 秒),放慢到一半速度。左:线上版本的代码在 Studio 里播放(Studio 里接口是开启的,所以旧脸带着它自己的嘴部动作);右:发布候选上的新脸。无声;顶部的文字是后期加的说明。 <a class="dl" href="media/god-face/face-old-vs-new.mp4" download>下载 MP4(0.4 MB)</a></figcaption>
 </figure>
@@ -673,19 +985,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">20</span>
 		<div>
-			<h2>新手战斗教程的句子提示换成动态图形提示</h2>
+			<h3>新手战斗教程的句子提示换成动态图形提示</h3>
 			<p class="tags"><span class="tag">已发布 · 第七批 05:57</span><span class="tag">新手教程</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>新手战斗教程的每一步都靠卡片上的两行英文句子说明要做什么,例如第二步是“Counter-dash when the guard flashes red! / On red, press DASH again!”。新玩家要先读完句子才知道该按哪里、什么时候按。</p><p>这些句子在手机上还有一处多出来的词:第二、三步的副标题显示成“On red, press press DASH again!”(用鼠标时是“press click again!”)。</p><p>这一项的要求是减少或去掉文字提示,用动态的 2D 图形代替。</p></div>
-		<div><h3>修复</h3><p>每一步的卡片换成一个图形加进度点,句子去掉:攻击是剑痕,反击是闪电,按住是双刃,最后一击是骷髅,传送台是核心,木桩是假人,完成是对勾。</p><p>要按的地方有动态标记:电脑上是鼠标图示,手机上是套在 DASH 按钮上的圆环和箭头。反击那一步,标记在红光窗口出现时亮起;按住那一步,按住期间显示“HOLD”。</p><p>只有玩家大约 6 秒没有动作时,才补一个两三个词的短提示(手机“Tap DASH”“DASH on red!”“Hold DASH!”,电脑“Click!”“Click on red!”“Hold click!”)。还没冲进战斗时,短提示是“先冲过去”的那个词,进入战斗后才换成这一步的词。</p><p>要走过去的位置(传送台、木桩)用场景里的光柱加屏幕边缘的箭头标出。</p><p>标记跟着真实的 DASH 按钮走:换了设备布局,标记在 1 秒内跟到新位置,并在鼠标图示和触屏圆环之间切换。</p><p>教程结束后第一次进关卡时会出现一个“点这里”的图示。这一次不再同时显示“Click to dash”的文字,之后的关卡照旧显示。</p><p>原来的句子保留作为回退:图形模块加载失败时自动用回句子;另有一个总开关(一个属性),不改脚本就能切回句子。</p></div>
+		<div><h4>问题</h4><p>新手战斗教程的每一步都靠卡片上的两行英文句子说明要做什么,例如第二步是“Counter-dash when the guard flashes red! / On red, press DASH again!”。新玩家要先读完句子才知道该按哪里、什么时候按。</p><p>这些句子在手机上还有一处多出来的词:第二、三步的副标题显示成“On red, press press DASH again!”(用鼠标时是“press click again!”)。</p><p>这一项的要求是减少或去掉文字提示,用动态的 2D 图形代替。</p></div>
+		<div><h4>修复</h4><p>每一步的卡片换成一个图形加进度点,句子去掉:攻击是剑痕,反击是闪电,按住是双刃,最后一击是骷髅,传送台是核心,木桩是假人,完成是对勾。</p><p>要按的地方有动态标记:电脑上是鼠标图示,手机上是套在 DASH 按钮上的圆环和箭头。反击那一步,标记在红光窗口出现时亮起;按住那一步,按住期间显示“HOLD”。</p><p>只有玩家大约 6 秒没有动作时,才补一个两三个词的短提示(手机“Tap DASH”“DASH on red!”“Hold DASH!”,电脑“Click!”“Click on red!”“Hold click!”)。还没冲进战斗时,短提示是“先冲过去”的那个词,进入战斗后才换成这一步的词。</p><p>要走过去的位置(传送台、木桩)用场景里的光柱加屏幕边缘的箭头标出。</p><p>标记跟着真实的 DASH 按钮走:换了设备布局,标记在 1 秒内跟到新位置,并在鼠标图示和触屏圆环之间切换。</p><p>教程结束后第一次进关卡时会出现一个“点这里”的图示。这一次不再同时显示“Click to dash”的文字,之后的关卡照旧显示。</p><p>原来的句子保留作为回退:图形模块加载失败时自动用回句子;另有一个总开关(一个属性),不改脚本就能切回句子。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>发布流程里先把全部草稿移出,在与线上完全相同的代码上录下手机画面的三张卡片和“反击”这一步的片段;装入候选后在同样的位置重录。对照图和并排片段见下。</li><li>候选,手机模拟画面:卡片区域的文字只剩“Skip tutorial”,没有句子。攻击卡是剑痕加 7 个进度点,DASH 按钮上有圆环和箭头,按钮上方是短提示“Tap DASH”;反击卡是闪电;按住卡是双刃,左侧多一个“红圈里的剑 → 空格”的示意。</li><li>候选,手机,“按住”这一步:点一下冲进去,之后只按一次并按住 0.74 秒;按住期间短提示变成“HOLD”,DASH 按钮外出现红圈,随后直接进入最后一击、对峙和传送台。</li><li>候选,电脑窗口:攻击卡出现鼠标图示,闲置 6.1 秒后出现“Click!”;按住卡左侧是“红圈里的鼠标 → 空格”;完成卡是对勾加 7 个绿色进度点,没有文字。</li><li>候选,教程中途死亡(电脑,在反击卡上把生命值设为 0):复活后 0.2–0.3 秒旧图形层淡出、新图形层建立,1.08 秒出现“Oops”提示,1.4 秒时对象数回到基线(1 个活动图形、层内 126 个对象),2.6 秒回到“攻击”这一步。没有出现第二个图形层,没有残留。</li><li>候选,教程完成后:活动图形 0 个,图形层内 0 个对象(只留一个空容器),教程界面的对象数从 79 降到 49,教程相关的标记全部清除。</li><li>发布前在开发版本上,用真实输入从第一步走到完成:手机画面 2 次,电脑窗口 1 次。每一步服务器发来的步骤与卡片图形一一对应(7 步依次是剑痕、闪电、双刃、骷髅、核心、假人、对勾)。测试探针的记录,开发版本 5 场共 1805 行、候选这一场 800 行,没有一行出现“图形与步骤不一致”“文字与图形不一致”或“无主的图形”。</li><li>开发版本上另外验证过:在按住卡上真实点击 Skip 后图形层同样清空;从设置里 Restart 重玩教程,第一张卡在第二次点击后 0.45 秒出现,对象数与首次相同,只有一个图形层;“点这里”图示那一关,图示出现而“Click to dash”文字不出现,下一关文字恢复。</li><li>第一批发布的 Equip Best 小教程在这一批的代码上复查:在大厅里一次按压完成,提示圈和遮罩消失。</li><li>控制台里只有已知的几行提示,没有与图形提示有关的报错。</li><li>发布后补录(06:15 和 06:31 两场,开发版本;教程脚本与线上相同,只多一处尚未发布的回退句子措辞修改,图形提示不经过它)。(1) 按住卡上闲置:卡片出现 6.13 秒后出现“Tap DASH”;冲进战斗、错过红光后 6.15 秒出现“Hold DASH!”,一直保持到片段结束。(2) 手机画面从通过“按住”一路到完成:最后一击、对峙、传送台、回到大厅后的木桩练习(1/5 到 5/5)、完成卡,全部是图形;完成后图形层清空。测试探针记录 265 行,没有一行不一致。两段片段见下。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>全部验证在 Studio 里完成:手机是一种机型的模拟画面,电脑是一个窗口尺寸;没有用真实手机,手柄没有测。短提示是英文,其他语言没有测。</li><li>回退用的句子在第七批里没有改:手机上第二、三步的副标题是“press press DASH”。只有图形模块加载失败或打开总开关时才会看到。这一行已随第八批改好并发布(手机显示“On red, press DASH again!”,鼠标显示“On red, click again!”)。</li><li>电脑窗口的完成卡是用调试命令跳到完成后截的;真实输入走到完成是在开发版本上。</li><li>“点这里”图示那一关只在电脑窗口上验证;重玩教程只看了第一张卡。</li><li>短提示与角色头顶名牌的位置关系只核对了两处(远处一处与计算一致,近处一张截图里不重叠),其余位置只做了计算。</li><li>测试中遇到过一次:完成教程约 1 分钟后每日奖励窗口弹出,挡住设置按钮约 1.5 秒。这是原有行为,没有处理。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>步骤</th><th>卡片图形</th><th>电脑</th><th>手机</th></tr></thead><tbody><tr><td>1 攻击</td><td>剑痕</td><td>鼠标图示;闲置后“Click!”</td><td>DASH 按钮上的圆环和箭头;闲置后“Tap DASH”</td></tr><tr><td>2 反击</td><td>闪电</td><td>红光时图示亮起;“Click on red!”</td><td>红光时圆环亮起;“DASH on red!”</td></tr><tr><td>3 按住</td><td>双刃</td><td>按住期间“HOLD”;闲置后“Hold click!”</td><td>按住期间“HOLD”;闲置后“Hold DASH!”</td></tr><tr><td>4 最后一击</td><td>骷髅(约 0.5 秒)</td><td>—</td><td>—</td></tr><tr><td>5 对峙</td><td>进度点(3–4.4 秒)</td><td>—</td><td>—</td></tr><tr><td>6 传送台</td><td>核心</td><td>光柱和边缘箭头;“Step here”</td><td>同左</td></tr><tr><td>7 木桩练习</td><td>假人</td><td>光柱和边缘箭头;计数 n/5</td><td>同左</td></tr><tr><td>完成</td><td>对勾(2.7 秒)</td><td>—</td><td>—</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>全部验证在 Studio 里完成:手机是一种机型的模拟画面,电脑是一个窗口尺寸;没有用真实手机,手柄没有测。短提示是英文,其他语言没有测。</li><li>回退用的句子在第七批里没有改:手机上第二、三步的副标题是“press press DASH”。只有图形模块加载失败或打开总开关时才会看到。这一行已随第八批改好并发布(手机显示“On red, press DASH again!”,鼠标显示“On red, click again!”)。</li><li>电脑窗口的完成卡是用调试命令跳到完成后截的;真实输入走到完成是在开发版本上。</li><li>“点这里”图示那一关只在电脑窗口上验证;重玩教程只看了第一张卡。</li><li>短提示与角色头顶名牌的位置关系只核对了两处(远处一处与计算一致,近处一张截图里不重叠),其余位置只做了计算。</li><li>测试中遇到过一次:完成教程约 1 分钟后每日奖励窗口弹出,挡住设置按钮约 1.5 秒。这是原有行为,没有处理。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">步骤</th><th scope="col">卡片图形</th><th scope="col">电脑</th><th scope="col">手机</th></tr></thead><tbody><tr><td>1 攻击</td><td>剑痕</td><td>鼠标图示;闲置后“Click!”</td><td>DASH 按钮上的圆环和箭头;闲置后“Tap DASH”</td></tr><tr><td>2 反击</td><td>闪电</td><td>红光时图示亮起;“Click on red!”</td><td>红光时圆环亮起;“DASH on red!”</td></tr><tr><td>3 按住</td><td>双刃</td><td>按住期间“HOLD”;闲置后“Hold click!”</td><td>按住期间“HOLD”;闲置后“Hold DASH!”</td></tr><tr><td>4 最后一击</td><td>骷髅(约 0.5 秒)</td><td>—</td><td>—</td></tr><tr><td>5 对峙</td><td>进度点(3–4.4 秒)</td><td>—</td><td>—</td></tr><tr><td>6 传送台</td><td>核心</td><td>光柱和边缘箭头;“Step here”</td><td>同左</td></tr><tr><td>7 木桩练习</td><td>假人</td><td>光柱和边缘箭头;计数 n/5</td><td>同左</td></tr><tr><td>完成</td><td>对勾(2.7 秒)</td><td>—</td><td>—</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/tutorial-cues/counter-beat-old-new.jpg" src="media/tutorial-cues/counter-beat-old-new.mp4"></video>
 	<figcaption><span class="kind">录屏</span>左:线上版本(句子);右:第七批候选(图形)。手机模拟画面,同一段流程:攻击卡 → 点一下 → 反击卡,然后冲进战斗、红光时反击、进入“按住”这一步;中间约 10 秒的站立等待已剪掉。无声;角色头顶的名字已模糊;顶部的文字是后期加的说明。 <a class="dl" href="media/tutorial-cues/counter-beat-old-new.mp4" download>下载 MP4(0.7 MB)</a></figcaption>
 </figure>
@@ -718,37 +1030,37 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">21</span>
 		<div>
-			<h2>教程第三步“按住”被判失败后反复重试的问题,以及连续失败时的辅助</h2>
+			<h3>教程第三步“按住”被判失败后反复重试的问题,以及连续失败时的辅助</h3>
 			<p class="tags"><span class="tag">已发布 · 第七批 05:57</span><span class="tag">新手教程</span><span class="tag">问题修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>教程第三步要求红光出现时按住 DASH。如果玩家冲向怪物时手指一直没有松开(本来就按着),游戏不把这只手指算作“按住”:角色冲过去以后不出现红光,要松开再按一次才能继续。玩家做的其实符合要求,却可能一直卡在这一步。</p><p>连续失败没有任何放宽:窗口始终是 0.5 秒,失败多少次都只是重来。</p><p>失败时如果正好耗尽护盾(倒地复活),这一次不计入失败次数。</p><p>还有一处时序问题:等待服务器确认的占位计时器,可能在窗口或反击已经确认之后把它撤销。</p></div>
-		<div><h3>修复</h3><p>第三步:冲进战斗时一直按着的手指,在红光窗口打开时直接算作这次“按住”,一次按住就能通过。只在教程第三步生效,第二步和普通战斗不变。</p><p>红光打开时已经按下的手指也被接受(记录的是手指真正按下的时刻)。</p><p>同一步连续失败的辅助:第 2 次失败后,窗口从 0.5 秒放宽到 1.2 秒;第 4 次失败后,由服务器直接带玩家完成这一次连击。</p><p>失败先计数、再结算伤害,所以耗尽护盾倒地复活的那一次也计入,不会出现“失败了却不算”的循环。</p><p>占位计时器不再撤销已经确认的窗口或反击。</p><p>冲刺速度的调节系数已随这一批装入,但数值保持 1.0,速度没有变化;加速单独发布(见“尚未完成”)。</p></div>
+		<div><h4>问题</h4><p>教程第三步要求红光出现时按住 DASH。如果玩家冲向怪物时手指一直没有松开(本来就按着),游戏不把这只手指算作“按住”:角色冲过去以后不出现红光,要松开再按一次才能继续。玩家做的其实符合要求,却可能一直卡在这一步。</p><p>连续失败没有任何放宽:窗口始终是 0.5 秒,失败多少次都只是重来。</p><p>失败时如果正好耗尽护盾(倒地复活),这一次不计入失败次数。</p><p>还有一处时序问题:等待服务器确认的占位计时器,可能在窗口或反击已经确认之后把它撤销。</p></div>
+		<div><h4>修复</h4><p>第三步:冲进战斗时一直按着的手指,在红光窗口打开时直接算作这次“按住”,一次按住就能通过。只在教程第三步生效,第二步和普通战斗不变。</p><p>红光打开时已经按下的手指也被接受(记录的是手指真正按下的时刻)。</p><p>同一步连续失败的辅助:第 2 次失败后,窗口从 0.5 秒放宽到 1.2 秒;第 4 次失败后,由服务器直接带玩家完成这一次连击。</p><p>失败先计数、再结算伤害,所以耗尽护盾倒地复活的那一次也计入,不会出现“失败了却不算”的循环。</p><p>占位计时器不再撤销已经确认的窗口或反击。</p><p>冲刺速度的调节系数已随这一批装入,但数值保持 1.0,速度没有变化;加速单独发布(见“尚未完成”)。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li>发布前,在与线上完全相同的代码上记录了三行基准:第二步里手指按住 1.5 秒(没有多打一下、没有判失败)、普通关卡里的按住连击(成功)、普通关卡里不按键(按预期超时);服务器、客户端报错均为 0。</li><li>候选上同一套测试脚本共 11 行,全部通过,见下表。按压是在游戏处理冲刺按钮的入口注入的,不依赖真实指针和窗口焦点。</li><li>“冲进去时一直按着”在每方向 100 毫秒的模拟网络延迟下同样一次按住通过。</li><li>普通战斗不受影响:服务器发给客户端的窗口消息里,普通战斗 2 条、教程第二步 13 条都没有“接受已按住的手指”的标记,第三步 13 条全部带有;普通关卡的两行结果与发布前一致(按住成功,与发布前相差 12 毫秒;不按键超时)。</li><li>运行中服务器上的脚本长度与候选一致;服务器、客户端报错均为 0。</li><li>发布前在开发版本上另用真实鼠标补测过一次“晚按住”:为了让真实鼠标赶得上,测试时把窗口临时放宽到 20 秒(仅测试会话内),在第 5.55 秒按下并按住 1.8 秒,成功。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>按压全部是注入的模拟按压,没有用真实手指或真实手机;真实鼠标只在开发版本上补测过一次(见上)。</li><li>网络延迟只测了每方向 100 毫秒;丢包没有测。</li><li>发布前的基准场只跑了 3 行。“冲进去时一直按着会卡住”是此前在开发版本上发现并复现的,没有在这一批的发布前基准场里重新复现。</li><li>普通关卡不按键超时的那一行,发布前和候选都记录到两次“放弃这次按键”的调用(相隔约 0.27 秒)。这是原有行为,这一批没有改。</li><li>表里“另两种手指时序”这一行只记录了通过与否,没有单独的画面。</li><li>冲刺加速没有随这一批发布:调节系数当时保持 1.0。加速已随第八批发布(见“冲刺速度加快到原来的 1.3 倍”)。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>情况</th><th>做法</th><th>候选上的结果</th></tr></thead><tbody><tr><td>连续失败的辅助</td><td>第二步和第三步的第一次失败都被做成耗尽护盾(倒地复活),之后继续故意失败</td><td>失败次数依次计为 1、2、3、4;第 2 次后窗口放宽;第 4 次后由服务器带玩家完成;没有出现“倒地后不计数”的循环</td></tr><tr><td>冲进去时一直按着(无延迟)</td><td>第三步:按下 DASH 冲过去,手指不松</td><td>一次按住通过</td></tr><tr><td>冲进去时一直按着(每方向 100 毫秒延迟)</td><td>同上</td><td>一次按住通过</td></tr><tr><td>先点一下再按住</td><td>点一下冲过去,红光时再按住</td><td>通过(按下到确认 0.252 秒)</td></tr><tr><td>第二步里手指按住不放</td><td>第二步只需要点一下;手指按住 1.5 秒</td><td>与发布前相同:没有多打一下,没有判失败</td></tr><tr><td>普通的按住</td><td>红光时按下并按住</td><td>通过</td></tr><tr><td>红光打开时手指已经按下</td><td>红光前按下,不松开</td><td>通过</td></tr><tr><td>另两种手指时序</td><td>多余的按压;被接受的手指中途抬起</td><td>两行都通过</td></tr><tr><td>普通关卡的按住连击</td><td>教程之外的第一关</td><td>通过,与发布前一致</td></tr><tr><td>普通关卡不按键</td><td>教程之外的第一关,红光时不按</td><td>按预期超时,与发布前一致</td></tr></tbody></table></div>
-	
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>按压全部是注入的模拟按压,没有用真实手指或真实手机;真实鼠标只在开发版本上补测过一次(见上)。</li><li>网络延迟只测了每方向 100 毫秒;丢包没有测。</li><li>发布前的基准场只跑了 3 行。“冲进去时一直按着会卡住”是此前在开发版本上发现并复现的,没有在这一批的发布前基准场里重新复现。</li><li>普通关卡不按键超时的那一行,发布前和候选都记录到两次“放弃这次按键”的调用(相隔约 0.27 秒)。这是原有行为,这一批没有改。</li><li>表里“另两种手指时序”这一行只记录了通过与否,没有单独的画面。</li><li>冲刺加速没有随这一批发布:调节系数当时保持 1.0。加速已随第八批发布(见“冲刺速度加快到原来的 1.3 倍”)。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">情况</th><th scope="col">做法</th><th scope="col">候选上的结果</th></tr></thead><tbody><tr><td>连续失败的辅助</td><td>第二步和第三步的第一次失败都被做成耗尽护盾(倒地复活),之后继续故意失败</td><td>失败次数依次计为 1、2、3、4;第 2 次后窗口放宽;第 4 次后由服务器带玩家完成;没有出现“倒地后不计数”的循环</td></tr><tr><td>冲进去时一直按着(无延迟)</td><td>第三步:按下 DASH 冲过去,手指不松</td><td>一次按住通过</td></tr><tr><td>冲进去时一直按着(每方向 100 毫秒延迟)</td><td>同上</td><td>一次按住通过</td></tr><tr><td>先点一下再按住</td><td>点一下冲过去,红光时再按住</td><td>通过(按下到确认 0.252 秒)</td></tr><tr><td>第二步里手指按住不放</td><td>第二步只需要点一下;手指按住 1.5 秒</td><td>与发布前相同:没有多打一下,没有判失败</td></tr><tr><td>普通的按住</td><td>红光时按下并按住</td><td>通过</td></tr><tr><td>红光打开时手指已经按下</td><td>红光前按下,不松开</td><td>通过</td></tr><tr><td>另两种手指时序</td><td>多余的按压;被接受的手指中途抬起</td><td>两行都通过</td></tr><tr><td>普通关卡的按住连击</td><td>教程之外的第一关</td><td>通过,与发布前一致</td></tr><tr><td>普通关卡不按键</td><td>教程之外的第一关,红光时不按</td><td>按预期超时,与发布前一致</td></tr></tbody></table></div>
+
 </section>
 <section class="fix" id="dash-speed">
 	<header>
 		<span class="num">22</span>
 		<div>
-			<h2>冲刺速度加快到原来的 1.3 倍</h2>
+			<h3>冲刺速度加快到原来的 1.3 倍</h3>
 			<p class="tags"><span class="tag">已发布 · 第八批 11:45</span><span class="tag">冲刺</span><span class="tag">手感</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>冲刺的飞行偏慢:一次中等距离的冲刺要飞 0.3–0.5 秒,连续击杀时节奏拖沓。目标是适当加快,让手感更利落。</p></div>
-		<div><h3>修复</h3><p>把冲刺速度系数从 1.0 调到 1.3(这个系数在第七批已经装入,当时保持 1.0)。飞行速度从每秒 220 格变为 286 格;最短飞行时间从 0.12 秒变为 0.092 秒,最长从 0.55 秒变为 0.423 秒。落点和可冲刺的距离上限(145 格)不变;落地后等待服务器确认的时间窗口随之从 0.55 秒缩短为 0.423 秒。</p><p>只改了配置里的一个数字,客户端和服务器读的是同一个值。</p></div>
+		<div><h4>问题</h4><p>冲刺的飞行偏慢:一次中等距离的冲刺要飞 0.3–0.5 秒,连续击杀时节奏拖沓。目标是适当加快,让手感更利落。</p></div>
+		<div><h4>修复</h4><p>把冲刺速度系数从 1.0 调到 1.3(这个系数在第七批已经装入,当时保持 1.0)。飞行速度从每秒 220 格变为 286 格;最短飞行时间从 0.12 秒变为 0.092 秒,最长从 0.55 秒变为 0.423 秒。落点和可冲刺的距离上限(145 格)不变;落地后等待服务器确认的时间窗口随之从 0.55 秒缩短为 0.423 秒。</p><p>只改了配置里的一个数字,客户端和服务器读的是同一个值。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(与线上完全相同的代码,原速 1.0,11:10):固定路线 8 次冲刺全部由服务器确认击杀;16 / 36 / 136 格三种距离的飞行时间为 0.120 / 0.164 / 0.550 秒;冲向传送垫后,在 0 和 250 毫秒两种模拟延迟下都确认回到大厅;服务器、客户端 0 报错。</li><li><strong>修复后</strong>(发布候选,系数 1.3,11:29):同一条路线 8 次冲刺全部确认(结果在 0.05–0.07 秒内返回);三种距离的飞行时间为 0.092 / 0.126 / 0.423 秒,与按 1.3 算出的预期逐项相同,落点误差 0;传送垫在两种延迟下都确认回到大厅;0 报错。运行中的客户端读到的系数是 1.3(速度 286,最短 0.0923 秒,最长 0.4231 秒)。</li><li>发布前在开发版本上,原速和 1.3 放在同一场试玩里对照:8 种距离(16–136 格)的飞行时间都是原速的 0.767–0.770 倍(1/1.3 = 0.769);传送垫在 0 / 100 / 250 / 400 毫秒四种模拟延迟下,两种速度都确认回到大厅;把帧率压到约 30 帧时,一次 16 格的冲刺只渲染 2 帧,飞行时间和落点误差(0)不变。</li><li>新手教程在 1.3 下完整走了三遍(其中一遍用“一次按住直通”):每一步 0 次失败,传送垫、回大厅、木桩练习 5/5、完成卡都正常。发布候选上又走了两遍,结果相同。</li><li>无尽模式(1.3):136 次冲刺,135 次确认;没有确认的一次是全程最后一下,目标是要打多下的怪,测试在这一下之后就结束了。服务器看到的目标距离最大 137 格(超过 170 格才会被忽略);服务器与客户端的位置差平均 2.9 格、最大 16.4 格(原速时 1.6 / 9.1 格)。原速对照场 91 次冲刺全部确认。</li><li>首领战(同一场试玩里 1.3 和 1.0 各打一遍):10 个小怪全部确认,对峙判定通过,首领残血后再冲一次,0.62 秒内确认击杀;两种速度走的路径相同,0 报错。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li><strong>镜头瞬间拉近(原有问题,加速后可能更常见)</strong>:冲刺穿过怪物之后,镜头有时被这只怪物的身体挡住,画面约 0.1 秒(6 帧)被怪物身体占满。原速就有:今天各场合计,原速 58 次飞行里出现 6 次,1.3 下 28 次飞行里出现 5 次;其中发布候选这一场,1.3 的 10 次飞行里出现了 4 次(下面的片段里能看到),把系数临时设回 1.0 的那一场 10 次里是 0 次。样本太小,不能确定加速是否让它更频繁。修复列为下一项工作(见“尚未完成”)。</li><li>所有验证都在 Roblox Studio 里,由测试脚本发出冲刺;没有在真实手机或线上服务器上测。网络延迟只在“冲向传送垫”这一项上模拟过。</li><li>测试脚本曾经飞向 195–221 格外的目标(游戏自己只给玩家 145 格以内的目标),这 3 次服务器按设计不予处理;改用游戏自己的选敌规则后没有再出现。</li><li>首领房里,对峙结束后原地站着不动,过一会儿会被追逐者抓住送回大厅。这是原有设计,与冲刺速度无关,记在这里备查。</li><li>对比片段的左半边(原速)是在线上代码上录的,录屏开始得晚,只录到第 3 次击杀之后;两段在第 4 次击杀处对齐,所以只对比了路线的后半段。在候选代码上把系数临时设回 1.0 又录过两次:一次数据完整(8 次全部确认、镜头记录 0 次拉近)但画面被自动弹出的每日奖励窗口挡住,一次第一下就遇到要打多下的怪而中止;这两段都没有用上。</li><li>片段里的大字“Recommended: Lv.20”是关卡入口的世界文字;“NEW: …”是新功能提示条。角色头顶的名牌在录制时由测试脚本隐藏。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>项目</th><th>原速 1.0(线上代码)</th><th>1.3(发布候选)</th><th>比值</th></tr></thead><tbody><tr><td>16 格的冲刺</td><td>0.120 秒</td><td>0.092 秒</td><td>0.77</td></tr><tr><td>36 格的冲刺</td><td>0.164 秒</td><td>0.126 秒</td><td>0.77</td></tr><tr><td>136 格的冲刺(达到最长飞行时间)</td><td>0.550 秒</td><td>0.423 秒</td><td>0.77</td></tr><tr><td>冲向传送垫(63.6 格)</td><td>0.289 秒</td><td>0.222 秒</td><td>0.77</td></tr><tr><td>固定路线 8 次冲刺的总用时</td><td>8.05 秒</td><td>7.12 秒</td><td>0.88(含每次击杀后的固定等待)</td></tr><tr><td>路线击杀确认</td><td>8 / 8</td><td>8 / 8</td><td>—</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>镜头瞬间拉近(原有问题,加速后可能更常见)</strong>:冲刺穿过怪物之后,镜头有时被这只怪物的身体挡住,画面约 0.1 秒(6 帧)被怪物身体占满。原速就有:今天各场合计,原速 58 次飞行里出现 6 次,1.3 下 28 次飞行里出现 5 次;其中发布候选这一场,1.3 的 10 次飞行里出现了 4 次(下面的片段里能看到),把系数临时设回 1.0 的那一场 10 次里是 0 次。样本太小,不能确定加速是否让它更频繁。修复列为下一项工作(见“尚未完成”)。</li><li>所有验证都在 Roblox Studio 里,由测试脚本发出冲刺;没有在真实手机或线上服务器上测。网络延迟只在“冲向传送垫”这一项上模拟过。</li><li>测试脚本曾经飞向 195–221 格外的目标(游戏自己只给玩家 145 格以内的目标),这 3 次服务器按设计不予处理;改用游戏自己的选敌规则后没有再出现。</li><li>首领房里,对峙结束后原地站着不动,过一会儿会被追逐者抓住送回大厅。这是原有设计,与冲刺速度无关,记在这里备查。</li><li>对比片段的左半边(原速)是在线上代码上录的,录屏开始得晚,只录到第 3 次击杀之后;两段在第 4 次击杀处对齐,所以只对比了路线的后半段。在候选代码上把系数临时设回 1.0 又录过两次:一次数据完整(8 次全部确认、镜头记录 0 次拉近)但画面被自动弹出的每日奖励窗口挡住,一次第一下就遇到要打多下的怪而中止;这两段都没有用上。</li><li>片段里的大字“Recommended: Lv.20”是关卡入口的世界文字;“NEW: …”是新功能提示条。角色头顶的名牌在录制时由测试脚本隐藏。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">项目</th><th scope="col">原速 1.0(线上代码)</th><th scope="col">1.3(发布候选)</th><th scope="col">比值</th></tr></thead><tbody><tr><td>16 格的冲刺</td><td>0.120 秒</td><td>0.092 秒</td><td>0.77</td></tr><tr><td>36 格的冲刺</td><td>0.164 秒</td><td>0.126 秒</td><td>0.77</td></tr><tr><td>136 格的冲刺(达到最长飞行时间)</td><td>0.550 秒</td><td>0.423 秒</td><td>0.77</td></tr><tr><td>冲向传送垫(63.6 格)</td><td>0.289 秒</td><td>0.222 秒</td><td>0.77</td></tr><tr><td>固定路线 8 次冲刺的总用时</td><td>8.05 秒</td><td>7.12 秒</td><td>0.88(含每次击杀后的固定等待)</td></tr><tr><td>路线击杀确认</td><td>8 / 8</td><td>8 / 8</td><td>—</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/dash-speed/route-old-new.jpg" src="media/dash-speed/route-old-new.mp4"></video>
 	<figcaption><span class="kind">录屏</span>同一条固定路线的后半段(第 4 次击杀起),正常速度播放,两段在第 4 次击杀处对齐。左:线上代码,原速 1.0;右:发布候选,1.3 倍——每一下飞得更快,第 8 次击杀和冲向下一关都更早。右边约 3.0–3.4 秒之间能看到镜头瞬间拉近(见“未覆盖”第一条)。每次击杀后的等待是测试脚本固定的,所以总用时的差距比单次飞行的差距小。无声。 <a class="dl" href="media/dash-speed/route-old-new.mp4" download>下载 MP4(1.2 MB)</a></figcaption>
 </figure>
@@ -765,19 +1077,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">23</span>
 		<div>
-			<h2>新手教程:快速连点时,第二步和第三步的提示不再被跳过</h2>
+			<h3>新手教程:快速连点时,第二步和第三步的提示不再被跳过</h3>
 			<p class="tags"><span class="tag">已发布 · 第八批 11:45</span><span class="tag">新手教程</span><span class="tag">问题修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>教程前几步里,每完成一步,下一步的提示要等 0.65 秒才发出。如果玩家在这 0.65 秒内又点了一下(连点时几乎必然如此),角色已经冲进下一场战斗,这条提示就被取消,之后也不会补发。</p><p>结果:连点的玩家在第二步(红光时再冲一次)和第三步(红光时按住)完全看不到提示,顶部的步骤条也停在第一步;失败以后只是重来,仍然没有提示。</p><p>第七批发布后的补录里见过一次“按住这一步被直接带过”。排查后在测试脚本里复现了同样的过程:冲进去的那一下按住约 1 秒,就同时满足了“按住”,而“按住”的提示从头到尾没有出现。用真实触屏没有复现当时那一次。</p><p>另有一处措辞:图形提示加载失败时回退用的句子里,手机上第二、三步的副标题是“press press DASH”,多了一个 press。</p></div>
-		<div><h3>修复</h3><p>玩家冲进战斗时,如果这一步的提示还没有发出,就立刻发出(只发提示,不重复引导光束和目标标记);原定 0.65 秒后的那一次随之取消,不会出现两张。</p><p>只在教程的前四步、练习没有中止、还有目标可指时生效;找不到目标时什么都不发,不会误报“练习目标不可用”。</p><p>“连续失败 4 次后由服务器带玩家通过”的辅助保持不变。</p><p>回退句子:第二步改为“On red, {dash} again!”,第三步改为“On red, {dash} and HOLD!”(手机上显示 press DASH,鼠标显示 click)。</p></div>
+		<div><h4>问题</h4><p>教程前几步里,每完成一步,下一步的提示要等 0.65 秒才发出。如果玩家在这 0.65 秒内又点了一下(连点时几乎必然如此),角色已经冲进下一场战斗,这条提示就被取消,之后也不会补发。</p><p>结果:连点的玩家在第二步(红光时再冲一次)和第三步(红光时按住)完全看不到提示,顶部的步骤条也停在第一步;失败以后只是重来,仍然没有提示。</p><p>第七批发布后的补录里见过一次“按住这一步被直接带过”。排查后在测试脚本里复现了同样的过程:冲进去的那一下按住约 1 秒,就同时满足了“按住”,而“按住”的提示从头到尾没有出现。用真实触屏没有复现当时那一次。</p><p>另有一处措辞:图形提示加载失败时回退用的句子里,手机上第二、三步的副标题是“press press DASH”,多了一个 press。</p></div>
+		<div><h4>修复</h4><p>玩家冲进战斗时,如果这一步的提示还没有发出,就立刻发出(只发提示,不重复引导光束和目标标记);原定 0.65 秒后的那一次随之取消,不会出现两张。</p><p>只在教程的前四步、练习没有中止、还有目标可指时生效;找不到目标时什么都不发,不会误报“练习目标不可用”。</p><p>“连续失败 4 次后由服务器带玩家通过”的辅助保持不变。</p><p>回退句子:第二步改为“On red, {dash} again!”,第三步改为“On red, {dash} and HOLD!”(手机上显示 press DASH,鼠标显示 click)。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(与线上完全相同的代码,11:16 和 11:24 两场,测试脚本每 0.2 秒点一次):服务器发给客户端的提示只有第 1 步(开场)和第 4 步(清掉最后一个守卫)两条。中间依次经过“进入第 2 步 → 冲进战斗 → 进入第 3 步 → 冲进战斗 → 反击失败 → 重试 → 冲进战斗 → 反击”,没有第 2 步和第 3 步的提示。两场一致(分别重试了 1 次和 2 次)。</li><li><strong>修复后</strong>(发布候选,11:32,同样的连点):提示依次是第 1 步、第 2 步(反击)、第 3 步(按住)、第 4 步;第 2、3 步的提示都紧跟在“冲进战斗”之后发出。这一场没有失败。</li><li>同一场候选试玩里又完整走了两遍教程(一遍正常操作,一遍“一次按住直通”):提示顺序都是第 1、2、3、4 步、对峙、传送垫、保存、木桩;每一步 0 次失败;分别在 11.5 秒和 11.2 秒走完。</li><li>发布前在开发版本上测了几种按键时序(一次按住、连点、提前缓冲的一下):“按住”这一步的提示都在冲进战斗后 0.001 秒内发出,比红光窗口早约 0.47–0.65 秒;连点并连续失败的那一场共出现 5 张“按住”提示(开场一张,4 次重试各一张),没有重复,第 4 次失败后照常由辅助带过。</li><li>以上各场服务器、客户端报错均为 0。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>按键全部由测试脚本注入;原计划的“真实鼠标在上一步完成后 0.2–0.4 秒内点一下”没有做。没有在真实手机上测。</li><li>连点通过时,每张提示只显示约 1 秒就进入下一步:提示出现了,但时间很短。</li><li>“线上版本”这半边的录屏,录制时 Studio 窗口处于最小化,只录到了界面层,游戏世界是黑的;界面内容完整。另一段画面正常的线上版本录屏里带有角色头顶的名字,没有公开。</li><li>回退句子只有在图形提示模块加载失败或打开总开关时才会看到;这一批没有重新截图,措辞此前在开发版本上验证过(手机“On red, press DASH again!”,鼠标“On red, click again!”)。</li><li>鼠标操作时“按住”这一步的闲置短提示是“Hold click!”,措辞略怪,没有改。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>连点通过教程时,服务器发出的提示</th><th>线上版本(第七批)</th><th>第八批</th></tr></thead><tbody><tr><td>第 1 步:冲刺攻击</td><td>有</td><td>有</td></tr><tr><td>第 2 步:红光时再冲一次(反击)</td><td>没有</td><td>有,冲进战斗时发出</td></tr><tr><td>第 3 步:红光时按住</td><td>没有</td><td>有,冲进战斗时发出</td></tr><tr><td>第 4 步:清掉最后一个守卫</td><td>有</td><td>有</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>按键全部由测试脚本注入;原计划的“真实鼠标在上一步完成后 0.2–0.4 秒内点一下”没有做。没有在真实手机上测。</li><li>连点通过时,每张提示只显示约 1 秒就进入下一步:提示出现了,但时间很短。</li><li>“线上版本”这半边的录屏,录制时 Studio 窗口处于最小化,只录到了界面层,游戏世界是黑的;界面内容完整。另一段画面正常的线上版本录屏里带有角色头顶的名字,没有公开。</li><li>回退句子只有在图形提示模块加载失败或打开总开关时才会看到;这一批没有重新截图,措辞此前在开发版本上验证过(手机“On red, press DASH again!”,鼠标“On red, click again!”)。</li><li>鼠标操作时“按住”这一步的闲置短提示是“Hold click!”,措辞略怪,没有改。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">连点通过教程时,服务器发出的提示</th><th scope="col">线上版本(第七批)</th><th scope="col">第八批</th></tr></thead><tbody><tr><td>第 1 步:冲刺攻击</td><td>有</td><td>有</td></tr><tr><td>第 2 步:红光时再冲一次(反击)</td><td>没有</td><td>有,冲进战斗时发出</td></tr><tr><td>第 3 步:红光时按住</td><td>没有</td><td>有,冲进战斗时发出</td></tr><tr><td>第 4 步:清掉最后一个守卫</td><td>有</td><td>有</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/tutorial-hold-card/spam-old-new.jpg" src="media/tutorial-hold-card/spam-old-new.mp4"></video>
 	<figcaption><span class="kind">录屏</span>连点通过教程前三步,半速播放。左:线上版本(只录到界面层,背景是黑的)——连击数在涨,但屏幕左侧没有任何提示,顶部步骤条停在第一步。右:第八批——屏幕左侧依次出现第二步、第三步的图形提示,步骤条随之前进。无声。 <a class="dl" href="media/tutorial-hold-card/spam-old-new.mp4" download>下载 MP4(0.6 MB)</a></figcaption>
 </figure></div>
@@ -786,19 +1098,19 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">24</span>
 		<div>
-			<h2>把文字调大后,卡片和按钮里的字不再溢出:量文字尺寸前先等画面更新</h2>
+			<h3>把文字调大后,卡片和按钮里的字不再溢出:量文字尺寸前先等画面更新</h3>
 			<p class="tags"><span class="tag">已发布 · 第八批 11:45</span><span class="tag">移动端</span><span class="tag">文字</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>问题</h3><p>玩家把系统文字调大时,游戏会给每个文字框找一个放得下的最大字号。查找时改完字号立刻去读文字的实际尺寸,而引擎要到下一两帧才更新这个尺寸,所以有时读到的还是上一个字号的结果,最后留下了一个其实放不下的字号。</p><p>线上表现(手机画面、最大字号):每日奖励的“Day 3”“Day 4”比其它几天大一号并超出标题框;职业窗口的“Slot 2”到“Slot 5”和两个 Robux 价格(“39”“999”)超出自己的框;职业窗口右侧概率列表里“C-Rank / 11.405%”“S-Rank / 0.16%”“National / 0.035%”三行的名称和数字压在一起。</p></div>
-		<div><h3>修复</h3><p>字号查找:每次改字号后先等画面更新再读尺寸;找到结果后再向下核对一次,确认最终字号确实放得下;窗口缩放动画结束后重新核对。</p><p>职业窗口的概率列表按每行数字的实际宽度分配名称和数字的位置(与第五批 Summon 概率列表的做法相同),两者不再重叠。</p><p>图鉴的奖励数量标签固定在设计字号,不随文字放大(格子太小,放大必然溢出)。</p><p>涉及三个客户端脚本。默认字号(Medium)下这个模块不工作,画面与改动前相同。</p></div>
+		<div><h4>问题</h4><p>玩家把系统文字调大时,游戏会给每个文字框找一个放得下的最大字号。查找时改完字号立刻去读文字的实际尺寸,而引擎要到下一两帧才更新这个尺寸,所以有时读到的还是上一个字号的结果,最后留下了一个其实放不下的字号。</p><p>线上表现(手机画面、最大字号):每日奖励的“Day 3”“Day 4”比其它几天大一号并超出标题框;职业窗口的“Slot 2”到“Slot 5”和两个 Robux 价格(“39”“999”)超出自己的框;职业窗口右侧概率列表里“C-Rank / 11.405%”“S-Rank / 0.16%”“National / 0.035%”三行的名称和数字压在一起。</p></div>
+		<div><h4>修复</h4><p>字号查找:每次改字号后先等画面更新再读尺寸;找到结果后再向下核对一次,确认最终字号确实放得下;窗口缩放动画结束后重新核对。</p><p>职业窗口的概率列表按每行数字的实际宽度分配名称和数字的位置(与第五批 Summon 概率列表的做法相同),两者不再重叠。</p><p>图鉴的奖励数量标签固定在设计字号,不随文字放大(格子太小,放大必然溢出)。</p><p>涉及三个客户端脚本。默认字号(Medium)下这个模块不工作,画面与改动前相同。</p></div>
 	</div>
-	<h3>如何验证</h3>
+	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>修复前</strong>(与线上完全相同的代码,11:19,iPhone 13 尺寸 785×389,最大字号 Largest,先调字号、再第一次打开各窗口):七个窗口共 245 个受控文字,其中 8 个的最终字号放不下(每日奖励 2 个、职业 6 个),5 个比能放下的最大字号小,2 个在默认字号下就偏紧(保持默认大小)。</li><li><strong>修复后</strong>(发布候选,11:36,同样的画面和流程):245 个里 0 个放不下;2 个比能放下的最大字号小 1–2 像素;2 个保持默认大小;7 个图鉴数量标签按设计固定。每日奖励七张日期卡稳定后的字号一致(12)。</li><li>发布前在开发版本上另测了 Large 一档的两种操作顺序——先调字号再开窗口,以及先在默认字号下把七个窗口都开过一遍、再在图鉴开着的时候调字号:134 个文字的最终字号逐个相同,0 个放不下。</li><li>读数是否可信的核对:每场开头先停掉模块,确认 1 秒和 2 秒后没有任何字号上限被写入(说明只有一份模块在工作),再重新启动。每个文字放不放得下,取自画面稳定后引擎自己的判断;“最多能放多大”由文字测量接口算出。</li><li>性能(候选这一场):模块的全部工作量 0.24 秒,分摊在各帧里,单帧最多 2.7 毫秒(修复前那一场 0.47 秒 / 3.7 毫秒);打开七个窗口的各阶段没有超过 50 毫秒的帧(最长 34.9 毫秒)。模块报错为 0。</li><li>默认字号:每场结束把字号调回默认后核对,模块不工作,没有任何字号上限残留。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>还有 2 个文字比能放下的最大字号小:每日奖励里“Hunter job:”一行小 2 像素,职业技能说明“Dash through…”小 1 像素。</li><li>每日奖励第一次打开时,每张日期卡的字有一两帧显示得过大(各卡出现在打开后约 0.2–0.7 秒之间),0.8 秒内全部稳定到 12 像素。这是“先画出来再量”带来的残留。不画出来、直接计算的新做法已经写好,但文字测量接口在游戏里会自动加上文字放大量,小字号无法直接量,还需要验证,没有随这一批发布。</li><li>2 个文字在默认字号下就放不下(每日奖励的说明文字和一行概率),这一批保持默认大小,没有处理。</li><li>手机画面的默认字号下,七个窗口 264 个文字里有 212 个实际显示小于 9 像素,最小 4–5 像素。这是原有界面缩放的结果,不是这一批造成的,也不在这一批的范围内;是否在手机上把过小的文字托高,待定。</li><li>窗口之外的阶段(主界面、站着不动)候选这一场有 9 帧超过 50 毫秒(最长 356 毫秒),都出现在默认字号、模块不工作的时候;修复前那一场是 4 帧(最长 130 毫秒)。但修复前那一场 Studio 窗口处于最小化、没有渲染 3D 画面,两者不能直接比较。</li><li>只测了 iPhone 13 尺寸和七个窗口(Summon、Rebirth、Merge、Class、Inventory、Index、Daily);传送、更新日志、商店、赛季等窗口没有覆盖。Larger 一档这一轮没有单独测。没有在真实手机上测。</li><li>修复前的截图拍摄时 Studio 窗口处于最小化:背景是黑的,职业窗口中间也没有角色模型;界面文字不受影响。修复后的截图画面正常。</li><li>截图里右下的 Dash 按钮压在每日奖励窗口上,是测试方式造成的:测试存档站在关卡里,并由脚本直接打开了窗口。真实玩家只会在大厅看到每日奖励,那里没有这个按钮。左下的红色 ADMIN 标记只在 Studio 里出现。</li></ul>
-	<div class="tablewrap"><table><thead><tr><th>最大字号,iPhone 13 尺寸,七个窗口 245 个文字</th><th>修复前(线上版本)</th><th>修复后(发布候选)</th></tr></thead><tbody><tr><td>最终字号放不下</td><td>8</td><td>0</td></tr><tr><td>比能放下的最大字号小</td><td>5</td><td>2</td></tr><tr><td>默认字号下就偏紧,保持默认大小</td><td>2</td><td>2</td></tr><tr><td>按设计固定的图鉴数量标签</td><td>0(会被放大)</td><td>7</td></tr><tr><td>其中:每日奖励窗口(33 个文字)放不下的</td><td>2(Day 3、Day 4)</td><td>0</td></tr><tr><td>其中:职业窗口(53 个文字)放不下的</td><td>6(Slot 2–5、两个 Robux 价格)</td><td>0</td></tr></tbody></table></div>
-	<h3>验证材料</h3><div class="gallery"><figure class="shot">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>还有 2 个文字比能放下的最大字号小:每日奖励里“Hunter job:”一行小 2 像素,职业技能说明“Dash through…”小 1 像素。</li><li>每日奖励第一次打开时,每张日期卡的字有一两帧显示得过大(各卡出现在打开后约 0.2–0.7 秒之间),0.8 秒内全部稳定到 12 像素。这是“先画出来再量”带来的残留。不画出来、直接计算的新做法已经写好,但文字测量接口在游戏里会自动加上文字放大量,小字号无法直接量,还需要验证,没有随这一批发布。</li><li>2 个文字在默认字号下就放不下(每日奖励的说明文字和一行概率),这一批保持默认大小,没有处理。</li><li>手机画面的默认字号下,七个窗口 264 个文字里有 212 个实际显示小于 9 像素,最小 4–5 像素。这是原有界面缩放的结果,不是这一批造成的,也不在这一批的范围内;是否在手机上把过小的文字托高,待定。</li><li>窗口之外的阶段(主界面、站着不动)候选这一场有 9 帧超过 50 毫秒(最长 356 毫秒),都出现在默认字号、模块不工作的时候;修复前那一场是 4 帧(最长 130 毫秒)。但修复前那一场 Studio 窗口处于最小化、没有渲染 3D 画面,两者不能直接比较。</li><li>只测了 iPhone 13 尺寸和七个窗口(Summon、Rebirth、Merge、Class、Inventory、Index、Daily);传送、更新日志、商店、赛季等窗口没有覆盖。Larger 一档这一轮没有单独测。没有在真实手机上测。</li><li>修复前的截图拍摄时 Studio 窗口处于最小化:背景是黑的,职业窗口中间也没有角色模型;界面文字不受影响。修复后的截图画面正常。</li><li>截图里右下的 Dash 按钮压在每日奖励窗口上,是测试方式造成的:测试存档站在关卡里,并由脚本直接打开了窗口。真实玩家只会在大厅看到每日奖励,那里没有这个按钮。左下的红色 ADMIN 标记只在 Studio 里出现。</li></ul>
+	<div class="tablewrap"><table><thead><tr><th scope="col">最大字号,iPhone 13 尺寸,七个窗口 245 个文字</th><th scope="col">修复前(线上版本)</th><th scope="col">修复后(发布候选)</th></tr></thead><tbody><tr><td>最终字号放不下</td><td>8</td><td>0</td></tr><tr><td>比能放下的最大字号小</td><td>5</td><td>2</td></tr><tr><td>默认字号下就偏紧,保持默认大小</td><td>2</td><td>2</td></tr><tr><td>按设计固定的图鉴数量标签</td><td>0(会被放大)</td><td>7</td></tr><tr><td>其中:每日奖励窗口(33 个文字)放不下的</td><td>2(Day 3、Day 4)</td><td>0</td></tr><tr><td>其中:职业窗口(53 个文字)放不下的</td><td>6(Slot 2–5、两个 Robux 价格)</td><td>0</td></tr></tbody></table></div>
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
 	<a href="media/mobile-text-settle/class-odds-zoom.jpg" data-zoom><img loading="lazy" src="media/mobile-text-settle/class-odds-zoom.jpg" alt="职业窗口右侧的概率列表,iPhone 13 尺寸、Largest 字号,放大 3 倍。左:线上版本,“C-Rank”“S-Rank”“National”三行的名称被数字压住。右:第八批,七行的名称和数字都分开。"></a>
 	<figcaption><span class="kind">修复前 / 修复后(局部放大)</span>职业窗口右侧的概率列表,iPhone 13 尺寸、Largest 字号,放大 3 倍。左:线上版本,“C-Rank”“S-Rank”“National”三行的名称被数字压住。右:第八批,七行的名称和数字都分开。</figcaption>
 </figure>
@@ -819,38 +1131,39 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">25</span>
 		<div>
-			<h2>发布候选整体检查</h2>
+			<h3>发布候选整体检查</h3>
 			<p class="tags"><span class="tag">发布检查</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h3>目的</h3><p>本次发布时还有几项工作没有完成(见“未随本次发布”)。发布前需要确认:把这些未完成的改动移出之后,游戏整体仍然正常,已完成的修复彼此之间也没有冲突。</p></div>
-		<div><h3>做法</h3><p>先把当时全部 32 份未提交的脚本改动原样备份,再逐个脚本确定发布内容:已完成的修复提交进去,未完成的退回上一个已保存的版本;同一个脚本里混有“已完成”和“未完成”改动的,只保留已完成的部分。</p><p>然后在这份“发布候选”上用全新存档做一次从进入游戏开始的冒烟试玩,并让每一项修复各自重新验证一遍(见各项里标注“发布候选”的内容)。发布完成后,未完成的改动再从备份放回继续开发。</p></div>
+		<div><h4>目的</h4><p>本次发布时还有几项工作没有完成(见“未随本次发布”)。发布前需要确认:把这些未完成的改动移出之后,游戏整体仍然正常,已完成的修复彼此之间也没有冲突。</p></div>
+		<div><h4>做法</h4><p>先把当时全部 32 份未提交的脚本改动原样备份,再逐个脚本确定发布内容:已完成的修复提交进去,未完成的退回上一个已保存的版本;同一个脚本里混有“已完成”和“未完成”改动的,只保留已完成的部分。</p><p>然后在这份“发布候选”上用全新存档做一次从进入游戏开始的冒烟试玩,并让每一项修复各自重新验证一遍(见各项里标注“发布候选”的内容)。发布完成后,未完成的改动再从备份放回继续开发。</p></div>
 	</div>
-	<h3>结果</h3>
+	<h4>结果</h4>
 	<ul class="checks"><li>发布前最后一次检查:全部 2393 个脚本里没有残留的未提交改动;会在游戏里运行的 588 个脚本全部通过编译;场景里没有遗留的测试脚本和测试标记。</li><li>冒烟试玩(18:25):加载界面自行结束 → 神庙片头播放 → 新手教程第一步正常开始(见录屏);跳过教程 → 角色重生 → Index、Shop、Inventory 依次打开。</li><li>楼梯修复定稿后又做了一次冒烟试玩(19:53):全新存档进入游戏,加载完成、片头结束、教程开始,角色正常站在起点。</li><li>两次试玩的客户端和服务器日志都是 0 个错误。出现的几条提示与本次改动无关,并且在改动之前的试玩里同样存在。</li><li>19:56 在 Roblox Studio 里覆盖发布,Studio 显示发布成功。</li><li>第二批(21:29 发布):同样先把全部未完成的改动移出(21 份脚本草稿),只留下本批 3 项涉及的 5 个脚本;候选上 2414 个脚本中没有未提交草稿,588 个在用脚本全部通过编译;21:04 全新存档冒烟试玩 0 报错(进入游戏、片头、新手教程开始);随后三项各自在候选上补录验证;21:26 保存,21:29 发布到 dash。</li><li>第三批(22:19 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化);15 份未完成的脚本草稿和 1 处未验证的界面尺寸改动移出,只留片头模块这一个脚本的改动;候选上 2414 个脚本没有未提交草稿,在用脚本全部通过编译;22:05 全新存档冒烟试玩 0 报错(加载、片头、新手教程开始);随后在候选上补录本项验证;22:17 保存,22:19 发布到 dash。</li><li>第四批(23:40 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化);17 份未完成的脚本草稿和 1 处未验证的界面尺寸改动移出。先在与线上完全相同的代码上录下“修复前”,再装入本项的两个脚本;候选上 2418 个脚本没有未提交草稿,579 个在用脚本全部通过编译。候选上的全新存档进入由本项的验证试玩和冲刺验证试玩各完成一次(加载、片头、教程开始,0 报错),这一批没有另做单独的冒烟试玩;保存为版本 383,23:40 发布到 dash。</li><li>第五批(次日 01:32 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化);16 份未完成的脚本草稿移出。先在与线上完全相同的代码上录下三项的“修复前”,并补测了第二批“按住反击”的真实鼠标对照;再装入本批的 4 个脚本和 1 处界面位置改动(其中一个脚本只取了本批需要的一处,同一脚本里未完成的教程改动没有带入)。候选上 2428 个脚本没有未提交草稿,588 个在用脚本全部通过编译。候选上的全新存档进入由三项各自的验证试玩完成(共 4 场,加载、片头、教程开始,0 报错),这一批没有另做单独的冒烟试玩;保存为版本 411,01:32 发布到 dash。</li><li>第六批(次日 02:37 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化);13 份脚本草稿全部移出(其中 3 份是本批内容)。先在与线上完全相同的代码上录下整段片头,再装入本批的 3 个脚本。候选上 2435 个脚本没有未提交草稿,588 个在用脚本全部通过编译;保存前与第五批的基线再比一次,恰好只有这 3 个脚本不同。候选上的全新存档进入由本项的验证试玩完成(加载、片头、教程开始,0 报错),这一批没有另做单独的冒烟试玩;保存为版本 428,02:37 发布到 dash。</li><li>第七批(次日 05:57 发布):先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化;另有 3 个测试探针脚本,已由测试方删除);13 份脚本草稿全部移出(其中 10 份是本批内容)。先在与线上完全相同的代码上跑了两场基准(教程“按住”判定 3 行;教程卡片的截图和片段),再装入本批的 10 个脚本。其中 1 个脚本的长度超过了脚本接口一次能提交的上限(20 万字符),改用 Studio 自带的草稿面板提交,提交后逐字节核对与草稿一致。候选上 2457 个脚本没有未提交草稿,这 10 个脚本全部通过编译;保存前与第六批的基线再比一次,恰好只有这 10 个脚本不同。候选上再跑两场验证(教程判定 11 行全部通过;卡片和片段重录),全新存档从教程第一步开始,服务器、客户端 0 报错。控制台里有一行关卡进度统计的调试打印,在两场候选试玩的末尾出现过、在基准场没有出现,为此加跑了一场:它在角色第一次进入第一关范围时打印一次,之后的 102 秒站立里没有再出现;与它有关的两个脚本不在本批改动之内。保存前清空了全部仅供测试使用的工作区标记,发布后复查仍为空。保存为版本 475,05:57 发布到 dash。</li><li>第八批(次日 11:45 发布):冻结后先核对上次发布以来没有脚本被直接提交(2273 个脚本逐个比对校验值,0 处变化),4 份脚本草稿全部移出。先在与线上完全相同的代码上跑基准:冲刺路线和传送垫一场(另有一场路线中途遇到要打多下的怪而中止);教程连点两场;大字号下七个窗口的文字读数和截图一场。再装入本批的 5 个脚本:教程服务、文字缩放模块、职业窗口、图鉴视图,以及把冲刺速度系数从 1.0 改为 1.3 的一行配置。候选上 2480 个脚本没有未提交草稿。候选上再跑验证:冲刺路线和传送垫;同一份代码把系数临时设回 1.0 的路线两场(一场完整,一场第一下即中止);教程连点加两遍完整教程;大字号文字读数和截图。完整的各场服务器、客户端、文字模块 0 报错(中止的那一场没有单独读取客户端错误计数)。期间发现 Studio 窗口曾被最小化,导致两场基准的画面没有渲染 3D 世界(读数不受影响),恢复窗口后的各场画面正常。保存前与第七批的基线再比一次,恰好只有这 5 个脚本不同;清空了全部仅供测试使用的工作区标记,发布后复查仍为空。保存为版本 540,11:45 发布到 dash。</li></ul>
-	<h3 class="gap-h">未覆盖 / 已知限制</h3><ul class="gaps"><li>所有检查都在 Roblox Studio 里完成;发布到线上之后没有再用真实客户端进入游戏检查。</li><li>第四批发布过程中,保存前已清空的两个仅供 Studio 测试使用的工作区标记(测试存档标签、关闭通行证)在发布窗口里又被设上了一次。来源已查明:一段测试脚本在下午设定的定时等待把本地时间错当成了世界时,晚了 8 小时才触发,正好落在发布窗口里;同类的定时在第五批之前已全部清掉。游戏代码里读取这两个标记的 4 处全部只在 Studio 内生效,线上游戏不受影响。</li><li>第七批有两点说明。(1) 发布前基准场刚开始时,发布流程误在 Studio 窗口上点开了一次菜单并按了两次 Esc;测试脚本的监听记录里没有菜单打开或窗口失焦的事件,各行结果与此前的记录一致,没有重跑。(2) 关卡进度统计那一行打印在两场试玩末尾重复出现的原因,是按代码推断的(停止试玩时这名玩家的统计状态被清空,而每秒一次的检查恰好又跑了一轮),没有单独做实验证明。</li></ul>
-	
-	<h3>验证材料</h3><div class="gallery"><figure class="shot video">
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>所有检查都在 Roblox Studio 里完成;发布到线上之后没有再用真实客户端进入游戏检查。</li><li>第四批发布过程中,保存前已清空的两个仅供 Studio 测试使用的工作区标记(测试存档标签、关闭通行证)在发布窗口里又被设上了一次。来源已查明:一段测试脚本在下午设定的定时等待把本地时间错当成了世界时,晚了 8 小时才触发,正好落在发布窗口里;同类的定时在第五批之前已全部清掉。游戏代码里读取这两个标记的 4 处全部只在 Studio 内生效,线上游戏不受影响。</li><li>第七批有两点说明。(1) 发布前基准场刚开始时,发布流程误在 Studio 窗口上点开了一次菜单并按了两次 Esc;测试脚本的监听记录里没有菜单打开或窗口失焦的事件,各行结果与此前的记录一致,没有重跑。(2) 关卡进度统计那一行打印在两场试玩末尾重复出现的原因,是按代码推断的(停止试玩时这名玩家的统计状态被清空,而每秒一次的检查恰好又跑了一轮),没有单独做实验证明。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video">
 	<video controls preload="metadata" playsinline muted poster="media/release/candidate-intro-poster.jpg" src="media/release/candidate-intro.mp4"></video>
 	<figcaption><span class="kind">录屏</span>发布候选:进入游戏后的神庙片头(截到教程开始之前)。 <a class="dl" href="media/release/candidate-intro.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
 </figure></div>
 </section>
+</section>
 <section class="note" id="method">
 	<h2>验证方法</h2>
-	<ul class=""><li>所有验证都在 Roblox Studio 的试玩里进行,每次使用全新的测试存档,不影响真实玩家数据;测试中不进行任何 Robux 购买。</li><li>发布前先把全部未完成的改动移出,只保留本页列出的内容,再在这份“发布候选”上重新试玩并录屏;本页标注“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
+	<ul class=""><li>12 月 17 日的 14 项改动已保存到 Roblox Team Create 云端版本 v552。公开服 dash（Place ID 138487556523563，Universe ID 10773630891）仍待发布。</li><li>12 月 17 日的记录按各项实际采用的方法列出，包括编辑模式下的单独测试、布局和落点模拟、Studio 试玩及音频测量。手机型号标明测试的画面尺寸，真机触控和扬声器听感另行核对。</li><li>12 月 16 日的八批发布都在 Roblox Studio 里用全新测试存档试玩，不影响真实玩家数据，也没有进行 Robux 购买。发布前先移出未完成的改动，再对发布候选重新试玩。标有“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
 </section>
 <section class="note" id="pending">
 	<h2>未随本次发布(进行中)</h2>
-	<ul class=""><li><strong>每日奖励会打断刚出现的职业小提示</strong>:小提示出现不到 1 秒时每日奖励弹出,小提示在关掉每日奖励后重新出现。目前保持现状;是否改成“每日奖励等小提示处理完再弹”,待定。</li><li><strong>进入游戏后立刻点 Shop 没反应</strong>:在测试机上不成立(加载界面在约 9.4 秒前挡住所有点击,商店脚本 1 秒左右就绪);只可能出现在更慢的设备上,目前无法复现,暂不改动。</li><li><strong>新手教程提示的后续</strong>:回退句子的措辞和“连点时提示被吞掉”已随第八批发布。还差:用真实触屏或真实鼠标在上一步完成后 0.2–0.4 秒内点一下的验证;“点这里”图示那一关的触屏情况;真实手机和手柄;鼠标操作时的闲置短提示“Hold click!”措辞。</li><li><strong>冲刺时镜头被怪物身体挡住而瞬间拉近</strong>:冲刺穿过怪物后,镜头有时被这只怪物的身体(包括不可见的部件)挡住,画面约 0.1 秒被占满。原速就有(今天合计 58 次飞行 6 次),1.3 下 28 次飞行 5 次,发布候选那一场 10 次里 4 次;加速是否让它更频繁还不能确定。挡住镜头的都是刚被冲刺击中的那只怪物的本地模型,不参与碰撞。下一步:让镜头的遮挡检测忽略这类模型,修好后重新统计两种速度下的次数。</li><li><strong>音效</strong>:所有新音效的人工试听(验证的是触发时刻和参数,没有人实际听过)。</li><li><strong>移动端文字的后续</strong>:字号核对的修复已随第八批发布(最大字号下 0 个文字放不下)。还没做完的:(1) 不画出来、直接计算字号的新做法(消除每日奖励第一次打开时一两帧的大字闪动),代码已写好,需要先解决测量接口在游戏里自动加上文字放大量的问题并在三档字号上验证;(2) 还有 2 个文字比最优小 1–2 像素;(3) 传送、更新日志、商店、赛季等窗口在大字号下的复查;(4) 手机默认字号下大量文字小于 9 像素(七个窗口 264 个里 212 个),是否托高待定。</li></ul>
+	<ul class=""><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li></ul>
 </section>
-<footer>生成于 2026-12-16,最近更新于 2026-12-17。截图与录屏均为 Roblox Studio 试玩画面;左下角红色 ADMIN 标记只在 Studio 里出现;画面中角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-17。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
-<dialog id="lb"><img alt=""></dialog>
+<dialog id="lb"></dialog>
 <script>
-(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=d.querySelector("img");
+(function(){var d=document.getElementById("lb");if(!d||!d.showModal)return;var im=document.createElement("img");d.appendChild(im);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-zoom]");if(a){e.preventDefault();im.src=a.href;im.alt=(a.querySelector("img")||{}).alt||"";d.showModal();}else if(d.open&&(e.target===d||e.target===im)){d.close();}});})();
 </script>
 </body>
