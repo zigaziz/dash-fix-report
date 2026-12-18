@@ -7,6 +7,237 @@
   "stats": [],
   "days": [
     {
+      "date": "2026-12-18",
+      "label": "2026-12-18",
+      "title": "2026-12-18 · 音效更新与试听",
+      "summary": "**dash 音效已保存 · v873，未发布。** 界面、开箱、移动、普通攻击、机关和序章共更新 139 项音效。实景对照保留原始音量，旧版有几处声音较响，建议先调低播放音量。",
+      "fixes": [
+        {
+          "id": "dash-sfx-scenes",
+          "short": "音效实景对照",
+          "title": "实景录屏 · 对比替换前后的声音",
+          "tags": [
+            "已保存 · v873",
+            "未发布",
+            "音效"
+          ],
+          "labels": {
+            "problem": "本次更新",
+            "fix": "范围说明",
+            "verified": "验证结果",
+            "media": "实景对照 · 点击播放"
+          },
+          "problem": [
+            "界面、开箱、移动、普通攻击、机关和序章共更新 139 项音效。实景对照保留原始音量，旧版有几处声音较响，建议先调低播放音量。"
+          ],
+          "fix": [
+            "职业技能和 Boss 专属音效保持不变。"
+          ],
+          "verified": [
+            "34 个新音频资源在 Studio 中加载成功，逐项核对了 139 个播放位置。",
+            "开箱依次预览木箱、金箱和无尽箱，核对出场与揭晓的两次发声。红门入场响三次，退场钟声降调并单独控制音量。",
+            "在大厅实测脚步和跳跃。普通命中和重击各播放 20 次，每组 3 个变体均出现，相邻两次没有重复。",
+            "用关卡原尺寸的机关复测，站在消隐平台一角，修复前 4 次均未听到提示，修复后 5 次都检测到声音。宽激光在偏离中心的位置连续 11 次有声，离开范围后两者都保持静音。",
+            "房间与限时挑战在单人测试中回放了开始、清场、倒计时、成功、失败和取消提示。重复开始、重复结算和取消后收到的成功消息没有追加声音。",
+            "终章门在本地预览中首次出现时发声，重新载入后没有重复触发。",
+            "成功、信息、警告、紧急和默认通知均能发声。连发、同一提示合并、奖励默认静音和单条静音均按预期处理。",
+            "逐项视频中，121 处可听到旧版声音，其中 3 处原来借用普通命中音。其余 18 处原无专用声音。新版 139 处均与对应素材的波形匹配。"
+          ],
+          "gaps": [
+            "三组实景使用 Studio 内的场景预览。旧版录屏帧率较低，演出节选长短不同。逐项试听的 16 段录屏中，第一声前有短暂准备时间。",
+            "逐项试听时关闭背景音乐和其他音效，两侧统一使用模板音量的 42%。长音截取片段。实景演出还受播放速度、衰减和同时发声数量影响。",
+            "机关使用单人测试中的关卡副本，魔法炸弹用临时测试模型。房间、限时挑战和终章门只验证了客户端演出。已关闭的功能、备用音效和部分教程分支只验证了素材与绑定。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/temple-before.mp4",
+              "poster": "media/2026-12-18/dash-sfx/temple-before.jpg",
+              "audible": true,
+              "caption": "**序章 · 替换前**　原神殿场景，留意震落、重踏和平台落地。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/temple-after.mp4",
+              "poster": "media/2026-12-18/dash-sfx/temple-after.jpg",
+              "audible": true,
+              "caption": "**序章 · 替换后**　同一段序章，替换环境底声、火焰和石像动作音。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/chests-before.mp4",
+              "poster": "media/2026-12-18/dash-sfx/chests-before.jpg",
+              "audible": true,
+              "caption": "**开箱 · 替换前**　依次预览木箱、金箱和无尽箱。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/chests-after.mp4",
+              "poster": "media/2026-12-18/dash-sfx/chests-after.jpg",
+              "audible": true,
+              "caption": "**开箱 · 替换后**　箱子出场时用短锁声，停盖时接稀有音。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/redgate-before.mp4",
+              "poster": "media/2026-12-18/dash-sfx/redgate-before.jpg",
+              "audible": true,
+              "caption": "**红门与彩纸 · 替换前**　开场三响，离场降调，随后预览两种彩纸。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/redgate-after.mp4",
+              "poster": "media/2026-12-18/dash-sfx/redgate-after.jpg",
+              "audible": true,
+              "caption": "**红门与彩纸 · 替换后**　退场钟声和通知分开调音量。每次喷出四组彩纸，只响一次。"
+            }
+          ]
+        },
+        {
+          "id": "dash-sfx-clips",
+          "short": "逐项试听 · 139 项",
+          "title": "逐项试听 · 16 组共 139 项音效",
+          "tags": [
+            "已保存 · v873",
+            "未发布",
+            "音效"
+          ],
+          "labels": {
+            "problem": "怎样听",
+            "fix": "怎样找",
+            "verified": "录制方式",
+            "media": "A/B 对照 · 点击播放"
+          },
+          "problem": [
+            "每项先听原版 A，再听新版 B。原来没有声音的位置保留静音。"
+          ],
+          "fix": [
+            "每段视频下方按播放顺序列出编号和名称，可用页面查找定位。"
+          ],
+          "verified": [
+            "在 Studio 中逐项录制，A 使用旧音效表快照，B 使用实际音效模板。"
+          ],
+          "gaps": [
+            "旧模板和已关闭功能仅供试听，不能据此判断正常游玩时会触发这些声音。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-01-menus.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-01-menus.jpg",
+              "audible": true,
+              "caption": "**01 · 界面与操作**　001A 悬停轻触、002B 按钮按下、003A 窗口打开、004A 窗口关闭、005A 页签切换、006A 开关拨动、007A 装备扣合、008A 轻通知、009A 抽取滚数与选中、010A 拒绝与资源不足、011A 判定正确、012A 气泡弹出（储备键）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-02-rewards.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-02-rewards.jpg",
+              "audible": true,
+              "caption": "**02 · 掉落与成长**　013A 单枚金币、014A 胜场入账、015A 连续拾取、016A 道具拾取、017A 稀有掉落、018A 背包成交、019A 购买按钮、020A 升级、纪录与每日奖励、021A 符文判定与幸运值提升、022A 换装界面确认（仅换装界面）、023A 饮用药水、024A 转盘停下（转盘当前关闭）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-03-chests.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-03-chests.jpg",
+              "audible": true,
+              "caption": "**03 · 开箱与反馈**　025B 宝箱出场、026A 宝物爆开、027A 召唤显形、028A 转生完成、029A 可转生提示、030A 解锁就绪、031A 彩纸喷发、032A 小份法力、033A 大份法力、034A 任务领奖。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-04-combat.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-04-combat.jpg",
+              "audible": true,
+              "caption": "**04 · 移动与普通命中**　035A 普通冲刺、036A 传送风声（仅普通传送）、037A 起跳蹬地、038A 着地缓冲、039A 通用脚步、040A 速度增益、041A 训练挥刀、042A 普攻命中一、043A 普通命中 · 二、044A 普通命中 · 三、045A 重击命中一、046A 重击命中二、047A 重击命中三、048A 终结命中。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-05-survival.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-05-survival.jpg",
+              "audible": true,
+              "caption": "**05 · 生存与过场**　050A 成功闪避、051A 自身受伤、052A 死亡与无尽失败、053A 原地复活、054A 计分起势、055A 试炼收笔（试炼当前关闭）、056A 破墙、057A 无尽模式转场、058A 限时事件开启、059A 稀有敌人出现、061A 连击升档。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-06-targets.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-06-targets.jpg",
+              "audible": true,
+              "caption": "**06 · 训练、下砸与旧音库**　062A 训练木桩命中、063A 反击突进、064A 连杀递进、089A 地形下砸 · 爆破（只用于普通下砸）、090A 哥布林退场（旧音库）、091A 骷髅散架（旧音库）、092A 史莱姆破裂（旧音库）、093A 石像碎落（旧音库）、094A 旧怪物受击一（旧音库）、095A 旧怪物受击二（旧音库）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-07-chase.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-07-chase.jpg",
+              "audible": true,
+              "caption": "**07 · 幽影追击与红门**　101A 幽影登场、102A 幽影探爪、103A 幽影拖行、104A 幽影咆哮、105A 幽影俯冲、106A 幽影擦身、107A 幽影袭中、108A 红门钟声。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-08-steps.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-08-steps.jpg",
+              "audible": true,
+              "caption": "**08 · 地表脚步**　109B 草面脚步、110A 湿草脚步、111A 石板脚步、112A 岩地脚步、113A 沙地脚步、114B 积雪脚步、115A 脆地脚步、116A 天界脚步、117A 软泥脚步、118A 月面脚步、119A 浅水脚步。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-09-hazards.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-09-hazards.jpg",
+              "audible": true,
+              "caption": "**09 · 机关与环境**　120A 蘑菇弹起、121A 浪墙启动、122A 平台碎裂、123A 摆斧挥过、124A 压机落下、125A 食人花咬合、126A 气泡触发、127A 地火喷发、128A 固定火流机关。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-10-loops.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-10-loops.jpg",
+              "audible": true,
+              "caption": "**10 · 追击与试炼循环**　129A 幽影逼近底声、130A 追击心跳单拍、131A 试炼描线（试炼当前关闭）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-11-temple.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-11-temple.jpg",
+              "audible": true,
+              "caption": "**11 · 神殿与石像**　133A 神殿低鸣、134A 火盆 · 合成营火（原创合成）、135A 神殿蓄势、136A 石像研磨、137A 神殿震落、138A 山体隆动。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-12-statue.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-12-statue.jpg",
+              "audible": true,
+              "caption": "**12 · 重踏与演出**　139A 巨像重踏碎石、140A 重踏低频层、141A 远处脚震、142A 远处人群呼喊、143A 石柱撞地、144A 慢动作回速。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-13-arrival.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-13-arrival.jpg",
+              "audible": true,
+              "caption": "**13 · 序章落地与升级**　145A 平台重落、146A 平台落地瞬态、147A 落地后咳嗽、148A 教程窗口出现（仅在实际教程窗口出现时使用）、149A 等级提升、150A 载具选择 · 旧模板（只替换旧模板）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-14-notice.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-14-notice.jpg",
+              "audible": true,
+              "caption": "**14 · 通知与教程**　151A 成功通知（原空槽）、152A 信息通知（原空槽）、153A 警告通知（原空槽）、154A 紧急通知（原空槽）、155A 默认通知（原空槽）、156A 教程完成（主教程正常完成）。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-15-objects.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-15-objects.jpg",
+              "audible": true,
+              "caption": "**15 · 机关补音**　164A 落木触地（替换借用的命中声）、165A 滚石终点（替换借用的命中声）、166A 小型落石（替换借用的命中声）、167A 幽手掠过、168A 激光扫过（按激光与角色的最近点发声）、169A 魔法炸弹闪红（测试机关验证）、170A 平台消隐（按平台与角色的最近点发声）、171A 踩入流沙。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-18/dash-sfx/sfx-16-timer.mp4",
+              "poster": "media/2026-12-18/dash-sfx/sfx-16-timer.jpg",
+              "audible": true,
+              "caption": "**16 · 房间、计时与终章**　172A 地牢挑战开始、174A 房间清空、175A 限时挑战开跑、176A 最后数秒、177A 限时挑战达成、178A 时间耗尽、179A 隐藏终章传送门。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-17",
       "label": "2026-12-17",
       "title": "2026-12-17 · 功能新增与缺陷修复",

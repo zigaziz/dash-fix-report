@@ -28,7 +28,7 @@ function media(m) {
 	if (m.type === "video") {
 		const poster = m.poster ? ` poster="${esc(need(m.poster))}"` : "";
 		return `<figure class="shot video${m.wide ? " wide" : ""}">
-	<video controls preload="metadata" playsinline muted${m.loop ? " loop" : ""}${poster} src="${esc(need(m.src))}"></video>
+	<video controls preload="metadata" playsinline${m.audible === true ? "" : " muted"}${m.loop ? " loop" : ""}${poster} src="${esc(need(m.src))}"></video>
 	<figcaption><span class="kind">录屏</span>${rich(m.caption)} <a class="dl" href="${esc(m.src)}" download>下载 MP4(${mb(m.src)} MB)</a></figcaption>
 </figure>`;
 	}

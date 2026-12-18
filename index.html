@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>2</b><span>天记录</span></li>
-		<li><b>42</b><span>项修复与更新</span></li>
+		<li><b>3</b><span>天记录</span></li>
+		<li><b>44</b><span>项修复与更新</span></li>
 		<li><b>59</b><span>张截图与参考图</span></li>
-		<li><b>33</b><span>段验证录屏</span></li>
+		<li><b>55</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-18">2026-12-18</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#dash-sfx-scenes"><span>01</span>音效实景对照</a></li><li><a href="#dash-sfx-clips"><span>02</span>逐项试听 · 139 项</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-17">2026-12-17</a><span class="cnt">17 项</span></summary>
 	<ol><li><a href="#endless-results-mobile-topbar"><span>01</span>Endless 结算避开手机顶栏</a></li><li><a href="#post-combat-tutorial-mask-softlock"><span>02</span>教程后只剩黑色遮罩</a></li><li><a href="#purchased-dummy-owned-label"><span>03</span>买下的假人显示 OWNED</a></li><li><a href="#shop-dummy-viewport-preview"><span>04</span>商店假人改为 3D 预览</a></li><li><a href="#mana-popup-motion"><span>05</span>Mana 数字弹入、上浮</a></li><li><a href="#intro-statue-ssg-head-transition"><span>06</span>片头神像从闭目到狞笑</a></li><li><a href="#earshot-sfx-overhaul-and-combat-cues"><span>07</span>133 条音效重制与战斗提示</a></li><li><a href="#dash-camera-monster-occlusion"><span>08</span>冲刺穿怪时镜头突然拉近</a></li><li><a href="#mobile-text-audit-and-flicker-fix"><span>09</span>手机文字闪大与溢出</a></li><li><a href="#tutorial-hold-copy-and-daily-defer"><span>10</span>按住提示与每日奖励避让</a></li><li><a href="#early-shop-click-after-join"><span>11</span>刚进游戏点 Shop 没反应</a></li><li><a href="#tutorial-yellow-pad-dash-route"><span>12</span>教程冲刺误飞到下一关</a></li><li><a href="#backup-cleanup-and-draft-commit"><span>13</span>清理备份并提交脚本草稿</a></li><li><a href="#twilight-skybox-and-global-lighting"><span>14</span>暮光天空盒与全局光照</a></li><li><a href="#tutorial-index-prompt"><span>15</span>打开图鉴时教程提示反复缩小</a></li><li><a href="#intro-statue-teeth-red-light"><span>16</span>神像牙齿红光穿透修复</a></li><li><a href="#cutscene-realistic-smoke-vfx"><span>17</span>过场写实烟雾特效重制</a></li></ol>
 </details>
@@ -114,6 +118,135 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-18">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-18">2026-12-18</time> 音效更新与试听<span class="cnt">2 项</span></h2>
+		<p><strong>dash 音效已保存 · v873，未发布。</strong> 界面、开箱、移动、普通攻击、机关和序章共更新 139 项音效。实景对照保留原始音量，旧版有几处声音较响，建议先调低播放音量。</p>
+
+	</header>
+<section class="fix" id="dash-sfx-scenes">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>实景录屏 · 对比替换前后的声音</h3>
+			<p class="tags"><span class="tag">已保存 · v873</span><span class="tag">未发布</span><span class="tag">音效</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>本次更新</h4><p>界面、开箱、移动、普通攻击、机关和序章共更新 139 项音效。实景对照保留原始音量，旧版有几处声音较响，建议先调低播放音量。</p></div>
+		<div><h4>范围说明</h4><p>职业技能和 Boss 专属音效保持不变。</p></div>
+	</div>
+	<h4>验证结果</h4>
+	<ul class="checks"><li>34 个新音频资源在 Studio 中加载成功，逐项核对了 139 个播放位置。</li><li>开箱依次预览木箱、金箱和无尽箱，核对出场与揭晓的两次发声。红门入场响三次，退场钟声降调并单独控制音量。</li><li>在大厅实测脚步和跳跃。普通命中和重击各播放 20 次，每组 3 个变体均出现，相邻两次没有重复。</li><li>用关卡原尺寸的机关复测，站在消隐平台一角，修复前 4 次均未听到提示，修复后 5 次都检测到声音。宽激光在偏离中心的位置连续 11 次有声，离开范围后两者都保持静音。</li><li>房间与限时挑战在单人测试中回放了开始、清场、倒计时、成功、失败和取消提示。重复开始、重复结算和取消后收到的成功消息没有追加声音。</li><li>终章门在本地预览中首次出现时发声，重新载入后没有重复触发。</li><li>成功、信息、警告、紧急和默认通知均能发声。连发、同一提示合并、奖励默认静音和单条静音均按预期处理。</li><li>逐项视频中，121 处可听到旧版声音，其中 3 处原来借用普通命中音。其余 18 处原无专用声音。新版 139 处均与对应素材的波形匹配。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>三组实景使用 Studio 内的场景预览。旧版录屏帧率较低，演出节选长短不同。逐项试听的 16 段录屏中，第一声前有短暂准备时间。</li><li>逐项试听时关闭背景音乐和其他音效，两侧统一使用模板音量的 42%。长音截取片段。实景演出还受播放速度、衰减和同时发声数量影响。</li><li>机关使用单人测试中的关卡副本，魔法炸弹用临时测试模型。房间、限时挑战和终章门只验证了客户端演出。已关闭的功能、备用音效和部分教程分支只验证了素材与绑定。</li></ul>
+
+	<h4>实景对照 · 点击播放</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/temple-before.jpg" src="media/2026-12-18/dash-sfx/temple-before.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>序章 · 替换前</strong>　原神殿场景，留意震落、重踏和平台落地。 <a class="dl" href="media/2026-12-18/dash-sfx/temple-before.mp4" download>下载 MP4(11.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/temple-after.jpg" src="media/2026-12-18/dash-sfx/temple-after.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>序章 · 替换后</strong>　同一段序章，替换环境底声、火焰和石像动作音。 <a class="dl" href="media/2026-12-18/dash-sfx/temple-after.mp4" download>下载 MP4(13.2 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/chests-before.jpg" src="media/2026-12-18/dash-sfx/chests-before.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>开箱 · 替换前</strong>　依次预览木箱、金箱和无尽箱。 <a class="dl" href="media/2026-12-18/dash-sfx/chests-before.mp4" download>下载 MP4(3.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/chests-after.jpg" src="media/2026-12-18/dash-sfx/chests-after.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>开箱 · 替换后</strong>　箱子出场时用短锁声，停盖时接稀有音。 <a class="dl" href="media/2026-12-18/dash-sfx/chests-after.mp4" download>下载 MP4(9.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/redgate-before.jpg" src="media/2026-12-18/dash-sfx/redgate-before.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>红门与彩纸 · 替换前</strong>　开场三响，离场降调，随后预览两种彩纸。 <a class="dl" href="media/2026-12-18/dash-sfx/redgate-before.mp4" download>下载 MP4(2.6 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/redgate-after.jpg" src="media/2026-12-18/dash-sfx/redgate-after.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>红门与彩纸 · 替换后</strong>　退场钟声和通知分开调音量。每次喷出四组彩纸，只响一次。 <a class="dl" href="media/2026-12-18/dash-sfx/redgate-after.mp4" download>下载 MP4(13.2 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="dash-sfx-clips">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>逐项试听 · 16 组共 139 项音效</h3>
+			<p class="tags"><span class="tag">已保存 · v873</span><span class="tag">未发布</span><span class="tag">音效</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>怎样听</h4><p>每项先听原版 A，再听新版 B。原来没有声音的位置保留静音。</p></div>
+		<div><h4>怎样找</h4><p>每段视频下方按播放顺序列出编号和名称，可用页面查找定位。</p></div>
+	</div>
+	<h4>录制方式</h4>
+	<ul class="checks"><li>在 Studio 中逐项录制，A 使用旧音效表快照，B 使用实际音效模板。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>旧模板和已关闭功能仅供试听，不能据此判断正常游玩时会触发这些声音。</li></ul>
+
+	<h4>A/B 对照 · 点击播放</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-01-menus.jpg" src="media/2026-12-18/dash-sfx/sfx-01-menus.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>01 · 界面与操作</strong>　001A 悬停轻触、002B 按钮按下、003A 窗口打开、004A 窗口关闭、005A 页签切换、006A 开关拨动、007A 装备扣合、008A 轻通知、009A 抽取滚数与选中、010A 拒绝与资源不足、011A 判定正确、012A 气泡弹出（储备键）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-01-menus.mp4" download>下载 MP4(2.9 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-02-rewards.jpg" src="media/2026-12-18/dash-sfx/sfx-02-rewards.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>02 · 掉落与成长</strong>　013A 单枚金币、014A 胜场入账、015A 连续拾取、016A 道具拾取、017A 稀有掉落、018A 背包成交、019A 购买按钮、020A 升级、纪录与每日奖励、021A 符文判定与幸运值提升、022A 换装界面确认（仅换装界面）、023A 饮用药水、024A 转盘停下（转盘当前关闭）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-02-rewards.mp4" download>下载 MP4(3.1 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-03-chests.jpg" src="media/2026-12-18/dash-sfx/sfx-03-chests.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>03 · 开箱与反馈</strong>　025B 宝箱出场、026A 宝物爆开、027A 召唤显形、028A 转生完成、029A 可转生提示、030A 解锁就绪、031A 彩纸喷发、032A 小份法力、033A 大份法力、034A 任务领奖。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-03-chests.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-04-combat.jpg" src="media/2026-12-18/dash-sfx/sfx-04-combat.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>04 · 移动与普通命中</strong>　035A 普通冲刺、036A 传送风声（仅普通传送）、037A 起跳蹬地、038A 着地缓冲、039A 通用脚步、040A 速度增益、041A 训练挥刀、042A 普攻命中一、043A 普通命中 · 二、044A 普通命中 · 三、045A 重击命中一、046A 重击命中二、047A 重击命中三、048A 终结命中。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-04-combat.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-05-survival.jpg" src="media/2026-12-18/dash-sfx/sfx-05-survival.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>05 · 生存与过场</strong>　050A 成功闪避、051A 自身受伤、052A 死亡与无尽失败、053A 原地复活、054A 计分起势、055A 试炼收笔（试炼当前关闭）、056A 破墙、057A 无尽模式转场、058A 限时事件开启、059A 稀有敌人出现、061A 连击升档。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-05-survival.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-06-targets.jpg" src="media/2026-12-18/dash-sfx/sfx-06-targets.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>06 · 训练、下砸与旧音库</strong>　062A 训练木桩命中、063A 反击突进、064A 连杀递进、089A 地形下砸 · 爆破（只用于普通下砸）、090A 哥布林退场（旧音库）、091A 骷髅散架（旧音库）、092A 史莱姆破裂（旧音库）、093A 石像碎落（旧音库）、094A 旧怪物受击一（旧音库）、095A 旧怪物受击二（旧音库）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-06-targets.mp4" download>下载 MP4(2.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-07-chase.jpg" src="media/2026-12-18/dash-sfx/sfx-07-chase.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>07 · 幽影追击与红门</strong>　101A 幽影登场、102A 幽影探爪、103A 幽影拖行、104A 幽影咆哮、105A 幽影俯冲、106A 幽影擦身、107A 幽影袭中、108A 红门钟声。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-07-chase.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-08-steps.jpg" src="media/2026-12-18/dash-sfx/sfx-08-steps.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>08 · 地表脚步</strong>　109B 草面脚步、110A 湿草脚步、111A 石板脚步、112A 岩地脚步、113A 沙地脚步、114B 积雪脚步、115A 脆地脚步、116A 天界脚步、117A 软泥脚步、118A 月面脚步、119A 浅水脚步。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-08-steps.mp4" download>下载 MP4(3.1 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-09-hazards.jpg" src="media/2026-12-18/dash-sfx/sfx-09-hazards.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>09 · 机关与环境</strong>　120A 蘑菇弹起、121A 浪墙启动、122A 平台碎裂、123A 摆斧挥过、124A 压机落下、125A 食人花咬合、126A 气泡触发、127A 地火喷发、128A 固定火流机关。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-09-hazards.mp4" download>下载 MP4(2.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-10-loops.jpg" src="media/2026-12-18/dash-sfx/sfx-10-loops.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>10 · 追击与试炼循环</strong>　129A 幽影逼近底声、130A 追击心跳单拍、131A 试炼描线（试炼当前关闭）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-10-loops.mp4" download>下载 MP4(2.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-11-temple.jpg" src="media/2026-12-18/dash-sfx/sfx-11-temple.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>11 · 神殿与石像</strong>　133A 神殿低鸣、134A 火盆 · 合成营火（原创合成）、135A 神殿蓄势、136A 石像研磨、137A 神殿震落、138A 山体隆动。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-11-temple.mp4" download>下载 MP4(2.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-12-statue.jpg" src="media/2026-12-18/dash-sfx/sfx-12-statue.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>12 · 重踏与演出</strong>　139A 巨像重踏碎石、140A 重踏低频层、141A 远处脚震、142A 远处人群呼喊、143A 石柱撞地、144A 慢动作回速。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-12-statue.mp4" download>下载 MP4(2.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-13-arrival.jpg" src="media/2026-12-18/dash-sfx/sfx-13-arrival.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>13 · 序章落地与升级</strong>　145A 平台重落、146A 平台落地瞬态、147A 落地后咳嗽、148A 教程窗口出现（仅在实际教程窗口出现时使用）、149A 等级提升、150A 载具选择 · 旧模板（只替换旧模板）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-13-arrival.mp4" download>下载 MP4(2.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-14-notice.jpg" src="media/2026-12-18/dash-sfx/sfx-14-notice.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>14 · 通知与教程</strong>　151A 成功通知（原空槽）、152A 信息通知（原空槽）、153A 警告通知（原空槽）、154A 紧急通知（原空槽）、155A 默认通知（原空槽）、156A 教程完成（主教程正常完成）。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-14-notice.mp4" download>下载 MP4(1.5 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-15-objects.jpg" src="media/2026-12-18/dash-sfx/sfx-15-objects.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>15 · 机关补音</strong>　164A 落木触地（替换借用的命中声）、165A 滚石终点（替换借用的命中声）、166A 小型落石（替换借用的命中声）、167A 幽手掠过、168A 激光扫过（按激光与角色的最近点发声）、169A 魔法炸弹闪红（测试机关验证）、170A 平台消隐（按平台与角色的最近点发声）、171A 踩入流沙。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-15-objects.mp4" download>下载 MP4(2.5 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-18/dash-sfx/sfx-16-timer.jpg" src="media/2026-12-18/dash-sfx/sfx-16-timer.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>16 · 房间、计时与终章</strong>　172A 地牢挑战开始、174A 房间清空、175A 限时挑战开跑、176A 最后数秒、177A 限时挑战达成、178A 时间耗尽、179A 隐藏终章传送门。 <a class="dl" href="media/2026-12-18/dash-sfx/sfx-16-timer.mp4" download>下载 MP4(2.0 MB)</a></figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-17">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-17">2026-12-17</time> 功能新增与缺陷修复<span class="cnt">17 项</span></h2>
