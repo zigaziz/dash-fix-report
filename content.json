@@ -7,6 +7,374 @@
   "stats": [],
   "days": [
     {
+      "date": "2026-12-19",
+      "label": "2026-12-19",
+      "title": "2026-12-19 · 光环与拖尾重制",
+      "summary": "**已替换到 dash 的编辑版本，未保存为新版本、未发布**（团队协作会话内已生效，线上玩家暂时看不到）。按名称和档位重新设计全部 41 件穿戴饰品：19 个光环和 22 条拖尾。",
+      "fixes": [
+        {
+          "id": "cosmetic-aura-trail-remake",
+          "short": "19 光环与 22 拖尾重制",
+          "title": "全部 19 个光环和 22 条拖尾按名称与档位重新设计",
+          "tags": [
+            "未保存 · 编辑版本",
+            "未发布",
+            "饰品特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "验证截图"
+          },
+          "problem": [
+            "原来的光环共用同一组部件和三张条带贴图，拖尾共用一条透明度曲线，相邻饰品看起来只是换了颜色。"
+          ],
+          "fix": [
+            "41 件饰品各有一个独立的设计主题，并排看时高档位明显强于低档位，完整列表见下表。物品 Id、存档数据、商店条目和 2D 图标都没有改（图标沿用原来的色系，新图标不在本次范围内）。",
+            "代码只在两个脚本中做了六处小改动。`StarterPlayerScripts.Controllers.WornVfxController`：低画质下粒子发射率只降不升（旧规则会把低于 2/s 的发射率提高到 2/s）；拖尾的尾迹粒子只在角色移动时开启，标记为细节的尾迹在低画质下关闭。",
+            "`ReplicatedStorage.Configs.CosmeticsConfig` 的校验：原来的序列帧检查在 Studio 中会把所有序列帧误报，现改为检查是否设置了贴图；拖尾 Extras 附着点允许放置尾迹发射器。",
+            "拖尾宽度和长度属性共调整 32 个数值，多数略宽、略长，均在各档位上限之内。"
+          ],
+          "verified": [
+            "先在未发布的本地副本中预演，再替换到 dash。",
+            "41 件全部通过游戏自带的 `CosmeticsConfig.Validate`、光环结构检查（19/19）和各档位预算检查；没有本地贴图，102 张贴图全部加载成功。",
+            "在副本中走游戏的正式装备流程：19 个光环和 22 条拖尾在站立和跑动时都挂载正确，切换、卸下或重生后没有残留；低画质表现符合设计；2 个光环和 1 条拖尾在 1.75 倍成长缩放下比例准确；控制台没有新增错误或警告。",
+            "在副本中验证了回滚：撤销补丁并还原后，模板和两个脚本与原版逐字节一致。",
+            "在 dash 中替换 41 件、打补丁 6 处，校验通过；短时试玩挂载了 6 件饰品，未写入存档。",
+            "帧耗时：同一会话中，以最重的组合（顶级光环加顶级拖尾）在 20 个角色上同时显示，与旧版相比，高画质渲染 CPU 约 **+0.40 ms**、GPU 约 **+1.0 ms**；新版在低画质下比高画质少 0.59 ms。",
+            "值得记录的一点：20 名穿戴者时，每个启用的尾迹发射器约耗 0.23 ms，与发射率无关，因此顶级拖尾从四个发射器减为一个。"
+          ],
+          "gaps": [
+            "尚未保存为新版本，也未发布。",
+            "商店和背包中的 2D 图标仍是旧图。",
+            "20 名穿戴者同屏时，两个顶级光环的 GPU 耗时约高 1 ms。",
+            "dash 试玩期间 Studio 三次提示“部分脚本未复制”，很可能来自现已删除的临时测试脚本，未发现游戏报错。"
+          ],
+          "table": {
+            "caption": "41 件饰品的新设计",
+            "head": [
+              "Id",
+              "显示名称",
+              "档位",
+              "设计"
+            ],
+            "rows": [
+              [
+                "`WhiteAura`",
+                "E-Rank Mana Aura",
+                "EA",
+                "初息：一层淡冷的魔力雾气贴着身体，边缘散开又聚拢，几缕慢慢上卷"
+              ],
+              [
+                "`NatureAura`",
+                "D-Rank Mana Aura",
+                "EA",
+                "稳流：绿色魔力形成饱满、缓慢翻涌的光团，比 E 级更高更满"
+              ],
+              [
+                "`WindAura`",
+                "C-Rank Mana Aura",
+                "EA",
+                "升流：两股蓝色魔力从脚踝螺旋升到胸口"
+              ],
+              [
+                "`AquaAura`",
+                "B-Rank Mana Aura",
+                "EA",
+                "全身包覆：紫色焰舌在两侧升到肩高，脚下有清晰的地面光环"
+              ],
+              [
+                "`HollowAura`",
+                "A-Rank Mana Aura",
+                "EA_A",
+                "威压：高耸的金色火舌，暗芯配细亮边"
+              ],
+              [
+                "`FireAura`",
+                "Demon Flame Aura",
+                "Mid",
+                "魔焰：暗红偏黑的火体，橙边黄尖，两条高耸的角状火舌向内卷"
+              ],
+              [
+                "`SoulAura`",
+                "Shadow Soldier Aura",
+                "Mid",
+                "影卫：身体沉入黑烟，肩后舔起黑色火舌"
+              ],
+              [
+                "`ThunderAura`",
+                "Lightning King Aura",
+                "Mid",
+                "雷冠：头顶一圈短促闪电明灭"
+              ],
+              [
+                "`CrimsonAura`",
+                "Blood Knight Aura",
+                "Mid",
+                "石榴卫：锋利的血红刃片像甲片一样竖立护身，刃口闪过亮光"
+              ],
+              [
+                "`GalaxyAura`",
+                "Monarch's Domain Aura",
+                "Mid",
+                "视界：地面展开宽阔的暗紫领域，边界明亮带缺口"
+              ],
+              [
+                "`CherryBlossomAura`",
+                "Frost Elf Aura",
+                "High",
+                "霜翼：肩胛展开两对冰翼，透明冰面带白色纹路和青边"
+              ],
+              [
+                "`PrismAura`",
+                "Ruler's Light Aura",
+                "High",
+                "日出光芒与光环：身后升起长短交错的金白光芒，如同日出"
+              ],
+              [
+                "`CelestialAura`",
+                "National Hunter Aura",
+                "High",
+                "荣誉旗：两侧垂下印有星徽的琥珀色旗帜，光芒沿旗面上行"
+              ],
+              [
+                "`ShogunAura`",
+                "Shadow Sovereign Aura",
+                "High",
+                "影之君主：黑紫披风从肩头垂到地面，头顶一圈暗焰王冠"
+              ],
+              [
+                "`ClockworkAura`",
+                "Clockwork Aura",
+                "Top",
+                "齿轮与表圈：双肩黄铜齿轮转动，头顶小钟逐格走针"
+              ],
+              [
+                "`OverdriveAura`",
+                "Monarch Power Aura",
+                "Top",
+                "溢出：品红火舌自地面猛烈上冲，身上跳动电弧"
+              ],
+              [
+                "`RunicAura`",
+                "Ancient Gate Aura",
+                "Top",
+                "石砌之门：暗色石块拼成的拱门立在周围，光沿石缝流动"
+              ],
+              [
+                "`AscendantAura`",
+                "Monarch Ascension Aura",
+                "Top",
+                "加冕升天：紫黑魔力披风带亮边，在身后升到身高两倍"
+              ],
+              [
+                "`BloodmoonAura`",
+                "Red Gate Aura",
+                "Top",
+                "红门：身后上方悬一轮暗心血月环，红雾向下倾泻"
+              ],
+              [
+                "`CommonTrail`",
+                "E-Rank Mana Trail",
+                "T1",
+                "雾痕：一段先鼓起再变细的短魔力线，亮芯最先消失"
+              ],
+              [
+                "`UncommonTrail`",
+                "D-Rank Mana Trail",
+                "T1",
+                "双流：两条细绿流沿拖尾缠绕一次后淡去"
+              ],
+              [
+                "`RareTrail`",
+                "C-Rank Mana Trail",
+                "T1",
+                "喷流：三层赛璐璐色带加亮芯，宽度稳定，比 D 级更长"
+              ],
+              [
+                "`EpicTrail`",
+                "B-Rank Mana Trail",
+                "T1",
+                "弧脉：紫色飘带上排列明亮的箭形脉冲"
+              ],
+              [
+                "`LegendaryTrail`",
+                "A-Rank Mana Trail",
+                "T1",
+                "鎏金长枪：带棱面的金色枪刃长长收尖，芯部白热"
+              ],
+              [
+                "`MythicTrail`",
+                "S-Rank Mana Trail",
+                "T1",
+                "红线：六档中最宽，边缘撕裂的炽热飘带配白热芯线"
+              ],
+              [
+                "`DivineTrail`",
+                "National Mana Trail",
+                "T2",
+                "破晓：五条宽度几乎不变的平行徽章条纹，中间一条白线"
+              ],
+              [
+                "`PrismaticTrail`",
+                "Ruler's Prism Trail",
+                "T2",
+                "折射：角色身后为白芯，向尾部散成分开的彩色光带"
+              ],
+              [
+                "`SpectralTrail`",
+                "Shadow Step Trail",
+                "T2",
+                "相移：暗色残影切片横切飘带，停留片刻后消失"
+              ],
+              [
+                "`HellfireTrail`",
+                "Demon Flame Trail",
+                "T2",
+                "野火：近黑红芯的光带，两侧舔出火舌"
+              ],
+              [
+                "`IceboundTrail`",
+                "Frost Monarch Trail",
+                "T2",
+                "永冻：淡冰色飘带两侧排列锐利冰晶，外围一层冷雾"
+              ],
+              [
+                "`ThunderTrail`",
+                "Lightning King Trail",
+                "T2",
+                "连锁闪电：细蓝辉光中一道长锯齿闪电频闪"
+              ],
+              [
+                "`SolarTrail`",
+                "Ruler's Light Trail",
+                "T2",
+                "辉光：宽而平滑的金白光带，两侧有细柔光线"
+              ],
+              [
+                "`GalaxyTrail`",
+                "Monarch's Domain Trail",
+                "T2",
+                "星云：内部偏暗的紫色光带，两侧各有一条清晰亮边"
+              ],
+              [
+                "`CosmicTrail`",
+                "Shadow Army Trail",
+                "T2",
+                "行军：暗色烟带配冷色边缘，一排排竖直长矛随行"
+              ],
+              [
+                "`AdminTrail`",
+                "Shadow Sovereign Trail",
+                "T2",
+                "夜幕：宽重的黑紫披风，带纵向褶皱和破碎下摆"
+              ],
+              [
+                "`ArcaneTrail`",
+                "Gate Runes Trail",
+                "T3",
+                "密文：淡青光带中有一条亮缝，原创印记符文悬在空中"
+              ],
+              [
+                "`StarweaveTrail`",
+                "Starfall Trail",
+                "T3",
+                "星尘：暮色光带上，四芒星拖着细线落在不同高度"
+              ],
+              [
+                "`StormspireTrail`",
+                "Monarch Storm Trail",
+                "T3",
+                "风暴：暗紫云带边缘起伏，淡色风痕穿过其中"
+              ],
+              [
+                "`EclipseTrail`",
+                "Eternal Shadow Trail",
+                "T3",
+                "奇点：从角色身上撕下的深黑飘带，两侧各有一条燃烧的紫线"
+              ],
+              [
+                "`BloodmoonTrail`",
+                "Red Gate Trail",
+                "T2",
+                "裂隙：血红飘带中央被锯齿状黑色裂缝劈开，红雾外溢"
+              ],
+              [
+                "`PumpkinTrail`",
+                "Cursed Gate Trail",
+                "T2",
+                "余烬：余烬棕的平滑烟带，边缘舔着病态黄绿色"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "src": "media/2026-12-19/cosmetics/auras-all.jpg",
+              "kind": "重制后",
+              "caption": "19 个光环全部由游戏挂载后的总览。",
+              "wide": true
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/trails-all.jpg",
+              "kind": "重制后",
+              "caption": "22 条拖尾跑动时的总览。其中 EclipseTrail 一格是最后一次修改前的版本。",
+              "wide": true
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/eclipse-trail-last-change.jpg",
+              "kind": "对比",
+              "caption": "顶级拖尾 EclipseTrail 最后一次修改的前后对比。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-rank-auras.jpg",
+              "kind": "档位对比",
+              "caption": "E 至 A 级光环并排，依次为暗背景、浅背景、低画质和成长缩放。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-top-auras.jpg",
+              "kind": "档位对比",
+              "caption": "顶级光环并排对比。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-named-auras-1.jpg",
+              "kind": "档位对比",
+              "caption": "具名光环并排对比（第一组）。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-named-auras-2.jpg",
+              "kind": "档位对比",
+              "caption": "具名光环并排对比（第二组）。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-trails-1.jpg",
+              "kind": "档位对比",
+              "caption": "拖尾按档位并排对比（第一组）。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-trails-2.jpg",
+              "kind": "档位对比",
+              "caption": "拖尾按档位并排对比（第二组）。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/ladder-trails-3.jpg",
+              "kind": "档位对比",
+              "caption": "拖尾按档位并排对比（第三组）。其中 Stormspire 一格是较早的云层贴图。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/prism-aura-before-after.jpg",
+              "kind": "前后对比",
+              "caption": "PrismAura：左为线上旧版，右为新版。"
+            },
+            {
+              "src": "media/2026-12-19/cosmetics/rare-trail-before-after.jpg",
+              "kind": "前后对比",
+              "caption": "RareTrail：左为线上旧版，右为新版。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-18",
       "label": "2026-12-18",
       "title": "2026-12-18 · 音效更新与试听",
@@ -3284,5 +3652,5 @@
     "**手机文字可读性**。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。",
     "**手机扬声器试听**。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。"
   ],
-  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-17。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
+  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-19。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
 }

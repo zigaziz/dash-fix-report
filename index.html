@@ -92,9 +92,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>3</b><span>天记录</span></li>
-		<li><b>45</b><span>项修复与更新</span></li>
-		<li><b>59</b><span>张截图与参考图</span></li>
+		<li><b>4</b><span>天记录</span></li>
+		<li><b>46</b><span>项修复与更新</span></li>
+		<li><b>71</b><span>张截图与参考图</span></li>
 		<li><b>56</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-19">2026-12-19</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#cosmetic-aura-trail-remake"><span>01</span>19 光环与 22 拖尾重制</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-18">2026-12-18</a><span class="cnt">3 项</span></summary>
 	<ol><li><a href="#dash-audio-gameplay"><span>01</span>9 项实机音效合辑</a></li><li><a href="#dash-sfx-scenes"><span>02</span>音效实景对照</a></li><li><a href="#dash-sfx-clips"><span>03</span>逐项试听 · 139 项</a></li></ol>
 </details>
@@ -118,6 +122,78 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-19">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-19">2026-12-19</time> 光环与拖尾重制<span class="cnt">1 项</span></h2>
+		<p><strong>已替换到 dash 的编辑版本，未保存为新版本、未发布</strong>（团队协作会话内已生效，线上玩家暂时看不到）。按名称和档位重新设计全部 41 件穿戴饰品：19 个光环和 22 条拖尾。</p>
+
+	</header>
+<section class="fix" id="cosmetic-aura-trail-remake">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>全部 19 个光环和 22 条拖尾按名称与档位重新设计</h3>
+			<p class="tags"><span class="tag">未保存 · 编辑版本</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>原来的光环共用同一组部件和三张条带贴图，拖尾共用一条透明度曲线，相邻饰品看起来只是换了颜色。</p></div>
+		<div><h4>改动</h4><p>41 件饰品各有一个独立的设计主题，并排看时高档位明显强于低档位，完整列表见下表。物品 Id、存档数据、商店条目和 2D 图标都没有改（图标沿用原来的色系，新图标不在本次范围内）。</p><p>代码只在两个脚本中做了六处小改动。<code>StarterPlayerScripts.Controllers.WornVfxController</code>：低画质下粒子发射率只降不升（旧规则会把低于 2/s 的发射率提高到 2/s）；拖尾的尾迹粒子只在角色移动时开启，标记为细节的尾迹在低画质下关闭。</p><p><code>ReplicatedStorage.Configs.CosmeticsConfig</code> 的校验：原来的序列帧检查在 Studio 中会把所有序列帧误报，现改为检查是否设置了贴图；拖尾 Extras 附着点允许放置尾迹发射器。</p><p>拖尾宽度和长度属性共调整 32 个数值，多数略宽、略长，均在各档位上限之内。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>先在未发布的本地副本中预演，再替换到 dash。</li><li>41 件全部通过游戏自带的 <code>CosmeticsConfig.Validate</code>、光环结构检查（19/19）和各档位预算检查；没有本地贴图，102 张贴图全部加载成功。</li><li>在副本中走游戏的正式装备流程：19 个光环和 22 条拖尾在站立和跑动时都挂载正确，切换、卸下或重生后没有残留；低画质表现符合设计；2 个光环和 1 条拖尾在 1.75 倍成长缩放下比例准确；控制台没有新增错误或警告。</li><li>在副本中验证了回滚：撤销补丁并还原后，模板和两个脚本与原版逐字节一致。</li><li>在 dash 中替换 41 件、打补丁 6 处，校验通过；短时试玩挂载了 6 件饰品，未写入存档。</li><li>帧耗时：同一会话中，以最重的组合（顶级光环加顶级拖尾）在 20 个角色上同时显示，与旧版相比，高画质渲染 CPU 约 <strong>+0.40 ms</strong>、GPU 约 <strong>+1.0 ms</strong>；新版在低画质下比高画质少 0.59 ms。</li><li>值得记录的一点：20 名穿戴者时，每个启用的尾迹发射器约耗 0.23 ms，与发射率无关，因此顶级拖尾从四个发射器减为一个。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>尚未保存为新版本，也未发布。</li><li>商店和背包中的 2D 图标仍是旧图。</li><li>20 名穿戴者同屏时，两个顶级光环的 GPU 耗时约高 1 ms。</li><li>dash 试玩期间 Studio 三次提示“部分脚本未复制”，很可能来自现已删除的临时测试脚本，未发现游戏报错。</li></ul>
+	<div class="tablewrap"><table><caption>41 件饰品的新设计</caption><thead><tr><th scope="col">Id</th><th scope="col">显示名称</th><th scope="col">档位</th><th scope="col">设计</th></tr></thead><tbody><tr><td><code>WhiteAura</code></td><td>E-Rank Mana Aura</td><td>EA</td><td>初息：一层淡冷的魔力雾气贴着身体，边缘散开又聚拢，几缕慢慢上卷</td></tr><tr><td><code>NatureAura</code></td><td>D-Rank Mana Aura</td><td>EA</td><td>稳流：绿色魔力形成饱满、缓慢翻涌的光团，比 E 级更高更满</td></tr><tr><td><code>WindAura</code></td><td>C-Rank Mana Aura</td><td>EA</td><td>升流：两股蓝色魔力从脚踝螺旋升到胸口</td></tr><tr><td><code>AquaAura</code></td><td>B-Rank Mana Aura</td><td>EA</td><td>全身包覆：紫色焰舌在两侧升到肩高，脚下有清晰的地面光环</td></tr><tr><td><code>HollowAura</code></td><td>A-Rank Mana Aura</td><td>EA_A</td><td>威压：高耸的金色火舌，暗芯配细亮边</td></tr><tr><td><code>FireAura</code></td><td>Demon Flame Aura</td><td>Mid</td><td>魔焰：暗红偏黑的火体，橙边黄尖，两条高耸的角状火舌向内卷</td></tr><tr><td><code>SoulAura</code></td><td>Shadow Soldier Aura</td><td>Mid</td><td>影卫：身体沉入黑烟，肩后舔起黑色火舌</td></tr><tr><td><code>ThunderAura</code></td><td>Lightning King Aura</td><td>Mid</td><td>雷冠：头顶一圈短促闪电明灭</td></tr><tr><td><code>CrimsonAura</code></td><td>Blood Knight Aura</td><td>Mid</td><td>石榴卫：锋利的血红刃片像甲片一样竖立护身，刃口闪过亮光</td></tr><tr><td><code>GalaxyAura</code></td><td>Monarch's Domain Aura</td><td>Mid</td><td>视界：地面展开宽阔的暗紫领域，边界明亮带缺口</td></tr><tr><td><code>CherryBlossomAura</code></td><td>Frost Elf Aura</td><td>High</td><td>霜翼：肩胛展开两对冰翼，透明冰面带白色纹路和青边</td></tr><tr><td><code>PrismAura</code></td><td>Ruler's Light Aura</td><td>High</td><td>日出光芒与光环：身后升起长短交错的金白光芒，如同日出</td></tr><tr><td><code>CelestialAura</code></td><td>National Hunter Aura</td><td>High</td><td>荣誉旗：两侧垂下印有星徽的琥珀色旗帜，光芒沿旗面上行</td></tr><tr><td><code>ShogunAura</code></td><td>Shadow Sovereign Aura</td><td>High</td><td>影之君主：黑紫披风从肩头垂到地面，头顶一圈暗焰王冠</td></tr><tr><td><code>ClockworkAura</code></td><td>Clockwork Aura</td><td>Top</td><td>齿轮与表圈：双肩黄铜齿轮转动，头顶小钟逐格走针</td></tr><tr><td><code>OverdriveAura</code></td><td>Monarch Power Aura</td><td>Top</td><td>溢出：品红火舌自地面猛烈上冲，身上跳动电弧</td></tr><tr><td><code>RunicAura</code></td><td>Ancient Gate Aura</td><td>Top</td><td>石砌之门：暗色石块拼成的拱门立在周围，光沿石缝流动</td></tr><tr><td><code>AscendantAura</code></td><td>Monarch Ascension Aura</td><td>Top</td><td>加冕升天：紫黑魔力披风带亮边，在身后升到身高两倍</td></tr><tr><td><code>BloodmoonAura</code></td><td>Red Gate Aura</td><td>Top</td><td>红门：身后上方悬一轮暗心血月环，红雾向下倾泻</td></tr><tr><td><code>CommonTrail</code></td><td>E-Rank Mana Trail</td><td>T1</td><td>雾痕：一段先鼓起再变细的短魔力线，亮芯最先消失</td></tr><tr><td><code>UncommonTrail</code></td><td>D-Rank Mana Trail</td><td>T1</td><td>双流：两条细绿流沿拖尾缠绕一次后淡去</td></tr><tr><td><code>RareTrail</code></td><td>C-Rank Mana Trail</td><td>T1</td><td>喷流：三层赛璐璐色带加亮芯，宽度稳定，比 D 级更长</td></tr><tr><td><code>EpicTrail</code></td><td>B-Rank Mana Trail</td><td>T1</td><td>弧脉：紫色飘带上排列明亮的箭形脉冲</td></tr><tr><td><code>LegendaryTrail</code></td><td>A-Rank Mana Trail</td><td>T1</td><td>鎏金长枪：带棱面的金色枪刃长长收尖，芯部白热</td></tr><tr><td><code>MythicTrail</code></td><td>S-Rank Mana Trail</td><td>T1</td><td>红线：六档中最宽，边缘撕裂的炽热飘带配白热芯线</td></tr><tr><td><code>DivineTrail</code></td><td>National Mana Trail</td><td>T2</td><td>破晓：五条宽度几乎不变的平行徽章条纹，中间一条白线</td></tr><tr><td><code>PrismaticTrail</code></td><td>Ruler's Prism Trail</td><td>T2</td><td>折射：角色身后为白芯，向尾部散成分开的彩色光带</td></tr><tr><td><code>SpectralTrail</code></td><td>Shadow Step Trail</td><td>T2</td><td>相移：暗色残影切片横切飘带，停留片刻后消失</td></tr><tr><td><code>HellfireTrail</code></td><td>Demon Flame Trail</td><td>T2</td><td>野火：近黑红芯的光带，两侧舔出火舌</td></tr><tr><td><code>IceboundTrail</code></td><td>Frost Monarch Trail</td><td>T2</td><td>永冻：淡冰色飘带两侧排列锐利冰晶，外围一层冷雾</td></tr><tr><td><code>ThunderTrail</code></td><td>Lightning King Trail</td><td>T2</td><td>连锁闪电：细蓝辉光中一道长锯齿闪电频闪</td></tr><tr><td><code>SolarTrail</code></td><td>Ruler's Light Trail</td><td>T2</td><td>辉光：宽而平滑的金白光带，两侧有细柔光线</td></tr><tr><td><code>GalaxyTrail</code></td><td>Monarch's Domain Trail</td><td>T2</td><td>星云：内部偏暗的紫色光带，两侧各有一条清晰亮边</td></tr><tr><td><code>CosmicTrail</code></td><td>Shadow Army Trail</td><td>T2</td><td>行军：暗色烟带配冷色边缘，一排排竖直长矛随行</td></tr><tr><td><code>AdminTrail</code></td><td>Shadow Sovereign Trail</td><td>T2</td><td>夜幕：宽重的黑紫披风，带纵向褶皱和破碎下摆</td></tr><tr><td><code>ArcaneTrail</code></td><td>Gate Runes Trail</td><td>T3</td><td>密文：淡青光带中有一条亮缝，原创印记符文悬在空中</td></tr><tr><td><code>StarweaveTrail</code></td><td>Starfall Trail</td><td>T3</td><td>星尘：暮色光带上，四芒星拖着细线落在不同高度</td></tr><tr><td><code>StormspireTrail</code></td><td>Monarch Storm Trail</td><td>T3</td><td>风暴：暗紫云带边缘起伏，淡色风痕穿过其中</td></tr><tr><td><code>EclipseTrail</code></td><td>Eternal Shadow Trail</td><td>T3</td><td>奇点：从角色身上撕下的深黑飘带，两侧各有一条燃烧的紫线</td></tr><tr><td><code>BloodmoonTrail</code></td><td>Red Gate Trail</td><td>T2</td><td>裂隙：血红飘带中央被锯齿状黑色裂缝劈开，红雾外溢</td></tr><tr><td><code>PumpkinTrail</code></td><td>Cursed Gate Trail</td><td>T2</td><td>余烬：余烬棕的平滑烟带，边缘舔着病态黄绿色</td></tr></tbody></table></div>
+	<h4>验证截图</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-19/cosmetics/auras-all.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/auras-all.jpg" alt="19 个光环全部由游戏挂载后的总览。"></a>
+	<figcaption><span class="kind">重制后</span>19 个光环全部由游戏挂载后的总览。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-19/cosmetics/trails-all.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/trails-all.jpg" alt="22 条拖尾跑动时的总览。其中 EclipseTrail 一格是最后一次修改前的版本。"></a>
+	<figcaption><span class="kind">重制后</span>22 条拖尾跑动时的总览。其中 EclipseTrail 一格是最后一次修改前的版本。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/eclipse-trail-last-change.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/eclipse-trail-last-change.jpg" alt="顶级拖尾 EclipseTrail 最后一次修改的前后对比。"></a>
+	<figcaption><span class="kind">对比</span>顶级拖尾 EclipseTrail 最后一次修改的前后对比。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-rank-auras.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-rank-auras.jpg" alt="E 至 A 级光环并排，依次为暗背景、浅背景、低画质和成长缩放。"></a>
+	<figcaption><span class="kind">档位对比</span>E 至 A 级光环并排，依次为暗背景、浅背景、低画质和成长缩放。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-top-auras.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-top-auras.jpg" alt="顶级光环并排对比。"></a>
+	<figcaption><span class="kind">档位对比</span>顶级光环并排对比。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-named-auras-1.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-named-auras-1.jpg" alt="具名光环并排对比（第一组）。"></a>
+	<figcaption><span class="kind">档位对比</span>具名光环并排对比（第一组）。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-named-auras-2.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-named-auras-2.jpg" alt="具名光环并排对比（第二组）。"></a>
+	<figcaption><span class="kind">档位对比</span>具名光环并排对比（第二组）。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-trails-1.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-trails-1.jpg" alt="拖尾按档位并排对比（第一组）。"></a>
+	<figcaption><span class="kind">档位对比</span>拖尾按档位并排对比（第一组）。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-trails-2.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-trails-2.jpg" alt="拖尾按档位并排对比（第二组）。"></a>
+	<figcaption><span class="kind">档位对比</span>拖尾按档位并排对比（第二组）。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/ladder-trails-3.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/ladder-trails-3.jpg" alt="拖尾按档位并排对比（第三组）。其中 Stormspire 一格是较早的云层贴图。"></a>
+	<figcaption><span class="kind">档位对比</span>拖尾按档位并排对比（第三组）。其中 Stormspire 一格是较早的云层贴图。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/prism-aura-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/prism-aura-before-after.jpg" alt="PrismAura：左为线上旧版，右为新版。"></a>
+	<figcaption><span class="kind">前后对比</span>PrismAura：左为线上旧版，右为新版。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-19/cosmetics/rare-trail-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-19/cosmetics/rare-trail-before-after.jpg" alt="RareTrail：左为线上旧版，右为新版。"></a>
+	<figcaption><span class="kind">前后对比</span>RareTrail：左为线上旧版，右为新版。</figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-18">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-18">2026-12-18</time> 音效更新与试听<span class="cnt">3 项</span></h2>
@@ -1391,7 +1467,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-17。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-19。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
