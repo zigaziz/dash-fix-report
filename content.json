@@ -9,8 +9,8 @@
     {
       "date": "2026-12-21",
       "label": "2026-12-21",
-      "title": "2026-12-21 · 光环不再闪烁；光环和拖尾里的竖立贴图已删除",
-      "summary": "**已写入 dash 的编辑版本，未保存为新版本、未发布**（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。只调整了特效本身的参数，没有改脚本、物品 Id、存档或商店。",
+      "title": "2026-12-21 · 光环不再闪烁；光环和拖尾里的竖立贴图已删除；音效替换候选试听",
+      "summary": "**已写入 dash 的编辑版本，未保存为新版本、未发布**（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。只调整了特效本身的参数，没有改脚本、物品 Id、存档或商店。 另外：音效替换已为 105 项各找好 2–3 个免费素材候选，做成 A/B 对照视频，**等待挑选**；这一步没有改动游戏，也没有上传任何音频。",
       "fixes": [
         {
           "id": "aura-flicker-fix",
@@ -390,6 +390,847 @@
               "src": "media/2026-12-21/aura-trail-fix/texture-load.jpg",
               "kind": "修复后",
               "caption": "替代层用到的 4 张柔和贴图在 dash 试玩里的加载证明：上排是直接显示出来的贴图和读数 `IsLoaded=true`，下排是它们在新增发射器上的实际效果。"
+            }
+          ]
+        },
+        {
+          "id": "sfx-audition-candidates",
+          "short": "音效候选试听",
+          "title": "音效替换 · 候选试听（105 项，282 个候选，待挑选）",
+          "tags": [
+            "未接入 · 候选试听",
+            "未发布",
+            "音效"
+          ],
+          "labels": {
+            "problem": "要求和这一步",
+            "fix": "范围和素材来源",
+            "verified": "做过的核对",
+            "media": "A/B 对照 · 点击播放"
+          },
+          "problem": [
+            "看过 2026-12-18 的音效录屏之后的要求：录屏里展示并认可的音效保留（稀有掉落那一段里认可的音效，不包括开启宝箱的那一声）；各种地形的脚步声全部去掉，改用通用脚步声；其余的游戏音效，从免费音效素材网站或 Roblox Creator Store 的免费资源里找合适的替换；职业武器技能和 Boss 技能的音效暂时不考虑。",
+            "这一步只做了“找候选、做对照”：给需要替换的 105 项各找了 2–3 个候选，做成 A/B 对照视频。**游戏本身没有任何改动。**",
+            "每一项先播 **A**（游戏里现在的声音），再依次播 **B1**、**B2**、**B3**（候选，按推荐顺序）。画面上标着编号、名称、正在播的是哪一个，以及候选的来源和授权。请告诉我们每一项选哪一个，或者都不要。"
+          ],
+          "fix": [
+            "范围划分（全游戏清点了 229 项）：**9 项**合格，保留不动；**11 项**地形脚步将改为通用脚步声；**105 项**需要替换而且现在会响，这次找了候选；**58 项**职业武器技能和 Boss 技能暂不处理；**35 项**需要替换但当前不会响，这次没有处理；另有 11 项背景音乐等不在这次范围内。",
+            "105 项分成 4 批：第 1 批（界面、通知与计时提示，26 项）、第 2 批（奖励、开箱与成长；幽影追击与红门，27 项）、第 3 批（移动、战斗、生存与机关补音，28 项）、第 4 批（机关环境与序章演出，24 项）。共 282 个候选。",
+            "素材来源只有两类。一类是授权为 CC0（可商用、不要求署名）的免费音效：Kenney 的素材包（台账 125 条）、OpenGameArt（41 条）、Freesound（107 条），共 273 条，每条都记了页面地址、授权依据和原始文件的校验值。另一类是 Roblox Creator Store 的免费音频，共 21 个候选：19 个由 Roblox 官方账号发布，2 个由 ProSoundEffects 发布（不是 Roblox 官方账号，画面上已标明）。每个候选的出处见下表。",
+            "候选找了两轮：第一轮之后做了跨批检查，对共用同一个声音、几乎全是低频（手机上听不到）、候选太少或没过指标的项补找了一轮。整理时另外调整了 6 项的名次（画面上有“名次调整”的标注）：054A 计分起势（原第 1 候选和 061A 连击升档的第 1 候选是同一个声音）；050A 成功闪避（原第 1 候选和 174A 房间清空的第 1 候选是同一个声音）；040A 速度增益（原第 1 候选和 034A 任务领奖的第 1 候选是同一个声音）；137A 神殿震落（原第 1 候选几乎全是低频，手机上可能听不到；这一项是单独响的，所以把带中频的候选提前）；138A 山体隆动（原第 1 候选几乎全是低频，手机上可能听不到；这一项是单独响的，所以把带中频的候选提前）；141A 远处脚震（原第 1 候选几乎全是低频，手机上可能听不到；这一项是单独响的，所以把带中频的候选提前）。"
+          ],
+          "verified": [
+            "四批候选表都通过了格式和完整性检查（0 个问题）；原始文件的校验值（SHA-256）与台账一致；Freesound 和 OpenGameArt 的素材页面逐页核对过，只有 CC0 一种授权。",
+            "候选文件统一处理成单声道 48 kHz，裁掉首尾静音。279 个处理好的文件全部重新测量：时长和音色重心与候选表里记的一致，没有削波，开头静音都不超过 10 毫秒，峰值统一为 −3 dBFS；12 个循环文件的接缝检查全部通过。",
+            "跨批检查：已经没有两个不同的项共用同一个第 1 候选；31 组成对或成套的声音（打开和关闭、成功和失败、五种通知、三档命中等）逐对比过第 1 候选的时长和音色重心，2 对没有拉开（见“未覆盖”）。",
+            "A 取自 2026-12-18 逐项试听录屏里的新版片段，也就是游戏里现在的声音。同一项的 A 和各个 B 调到同一个响度档位，需要多个变体的项连着播，循环的声音至少播过一次接缝。视频做好后从成片里逐段量过：365 段有声片段与档位目标最多差 0.3 dB，峰值都不超过 −1 dBFS。",
+            "视频共 6 段，总长 14 分 40 秒，每段不超过 3 分钟。"
+          ],
+          "gaps": [
+            "**没有人听过这些候选。** 名次是按时长、音色重心、高频比例、底噪这些测量值排的，像不像、好不好听没有人判断过，所以才需要这一轮试听。",
+            "这是离线试听：各项电平按响度档位对齐，没有经过游戏内的混音，调用时的音量倍数、变调和空间衰减都没有体现；A 也被调到同一档位，比的是音色而不是音量。实际听感以接入后在游戏里的录屏为准。",
+            "**尚未接入游戏，尚未上传任何音频。** 游戏没有任何改动，没有保存新版本，没有发布；游戏里现在播的仍然是 A。",
+            "21 个候选来自 Roblox Creator Store，拿不到文件，没有测量，视频里只有画面没有声音：001A B3、002B B3、003A B3、004A B3、005A B3、007A B3、009A B3、029A B3、030A B3、034A B3、061A B3、148A B3、151A B3、152A B3、154A B3、155A B3、156A B3、174A B3、177A B3、122A B3、144A B3。要等接入后在游戏里录制再补。",
+            "其中 2 个的发布者不是 Roblox 官方账号：122A B3（发布者 ProSoundEffects，资产 9118693443）、144A B3（发布者 ProSoundEffects，资产 9114375469）。是否采用需要决定。",
+            "人声类素材：142A 远处人群呼喊、147A 落地后咳嗽。这类音频上传到 Roblox 后有被审核拒绝的风险；人群声里也可能夹有听得出的说话声。",
+            "来自 Freesound 的候选用的是网站的试听文件（有损压缩的 MP3），不是原始文件。",
+            "是否替换还没有定的项：002B 按钮按下。这一项现在的声音可能本来就合格，候选照常给出，请先决定换不换。",
+            "没有 A 可对照的项：新增 魔法炸弹爆炸（新增的声音，游戏里现在没有对应的单独录音）。循环的长音，A 只录了开头一段。",
+            "有 26 个声音同时出现在两个以上的项的候选里（不都是第 1 候选），画面上标了“同一个声音也是……”；选的时候请留意不要让两处最后用上同一个声音。",
+            "按测量值看，下面几对的第 1 候选可能分不清，要靠听：103A 幽影拖行 和 105A 幽影俯冲；056A 破墙 和 新增 魔法炸弹爆炸。",
+            "低频为主的第 1 候选在手机扬声器上会偏弱：140A 重踏低频层（几乎全是 250 Hz 以下；它是叠在 139A 下面的低频层，有意保持这样）、025B 宝箱出场（250 Hz 以下占 87%）、106A 幽影擦身（250 Hz 以下占 75%）、042A–044A 普通命中（三个变体）（250 Hz 以下占 83%）、052A 死亡与无尽失败（250 Hz 以下占 93%）、089A 地形下砸 · 爆破（250 Hz 以下占 87%）、165A 滚石终点（250 Hz 以下占 98%）、127A 地火喷发（250 Hz 以下占 84%）、128A 固定火流机关（250 Hz 以下占 92%）、133A 神殿低鸣（250 Hz 以下占 89%）、136A 石像研磨（250 Hz 以下占 96%）、139A 巨像重踏碎石（250 Hz 以下占 86%）、145A 平台重落（250 Hz 以下占 81%）。",
+            "下面几个候选峰值高，不削波就调不到所在档位的响度，视频里比同档的轻（画面上写了少多少），接进游戏后同样会偏轻：107A B1（少了 3.3 dB）、107A B2（少了 3.3 dB）、121A B3（少了 1.2 dB）、122A B2（少了 2.3 dB）、124A B3（少了 2.2 dB）、126A B2（少了 1.9 dB）、146A B1（少了 2.3 dB）、146A B3（少了 2.4 dB）。",
+            "这次只处理了需要替换、而且现在会响的 105 项。35 项需要替换但当前不会响的没有处理；58 项职业武器技能和 Boss 技能按要求暂不处理；11 项地形脚步改用通用脚步声还没有动手。"
+          ],
+          "table": {
+            "caption": "105 项候选的来源（B1 是第 1 候选）",
+            "head": [
+              "编号",
+              "名称",
+              "候选 1",
+              "候选 2",
+              "候选 3"
+            ],
+            "rows": [
+              [
+                "001A",
+                "悬停轻触",
+                "Kenney · UI Audio · CC0（kenney.nl/assets/ui-audio）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208339919（create.roblox.com/store/asset/17208339919）；未测量"
+              ],
+              [
+                "002B",
+                "按钮按下",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675032796（create.roblox.com/store/asset/15675032796）；未测量"
+              ],
+              [
+                "003A",
+                "窗口打开",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675046931（create.roblox.com/store/asset/15675046931）；未测量"
+              ],
+              [
+                "004A",
+                "窗口关闭",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 10066914500（create.roblox.com/store/asset/10066914500）；未测量"
+              ],
+              [
+                "005A",
+                "页签切换",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208396156（create.roblox.com/store/asset/17208396156）；未测量"
+              ],
+              [
+                "006A",
+                "开关拨动",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "—"
+              ],
+              [
+                "007A",
+                "装备扣合",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208323435（create.roblox.com/store/asset/17208323435）；未测量"
+              ],
+              [
+                "009A",
+                "抽取滚数与选中",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 10066968815（create.roblox.com/store/asset/10066968815）；未测量"
+              ],
+              [
+                "029A",
+                "可转生提示",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208327798（create.roblox.com/store/asset/17208327798）；未测量"
+              ],
+              [
+                "030A",
+                "解锁就绪",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675043410（create.roblox.com/store/asset/15675043410）；未测量"
+              ],
+              [
+                "034A",
+                "任务领奖",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208380755（create.roblox.com/store/asset/17208380755）；未测量"
+              ],
+              [
+                "061A",
+                "连击升档",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675085146（create.roblox.com/store/asset/15675085146）；未测量"
+              ],
+              [
+                "148A",
+                "教程窗口出现",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675046931（create.roblox.com/store/asset/15675046931）；未测量"
+              ],
+              [
+                "151A",
+                "成功通知",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208361335（create.roblox.com/store/asset/17208361335）；未测量"
+              ],
+              [
+                "152A",
+                "信息通知",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208372272（create.roblox.com/store/asset/17208372272）；未测量"
+              ],
+              [
+                "153A",
+                "警告通知",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "—"
+              ],
+              [
+                "154A",
+                "紧急通知",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 17208353912（create.roblox.com/store/asset/17208353912）；未测量"
+              ],
+              [
+                "155A",
+                "默认通知",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675055424（create.roblox.com/store/asset/15675055424）；未测量"
+              ],
+              [
+                "156A",
+                "教程完成",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675043410（create.roblox.com/store/asset/15675043410）；未测量"
+              ],
+              [
+                "172A",
+                "地牢挑战开始",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "—"
+              ],
+              [
+                "174A",
+                "房间清空",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 15675085146（create.roblox.com/store/asset/15675085146）；未测量"
+              ],
+              [
+                "175A",
+                "限时挑战开跑",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "—"
+              ],
+              [
+                "176A",
+                "最后数秒",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "—"
+              ],
+              [
+                "177A",
+                "限时挑战达成",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）；有硬指标没过",
+                "Roblox Creator Store · Roblox 官方发布 · 资产 12222253（create.roblox.com/store/asset/12222253）；未测量"
+              ],
+              [
+                "178A",
+                "时间耗尽",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "Kenney · Music Jingles · CC0（kenney.nl/assets/music-jingles）",
+                "—"
+              ],
+              [
+                "179A",
+                "隐藏终章传送门",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "—"
+              ],
+              [
+                "013A",
+                "单枚金币",
+                "Freesound #794489 · CC0（freesound.org/s/794489/）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Freesound #402767 · CC0（freesound.org/s/402767/）"
+              ],
+              [
+                "014A",
+                "胜场入账",
+                "Freesound #341979 · CC0（freesound.org/s/341979/）",
+                "Freesound #878254 · CC0（freesound.org/s/878254/）；有硬指标没过",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）；有硬指标没过"
+              ],
+              [
+                "015A",
+                "连续拾取",
+                "Freesound #879785 · CC0（freesound.org/s/879785/）",
+                "Freesound #402767、#341979 · CC0（freesound.org/s/402767/、freesound.org/s/341979/）",
+                "—"
+              ],
+              [
+                "018A",
+                "背包成交",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Freesound #794903 · CC0（freesound.org/s/794903/）；有硬指标没过",
+                "Freesound #878619 · CC0（freesound.org/s/878619/）；有硬指标没过"
+              ],
+              [
+                "019A",
+                "购买按钮",
+                "Freesound #878606 · CC0（freesound.org/s/878606/）",
+                "Freesound #880770 · CC0（freesound.org/s/880770/）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）"
+              ],
+              [
+                "020A",
+                "升级、纪录与每日奖励",
+                "Freesound #878600 · CC0（freesound.org/s/878600/）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Freesound #368651 · CC0（freesound.org/s/368651/）"
+              ],
+              [
+                "021A",
+                "符文判定与幸运值提升",
+                "Freesound #877981 · CC0（freesound.org/s/877981/）",
+                "Freesound #878249 · CC0（freesound.org/s/878249/）；有硬指标没过",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）；有硬指标没过"
+              ],
+              [
+                "025B",
+                "宝箱出场",
+                "Freesound #771164 · CC0（freesound.org/s/771164/）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "Freesound #377552 · CC0（freesound.org/s/377552/）"
+              ],
+              [
+                "026A",
+                "宝物爆开",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Freesound #880771 · CC0（freesound.org/s/880771/）；有硬指标没过",
+                "Freesound #458398 · CC0（freesound.org/s/458398/）；有硬指标没过"
+              ],
+              [
+                "027A",
+                "召唤显形",
+                "Freesound #880773 · CC0（freesound.org/s/880773/）",
+                "Freesound #882268 · CC0（freesound.org/s/882268/）；有硬指标没过",
+                "Freesound #441225 · CC0（freesound.org/s/441225/）"
+              ],
+              [
+                "028A",
+                "转生完成",
+                "Freesound #880774 · CC0（freesound.org/s/880774/）",
+                "Freesound #878617 · CC0（freesound.org/s/878617/）",
+                "—"
+              ],
+              [
+                "031A",
+                "彩纸喷发",
+                "Freesound #706118 · CC0（freesound.org/s/706118/）",
+                "Freesound #882266 · CC0（freesound.org/s/882266/）",
+                "Freesound #26349 · CC0（freesound.org/s/26349/）；有硬指标没过"
+              ],
+              [
+                "032A",
+                "小份法力",
+                "Freesound #873026、#873025 · CC0（freesound.org/s/873026/、freesound.org/s/873025/）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）；有硬指标没过",
+                "—"
+              ],
+              [
+                "033A",
+                "大份法力",
+                "Freesound #882262 · CC0（freesound.org/s/882262/）",
+                "Freesound #733264 · CC0（freesound.org/s/733264/）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）"
+              ],
+              [
+                "057A",
+                "无尽模式转场",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Freesound #400372 · CC0（freesound.org/s/400372/）",
+                "Freesound #877976 · CC0（freesound.org/s/877976/）；有硬指标没过"
+              ],
+              [
+                "058A",
+                "限时事件开启",
+                "Freesound #539956 · CC0（freesound.org/s/539956/）",
+                "Freesound #879796 · CC0（freesound.org/s/879796/）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）"
+              ],
+              [
+                "059A",
+                "稀有敌人出现",
+                "Freesound #879794 · CC0（freesound.org/s/879794/）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Freesound #883518 · CC0（freesound.org/s/883518/）"
+              ],
+              [
+                "101A",
+                "幽影登场",
+                "Freesound #725225 · CC0（freesound.org/s/725225/）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Freesound #879272 · CC0（freesound.org/s/879272/）"
+              ],
+              [
+                "102A",
+                "幽影探爪",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）；有硬指标没过",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）；有硬指标没过"
+              ],
+              [
+                "103A",
+                "幽影拖行",
+                "Freesound #560285 · CC0（freesound.org/s/560285/）",
+                "Freesound #616305 · CC0（freesound.org/s/616305/）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）"
+              ],
+              [
+                "104A",
+                "幽影咆哮",
+                "Freesound #872784 · CC0（freesound.org/s/872784/）",
+                "Freesound #834508 · CC0（freesound.org/s/834508/）",
+                "Freesound #559957 · CC0（freesound.org/s/559957/）"
+              ],
+              [
+                "105A",
+                "幽影俯冲",
+                "Freesound #882284 · CC0（freesound.org/s/882284/）",
+                "Freesound #475135 · CC0（freesound.org/s/475135/）",
+                "Freesound #877977 · CC0（freesound.org/s/877977/）"
+              ],
+              [
+                "106A",
+                "幽影擦身",
+                "Freesound #886841 · CC0（freesound.org/s/886841/）",
+                "Freesound #877978 · CC0（freesound.org/s/877978/）",
+                "—"
+              ],
+              [
+                "107A",
+                "幽影袭中",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Freesound #879268 · CC0（freesound.org/s/879268/）"
+              ],
+              [
+                "108A",
+                "红门钟声",
+                "Freesound #668647 · CC0（freesound.org/s/668647/）",
+                "Freesound #536731 · CC0（freesound.org/s/536731/）",
+                "—"
+              ],
+              [
+                "129A",
+                "幽影逼近底声",
+                "Freesound #866270 · CC0（freesound.org/s/866270/）",
+                "Freesound #205997 · CC0（freesound.org/s/205997/）",
+                "Freesound #883868 · CC0（freesound.org/s/883868/）"
+              ],
+              [
+                "130A",
+                "追击心跳单拍",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "Freesound #22440 · CC0（freesound.org/s/22440/）"
+              ],
+              [
+                "035A",
+                "普通冲刺",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "036A",
+                "传送风声（仅普通传送）",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "037A",
+                "起跳蹬地",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "—"
+              ],
+              [
+                "038A",
+                "着地缓冲",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "OpenGameArt · Jump Landing Sound · CC0（opengameart.org/content/jump-landing-sound）",
+                "OpenGameArt · 100 CC0 SFX #2 · CC0（opengameart.org/content/100-cc0-sfx-2）"
+              ],
+              [
+                "040A",
+                "速度增益",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "041A",
+                "训练挥刀",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "OpenGameArt · 3 Melee sounds · CC0（opengameart.org/content/3-melee-sounds）",
+                "—"
+              ],
+              [
+                "042A–044A",
+                "普通命中（三个变体）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "OpenGameArt · 12 wet towel hitting/falling/punching floor sounds · CC0（opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds）",
+                "—"
+              ],
+              [
+                "045A–047A",
+                "重击命中（三个变体）",
+                "OpenGameArt · 100 CC0 SFX · CC0 ＋ OpenGameArt · 75 CC0 breaking / falling / hit sfx · CC0（opengameart.org/content/100-cc0-sfx、opengameart.org/content/75-cc0-breaking-falling-hit-sfx）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）"
+              ],
+              [
+                "048A",
+                "终结命中",
+                "OpenGameArt · 100 CC0 SFX · CC0（opengameart.org/content/100-cc0-sfx）",
+                "OpenGameArt · 12 wet towel hitting/falling/punching floor sounds · CC0（opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds）",
+                "OpenGameArt · 75 CC0 breaking / falling / hit sfx · CC0（opengameart.org/content/75-cc0-breaking-falling-hit-sfx）"
+              ],
+              [
+                "050A",
+                "成功闪避",
+                "OpenGameArt · 80 CC0 RPG SFX · CC0（opengameart.org/content/80-cc0-rpg-sfx）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "—"
+              ],
+              [
+                "051A",
+                "自身受伤",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "OpenGameArt · Thwack Sounds · CC0（opengameart.org/content/thwack-sounds）",
+                "—"
+              ],
+              [
+                "052A",
+                "死亡与无尽失败",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "053A",
+                "原地复活",
+                "OpenGameArt · Magic Spell SFX · CC0（opengameart.org/content/magic-spell-sfx）",
+                "OpenGameArt · Magic Spell SFX · CC0（opengameart.org/content/magic-spell-sfx）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）"
+              ],
+              [
+                "054A",
+                "计分起势",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "056A",
+                "破墙",
+                "OpenGameArt · 5 break, crunch impacts · CC0（opengameart.org/content/5-break-crunch-impacts）",
+                "OpenGameArt · 5 break, crunch impacts · CC0（opengameart.org/content/5-break-crunch-impacts）",
+                "OpenGameArt · 100 CC0 metal and wood SFX · CC0（opengameart.org/content/100-cc0-metal-and-wood-sfx）"
+              ],
+              [
+                "062A",
+                "训练木桩命中",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "OpenGameArt · 100 CC0 SFX #2 · CC0（opengameart.org/content/100-cc0-sfx-2）",
+                "—"
+              ],
+              [
+                "063A",
+                "反击突进",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "OpenGameArt · 75 CC0 breaking / falling / hit sfx · CC0（opengameart.org/content/75-cc0-breaking-falling-hit-sfx）",
+                "—"
+              ],
+              [
+                "064A",
+                "连杀递进",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "—"
+              ],
+              [
+                "089A",
+                "地形下砸 · 爆破",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "OpenGameArt · 25 CC0 bang / firework SFX · CC0（opengameart.org/content/25-cc0-bang-firework-sfx）"
+              ],
+              [
+                "164A",
+                "落木触地",
+                "OpenGameArt · 100 CC0 metal and wood SFX · CC0（opengameart.org/content/100-cc0-metal-and-wood-sfx）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "OpenGameArt · 100 CC0 metal and wood SFX · CC0（opengameart.org/content/100-cc0-metal-and-wood-sfx）"
+              ],
+              [
+                "165A",
+                "滚石终点",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "—"
+              ],
+              [
+                "166A",
+                "小型落石",
+                "OpenGameArt · 80 CC0 RPG SFX · CC0（opengameart.org/content/80-cc0-rpg-sfx）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "—"
+              ],
+              [
+                "167A",
+                "幽手掠过",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "Kenney · RPG Audio · CC0（kenney.nl/assets/rpg-audio）",
+                "—"
+              ],
+              [
+                "168A",
+                "激光扫过",
+                "OpenGameArt · 50 CC0 retro / synth SFX · CC0（opengameart.org/content/50-cc0-retro-synth-sfx）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "Kenney · Sci-fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）；有硬指标没过"
+              ],
+              [
+                "169A",
+                "魔法炸弹闪红",
+                "OpenGameArt · 50 CC0 Sci-Fi SFX · CC0（opengameart.org/content/50-cc0-sci-fi-sfx）",
+                "Kenney · Interface Sounds · CC0（kenney.nl/assets/interface-sounds）",
+                "—"
+              ],
+              [
+                "170A",
+                "平台消隐",
+                "OpenGameArt · Swish - bamboo stick weapon swhoshes · CC0（opengameart.org/content/swish-bamboo-stick-weapon-swhoshes）",
+                "Kenney · Digital Audio · CC0（kenney.nl/assets/digital-audio）",
+                "—"
+              ],
+              [
+                "171A",
+                "踩入流沙",
+                "OpenGameArt · 25 CC0 mud sfx · CC0（opengameart.org/content/25-cc0-mud-sfx）",
+                "OpenGameArt · 25 CC0 mud sfx · CC0（opengameart.org/content/25-cc0-mud-sfx）",
+                "—"
+              ],
+              [
+                "新增",
+                "魔法炸弹爆炸",
+                "OpenGameArt · 50 CC0 retro / synth SFX · CC0（opengameart.org/content/50-cc0-retro-synth-sfx）",
+                "OpenGameArt · 50 CC0 Sci-Fi SFX · CC0（opengameart.org/content/50-cc0-sci-fi-sfx）",
+                "OpenGameArt · 50 CC0 retro / synth SFX · CC0（opengameart.org/content/50-cc0-retro-synth-sfx）"
+              ],
+              [
+                "120A",
+                "蘑菇弹起",
+                "Freesound #543641 · CC0（freesound.org/s/543641/）",
+                "Freesound #878316 · CC0（freesound.org/s/878316/）",
+                "Freesound #540790 · CC0（freesound.org/s/540790/）"
+              ],
+              [
+                "121A",
+                "浪墙启动",
+                "Freesound #389621 · CC0（freesound.org/s/389621/）",
+                "Freesound #877977 · CC0（freesound.org/s/877977/）",
+                "Freesound #637974 · CC0（freesound.org/s/637974/）"
+              ],
+              [
+                "122A",
+                "平台碎裂",
+                "Freesound #576108 · CC0（freesound.org/s/576108/）",
+                "Freesound #389618 · CC0（freesound.org/s/389618/）",
+                "Roblox Creator Store · ProSoundEffects 发布（非 Roblox 官方） · 资产 9118693443（create.roblox.com/store/asset/9118693443）；未测量"
+              ],
+              [
+                "123A",
+                "摆斧挥过",
+                "Freesound #877977 · CC0（freesound.org/s/877977/）",
+                "Freesound #481954 · CC0（freesound.org/s/481954/）",
+                "Freesound #886841 · CC0（freesound.org/s/886841/）"
+              ],
+              [
+                "124A",
+                "压机落下",
+                "Freesound #530061 · CC0（freesound.org/s/530061/）",
+                "Freesound #626811 · CC0（freesound.org/s/626811/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）"
+              ],
+              [
+                "125A",
+                "食人花咬合",
+                "Freesound #457475 · CC0（freesound.org/s/457475/）",
+                "Freesound #467701 · CC0（freesound.org/s/467701/）",
+                "—"
+              ],
+              [
+                "126A",
+                "气泡触发",
+                "Freesound #445961 · CC0（freesound.org/s/445961/）",
+                "Freesound #611642 · CC0（freesound.org/s/611642/）",
+                "Freesound #676310 · CC0（freesound.org/s/676310/）"
+              ],
+              [
+                "127A",
+                "地火喷发",
+                "Freesound #831929 · CC0（freesound.org/s/831929/）",
+                "Freesound #539972 · CC0（freesound.org/s/539972/）",
+                "Freesound #592572 · CC0（freesound.org/s/592572/）"
+              ],
+              [
+                "128A",
+                "固定火流机关",
+                "Freesound #867029 · CC0（freesound.org/s/867029/）",
+                "Freesound #581078 · CC0（freesound.org/s/581078/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）"
+              ],
+              [
+                "133A",
+                "神殿低鸣",
+                "Freesound #883872 · CC0（freesound.org/s/883872/）",
+                "Freesound #883868 · CC0（freesound.org/s/883868/）",
+                "Freesound #733465 · CC0（freesound.org/s/733465/）"
+              ],
+              [
+                "134A",
+                "火盆 · 合成营火",
+                "Freesound #249418 · CC0（freesound.org/s/249418/）",
+                "Freesound #564621 · CC0（freesound.org/s/564621/）",
+                "Freesound #852107 · CC0（freesound.org/s/852107/）"
+              ],
+              [
+                "135A",
+                "神殿蓄势",
+                "Freesound #881264 · CC0（freesound.org/s/881264/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "—"
+              ],
+              [
+                "136A",
+                "石像研磨",
+                "Freesound #578491 · CC0（freesound.org/s/578491/）",
+                "Freesound #844329 · CC0（freesound.org/s/844329/）",
+                "Freesound #567395 · CC0（freesound.org/s/567395/）"
+              ],
+              [
+                "137A",
+                "神殿震落",
+                "Freesound #811070 · CC0（freesound.org/s/811070/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "Freesound #879281 · CC0（freesound.org/s/879281/）"
+              ],
+              [
+                "138A",
+                "山体隆动",
+                "Freesound #389303 · CC0（freesound.org/s/389303/）",
+                "Freesound #444422 · CC0（freesound.org/s/444422/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）"
+              ],
+              [
+                "139A",
+                "巨像重踏碎石",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "Freesound #703247 · CC0（freesound.org/s/703247/）"
+              ],
+              [
+                "140A",
+                "重踏低频层",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Freesound #811070 · CC0（freesound.org/s/811070/）",
+                "Freesound #719020 · CC0（freesound.org/s/719020/）"
+              ],
+              [
+                "141A",
+                "远处脚震",
+                "Freesound #675732 · CC0（freesound.org/s/675732/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）",
+                "Freesound #879283 · CC0（freesound.org/s/879283/）"
+              ],
+              [
+                "142A",
+                "远处人群呼喊",
+                "Freesound #459101 · CC0（freesound.org/s/459101/）",
+                "Freesound #491405 · CC0（freesound.org/s/491405/）",
+                "Freesound #435716 · CC0（freesound.org/s/435716/）"
+              ],
+              [
+                "143A",
+                "石柱撞地",
+                "Freesound #711657 · CC0（freesound.org/s/711657/）",
+                "Freesound #712918 · CC0（freesound.org/s/712918/）",
+                "Freesound #703248 · CC0（freesound.org/s/703248/）"
+              ],
+              [
+                "144A",
+                "慢动作回速",
+                "Freesound #877978 · CC0（freesound.org/s/877978/）",
+                "Freesound #714571 · CC0（freesound.org/s/714571/）",
+                "Roblox Creator Store · ProSoundEffects 发布（非 Roblox 官方） · 资产 9114375469（create.roblox.com/store/asset/9114375469）；未测量"
+              ],
+              [
+                "145A",
+                "平台重落",
+                "Freesound #465807 · CC0（freesound.org/s/465807/）",
+                "Freesound #522098 · CC0（freesound.org/s/522098/）",
+                "Kenney · Sci-Fi Sounds · CC0（kenney.nl/assets/sci-fi-sounds）"
+              ],
+              [
+                "146A",
+                "平台落地瞬态",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）",
+                "Kenney · Impact Sounds · CC0（kenney.nl/assets/impact-sounds）"
+              ],
+              [
+                "147A",
+                "落地后咳嗽",
+                "Freesound #151217 · CC0（freesound.org/s/151217/）",
+                "Freesound #272029 · CC0（freesound.org/s/272029/）",
+                "Freesound #743360 · CC0（freesound.org/s/743360/）"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-1-part-1.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-1-part-1.jpg",
+              "audible": true,
+              "caption": "**第 1 批 · 第 1 段**（164 秒）　001A 悬停轻触、002B 按钮按下、003A 窗口打开、004A 窗口关闭、005A 页签切换、006A 开关拨动、007A 装备扣合、009A 抽取滚数与选中、029A 可转生提示、030A 解锁就绪、034A 任务领奖、061A 连击升档、148A 教程窗口出现、151A 成功通知、152A 信息通知、153A 警告通知、154A 紧急通知、155A 默认通知、156A 教程完成、172A 地牢挑战开始、174A 房间清空、175A 限时挑战开跑、176A 最后数秒、177A 限时挑战达成、178A 时间耗尽、179A 隐藏终章传送门。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-2-part-1.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-2-part-1.jpg",
+              "audible": true,
+              "caption": "**第 2 批 · 第 1 段**（119 秒）　013A 单枚金币、014A 胜场入账、015A 连续拾取、018A 背包成交、019A 购买按钮、020A 升级、纪录与每日奖励、021A 符文判定与幸运值提升、025B 宝箱出场、026A 宝物爆开、027A 召唤显形、028A 转生完成、031A 彩纸喷发、032A 小份法力、033A 大份法力、057A 无尽模式转场、058A 限时事件开启、059A 稀有敌人出现。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-2-part-2.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-2-part-2.jpg",
+              "audible": true,
+              "caption": "**第 2 批 · 第 2 段**（111 秒）　101A 幽影登场、102A 幽影探爪、103A 幽影拖行、104A 幽影咆哮、105A 幽影俯冲、106A 幽影擦身、107A 幽影袭中、108A 红门钟声、129A 幽影逼近底声、130A 追击心跳单拍。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-3-part-1.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-3-part-1.jpg",
+              "audible": true,
+              "caption": "**第 3 批 · 第 1 段**（164 秒）　035A 普通冲刺、036A 传送风声（仅普通传送）、037A 起跳蹬地、038A 着地缓冲、040A 速度增益、041A 训练挥刀、042A–044A 普通命中（三个变体）、045A–047A 重击命中（三个变体）、048A 终结命中、050A 成功闪避、051A 自身受伤、052A 死亡与无尽失败、053A 原地复活、054A 计分起势、056A 破墙、062A 训练木桩命中、063A 反击突进、064A 连杀递进、089A 地形下砸 · 爆破、164A 落木触地、165A 滚石终点、166A 小型落石、167A 幽手掠过、168A 激光扫过、169A 魔法炸弹闪红、170A 平台消隐、171A 踩入流沙、新增 魔法炸弹爆炸。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-4-part-1.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-4-part-1.jpg",
+              "audible": true,
+              "caption": "**第 4 批 · 第 1 段**（164 秒）　120A 蘑菇弹起、121A 浪墙启动、122A 平台碎裂、123A 摆斧挥过、124A 压机落下、125A 食人花咬合、126A 气泡触发、127A 地火喷发、128A 固定火流机关、133A 神殿低鸣、134A 火盆 · 合成营火。"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-21/sfx-audition/batch-4-part-2.mp4",
+              "poster": "media/2026-12-21/sfx-audition/batch-4-part-2.jpg",
+              "audible": true,
+              "caption": "**第 4 批 · 第 2 段**（159 秒）　135A 神殿蓄势、136A 石像研磨、137A 神殿震落、138A 山体隆动、139A 巨像重踏碎石、140A 重踏低频层、141A 远处脚震、142A 远处人群呼喊、143A 石柱撞地、144A 慢动作回速、145A 平台重落、146A 平台落地瞬态、147A 落地后咳嗽。"
             }
           ]
         }
