@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>6</b><span>天记录</span></li>
-		<li><b>51</b><span>项修复与更新</span></li>
-		<li><b>105</b><span>张截图与参考图</span></li>
-		<li><b>70</b><span>段验证录屏</span></li>
+		<li><b>52</b><span>项修复与更新</span></li>
+		<li><b>110</b><span>张截图与参考图</span></li>
+		<li><b>72</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">4 项</span></summary>
-	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li><li><a href="#sfx-audition-candidates"><span>03</span>音效候选试听</a></li><li><a href="#vfx-showcase-recording"><span>04</span>特效展示录像</a></li></ol>
+	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">5 项</span></summary>
+	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li><li><a href="#sfx-audition-candidates"><span>03</span>音效候选试听</a></li><li><a href="#vfx-showcase-recording"><span>04</span>特效展示录像</a></li><li><a href="#tower-drop-midair-death"><span>05</span>塔顶跳下时半空判死</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-20">2026-12-20</a><span class="cnt">1 项</span></summary>
@@ -132,8 +132,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-21">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-21">2026-12-21</time> 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像<span class="cnt">4 项</span></h2>
-		<p><strong>已写入 dash 的编辑版本，未保存为新版本、未发布</strong>（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁，以及移动转向时整个光环跟着跳一下的闪烁；按所有者的决定，删除了脚下会闪烁的滚动光环和扩散波纹；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。除了特效本身的参数，只改了一个客户端脚本（<code>WornVfxController</code>，让光环不再跟着角色瞬间转身）；没有改物品 Id、存档或商店。 另外：音效替换已为 105 项各找好 2–3 个免费素材候选，做成 A/B 对照视频，<strong>等待挑选</strong>；这一步没有改动游戏，也没有上传任何音频。 另有一段 4 分 10 秒 的展示录像，把删环之后的 19 个光环、22 条拖尾和 19 把匕首的命中特效整体过了一遍（编辑版本，未保存、未发布）。</p>
+		<h2><time datetime="2026-12-21">2026-12-21</time> 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像；爬塔关在塔顶跳下时半空判死已修复<span class="cnt">5 项</span></h2>
+		<p><strong>已写入 dash 的编辑版本，未保存为新版本、未发布</strong>（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁，以及移动转向时整个光环跟着跳一下的闪烁；按所有者的决定，删除了脚下会闪烁的滚动光环和扩散波纹；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。光环和拖尾这部分，除了特效本身的参数，只改了一个客户端脚本（<code>WornVfxController</code>，让光环不再跟着角色瞬间转身）；没有改物品 Id、存档或商店。 另外：音效替换已为 105 项各找好 2–3 个免费素材候选，做成 A/B 对照视频，<strong>等待挑选</strong>；这一步没有改动游戏，也没有上传任何音频。 另有一段 4 分 10 秒 的展示录像，把删环之后的 19 个光环、22 条拖尾和 19 把匕首的命中特效整体过了一遍（编辑版本，未保存、未发布）。 另外修复了一个关卡流程问题：爬塔关（第 10、19、25 关）在塔顶停留一会儿之后按跳往下砸，会在半空被追逐怪物判“追上”直接死亡；现在这次下落期间不再判定，正常落地继续。这一项改了两个客户端脚本（<code>ChaserController</code>、<code>StageMechanicsController</code>），没有改数值和服务器脚本，同样未保存、未发布。</p>
 
 	</header>
 <section class="fix" id="aura-flicker-fix">
@@ -393,6 +393,51 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot wide">
 	<a href="media/2026-12-21/vfx-showcase/overview-daggers.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/vfx-showcase/overview-daggers.jpg" alt="19 把匕首的命中特效各取一帧（第 1–19 把）；黑色的柱子是当靶子的训练假人。"></a>
 	<figcaption><span class="kind">逐帧</span>19 把匕首的命中特效各取一帧（第 1–19 把）；黑色的柱子是当靶子的训练假人。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="tower-drop-midair-death">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>爬塔关：在塔顶按跳往下砸时，角色在半空被判“追上”直接死亡</h3>
+			<p class="tags"><span class="tag">未保存 · 编辑版本</span><span class="tag">未发布</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>第 10、19、25 关是爬塔关：一路冲刺爬到塔顶，塔顶的牌子写着 <strong>JUMP! / Drop down to finish</strong>，按跳就会飞出去、砸到塔下，然后继续往下一关走。</p><p>玩家反馈：在塔顶按了跳、往下跳的时候，没有正常落地继续，而是直接死亡回到大厅（弹出 <strong>You fell</strong> 的复活窗口）。</p><p>原因在追逐怪物（Shadow Stalker，画面上方显示为 <strong>Chaser … m behind</strong>）的规则上。在塔里它走得慢、要一点点往上爬，规则是“只能抓已经爬到同一高度的人”。但这条规则只在玩家还在塔的范围里、并且比它高的时候才生效。</p><p>实测发现：它在塔里沿着赛道方向会走到玩家<strong>前面</strong>去，只是高度还没爬上来（这时画面上显示 <strong>Chaser 0.0 m behind</strong>、屏幕边缘发红，但它抓不了人）。玩家这时往下一跳，就离开了塔、也掉到了它的高度以下，规则当场失效，它在半空直接判定“追上”。</p><p>正常速度一路爬上去马上跳不会遇到：它还远远落在后面。在塔顶停留十几秒（等一等、打一只要多打几下的怪、看提示）之后再跳，就会遇到。</p></div>
+		<div><h4>改动</h4><p>从塔顶往下落（按跳下砸，或者直接走出塔顶边缘）开始的那一刻，如果追逐怪物还在玩家下方，这次下落期间它不能判“追上”，并且把它放回不超过塔面的位置；落地的那一刻保护结束，再把它放回不超过塔面的位置，之后照常追。</p><p>它已经爬到和玩家同一高度时不享受这个保护，行为和以前完全一样。保护最长 2.5 秒，没有收到落地通知也会自己结束（真实下落不到 1 秒）。</p><p>只改了两个客户端脚本：<code>StarterPlayer.StarterPlayerScripts.Controllers.ChaserController</code>（新增下落状态、判定里多一个条件、新增 <code>Shared.TowerDrop</code>）和 <code>StarterPlayer.StarterPlayerScripts.Controllers.StageMechanicsController</code>（在两种下落方式的开始、中断、落地处通知它）。</p><p>没有改任何数值（追逐速度、判定距离、爬升速度、下砸的时长和高度都没动），没有改服务器脚本，没有改特效和音效。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>修复前复现（第 10 关，2 次都死）</strong>：把角色放到塔顶站着不动，等追逐怪物沿赛道方向走到角色前面约 134 studs（约 37 米）、高度还在下方约 46 studs 时按跳。两次都在飞到最高点附近时死亡（服务器记录的死亡位置在离落地点约 180 studs 高的半空），Guard 3 → 0，回到大厅，下砸没有落地。</li><li><strong>修复后同样的做法（新开一次试玩）</strong>：第 10、19、25 关各一次，都正常砸到塔下，没有在半空被判死；服务器都打印了下砸记录；第 25 关塔下的 5 只怪全部被砸死。落地时它在身后 67–77 studs（约 19–22 米），见下表。</li><li><strong>走出塔顶边缘（不按跳）</strong>：第 10 关修复后一次，起跳前它在前面约 79 studs、下方约 65 studs，下落途中没有被判死，落地时它在身后约 43 studs（约 12 米）。</li><li><strong>正常玩法没有变</strong>：修复后在第 10 关从塔底一路冲刺爬到塔顶、马上按跳（按住 1.2 秒）：只触发一次下砸，正常落地，落地时它在身后约 228 studs（约 64 米）。修复前同样的正常流程也是正常落地（落地时约 167 studs）。</li><li><strong>该死的还是会死</strong>：站在塔顶一直不跳（第 25 关），它爬到同一高度后照样抓人，时机符合原规则；每次落地后站着不动，都照常被追上（见下表的秒数）。</li><li>新一次试玩的输出里没有来自这两个脚本的报错或警告。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>未保存、未发布</strong>：改动只在 Studio 的编辑版本里。</li><li>修复前的复现只在第 10 关做了（2 次）。第 19、25 关只有修复后的结果，没有修复前的对照。</li><li>复现和三座塔的验证都是用测试手段把角色直接放到塔顶、并在放上去的那一秒把追逐怪物定住再放开，不是从塔底爬上去等出来的。自然流程里“停留十几秒再跳”这一种没有单独实机复现。</li><li><strong>落地后的时间很短</strong>：停留过久再跳的玩家，落地时它只在身后约 19–22 米，站着不动 1.3–1.6 秒就会被追上；走出边缘落地的只有约 12 米、0.85 秒。这属于正常追逐、这次没有动，是否要放宽需要另外决定。</li><li>追逐怪物在塔里仍然可以沿赛道方向走到玩家前面（画面显示 0.0 m），爬到同一高度后在塔顶抓人——这是现有规则，这次没有动。</li><li>没有覆盖：无尽模式里的塔；手机的跳跃按钮和手柄的跳跃键（只测了键盘空格；它们走的是同一个跳跃事件）；追逐怪物已经爬到同一高度、紧跟在身后时起跳的情况（按代码不享受保护，没有实机构造出来）。</li><li>测试中另外看到两个与本问题无关的现象，没有处理：塔顶的怪需要打多下时如果只打一下，角色会被定在半空直到被追上；塔顶的怪死后再多按一次冲刺，角色会被甩出塔沿再拉回塔顶边缘。</li><li>测试用的是 Studio 测试存档。结束时已把 Wins、Kills、Mana 改回数值并在新一次试玩里确认存住了（Mana 比开始时多约 9.4 万，是开始时必须领取的离线奖励）；装备、等级、Guard 没有变。没有还原的：经验（比开始时多约 33 万，不到一级所需的 0.4%）、赛季经验（494 → 528）、游玩时长和每日任务进度。</li></ul>
+	<div class="tablewrap"><table><caption>修复后：起跳前追逐怪物的位置、落地时的距离、落地后站着不动多久被追上（1 stud ≈ 0.28 米）</caption><thead><tr><th scope="col">场景</th><th scope="col">起跳前它的位置</th><th scope="col">半空是否被判死</th><th scope="col">落地时它在身后</th><th scope="col">站着不动被追上</th></tr></thead><tbody><tr><td>第 10 关 Ravine Climb · 按跳下砸</td><td>前面 134 studs，下方 46 studs</td><td>否（修复前 2 次都死）</td><td>67 studs（约 19 米）</td><td>1.33 秒</td></tr><tr><td>第 19 关 Elf Spires · 按跳下砸</td><td>前面 136 studs，下方 165 studs</td><td>否</td><td>68 studs（约 19 米）</td><td>1.36 秒</td></tr><tr><td>第 25 关 Floating Floors · 按跳下砸</td><td>前面 134 studs，下方 38 studs</td><td>否（5 只怪全部砸死）</td><td>77 studs（约 22 米）</td><td>1.55 秒</td></tr><tr><td>第 10 关 · 走出塔顶边缘</td><td>前面 79 studs，下方 65 studs</td><td>否</td><td>43 studs（约 12 米）</td><td>0.85 秒</td></tr><tr><td>第 10 关 · 正常爬上去马上跳</td><td>后面 215 studs，下方 110 studs</td><td>否</td><td>228 studs（约 64 米）</td><td>4.9 秒</td></tr></tbody></table></div>
+	<h4>实机录屏与截图 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/tower-drop/tower-drop-before-poster.jpg" src="media/2026-12-21/tower-drop/tower-drop-before.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>修复前 · 第 10 关 · 9 秒</strong>　角色站在塔顶，画面上方是 <strong>Chaser 0.0 m behind</strong>、屏幕边缘发红：追逐怪物沿赛道已经走到前面，但还在塔下面。约第 5 秒按跳，飞到最高点时直接死亡，回到大厅并弹出 <strong>You fell</strong>。无声。 <a class="dl" href="media/2026-12-21/tower-drop/tower-drop-before.mp4" download>下载 MP4(1.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/tower-drop/tower-drop-after-poster.jpg" src="media/2026-12-21/tower-drop/tower-drop-after.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>修复后 · 第 10 关 · 7 秒</strong>　同样的站位、同样的时刻按跳：正常飞出去、砸到塔下，落地后画面上方显示它在身后约 17–19 米。无声。 <a class="dl" href="media/2026-12-21/tower-drop/tower-drop-after.mp4" download>下载 MP4(0.9 MB)</a></figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/tower-drop/before-on-top-specter-ahead.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/before-on-top-specter-ahead.jpg" alt="起跳前一刻：站在塔顶，显示 **Chaser 0.0 m behind**。实际上它已经在前面约 134 studs，只是还在下方约 46 studs，按规则抓不了人。"></a>
+	<figcaption><span class="kind">修复前</span>起跳前一刻：站在塔顶，显示 <strong>Chaser 0.0 m behind</strong>。实际上它已经在前面约 134 studs，只是还在下方约 46 studs，按规则抓不了人。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/tower-drop/before-back-in-lobby.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/before-back-in-lobby.jpg" alt="按跳不到 1 秒后：人在大厅，弹出 **You fell / Keep your run going?**。"></a>
+	<figcaption><span class="kind">修复前</span>按跳不到 1 秒后：人在大厅，弹出 <strong>You fell / Keep your run going?</strong>。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/tower-drop/after-landed-stage10.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/after-landed-stage10.jpg" alt="第 10 关：砸到塔下，面前是下一关的门。"></a>
+	<figcaption><span class="kind">修复后</span>第 10 关：砸到塔下，面前是下一关的门。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/tower-drop/after-landed-stage19.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/after-landed-stage19.jpg" alt="第 19 关：同样的做法，正常落地。"></a>
+	<figcaption><span class="kind">修复后</span>第 19 关：同样的做法，正常落地。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/tower-drop/after-landed-stage25.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/after-landed-stage25.jpg" alt="第 25 关：落在 5 只怪中间，全部砸死（**Combo 5**），显示它在身后 17.1 米。"></a>
+	<figcaption><span class="kind">修复后</span>第 25 关：落在 5 只怪中间，全部砸死（<strong>Combo 5</strong>），显示它在身后 17.1 米。</figcaption>
 </figure></div>
 </section>
 </section>
