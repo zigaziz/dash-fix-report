@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>5</b><span>天记录</span></li>
-		<li><b>47</b><span>项修复与更新</span></li>
-		<li><b>71</b><span>张截图与参考图</span></li>
-		<li><b>57</b><span>段验证录屏</span></li>
+		<li><b>6</b><span>天记录</span></li>
+		<li><b>49</b><span>项修复与更新</span></li>
+		<li><b>80</b><span>张截图与参考图</span></li>
+		<li><b>61</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-20">2026-12-20</a><span class="cnt">1 项</span></summary>
 	<ol><li><a href="#cosmetic-vfx-round3"><span>01</span>光环、拖尾、匕首与职业攻击特效</a></li></ol>
 </details>
@@ -126,6 +130,99 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-21">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-21">2026-12-21</time> 光环不再闪烁；光环和拖尾里的竖立贴图已删除<span class="cnt">2 项</span></h2>
+		<p><strong>已写入 dash 的编辑版本，未保存为新版本、未发布</strong>（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。只调整了特效本身的参数，没有改脚本、物品 Id、存档或商店。</p>
+
+	</header>
+<section class="fix" id="aura-flicker-fix">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>修复光环站立时的闪烁：19 个光环的火焰轮廓不再一明一暗地跳</h3>
+			<p class="tags"><span class="tag">未保存 · 编辑版本</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>有些光环站着不动时会闪：火焰轮廓每秒明暗跳动七八次，在几个固定的形状之间来回切换。反馈视频里的是 Shadow Sovereign Aura（紫色尖刺火焰），画面的平均亮度大约每 4 帧起伏一次。</p><p>逐个检查后发现，19 个光环用的是同一套做法，都有不同程度的这种跳动，档位越高越明显：Monarch Power、Monarch Ascension、Lightning King、Clockwork、Shadow Sovereign、Ancient Gate 最重，最低档的 E-Rank Mana 几乎看不出来。</p></div>
+		<div><h4>改动</h4><p><strong>原因在特效参数，不在脚本。</strong> 光环主体的大块火焰层同一时刻只有 2–4 个粒子，每个粒子的寿命又几乎一样长，于是整个轮廓跟着发射的节奏（每秒 7–8 次）一明一暗。排查了会碰到穿戴特效的脚本（<code>WornVfxController</code>、<code>RigVfx</code>）和序列帧贴图，都不是原因；<strong>没有改任何脚本</strong>。</p><p><strong>火焰轮廓层（37 个发射器）</strong>：把每个粒子的寿命拉长到 2.2 倍、并且有长有短，同屏的粒子数变成原来的约 2.5 倍；同时按比例调低单个粒子的不透明度和速度，所以整体亮度、颜色、轮廓和火焰走过的路径都不变，只是由“几个大块轮流出现”变成“很多层连续流动”。</p><p><strong>闪电和电弧（11 个）</strong>：原来一出现就是全亮，等于每次都是一次频闪；现在在开头加了淡入，并把停留时间延长到 1.6–2 倍，形状和颜色不变。</p><p><strong>脚下的扩散光圈（9 个）</strong>：原来同屏不到 3 圈，上一圈消失、下一圈还没长大时地面会整体暗一下；现在补到 3 圈并按比例调淡。</p><p><strong>徽记和头顶光环（4 个）</strong>：National Hunter 的徽记、Monarch Ascension 的头顶光环、Clockwork 的表盘刻度等补了淡入淡出，前后两次出现之间不再有一帧空档。</p><p>做法参照两套参考特效包里“为什么不闪”的共同点：同时存在的粒子多、寿命有长有短、每个粒子出生和消失时都不可见。本项只调参数，没有换贴图。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>录屏对比</strong>：修复前（改动之前的试玩）和修复后（改动之后新开的试玩），用同一机位、同一块背景板、同一个取景框，逐个录下 19 个光环站立的画面（每个先等 2 秒再取 4 秒），再用 <code>ffmpeg signalstats</code> 算每一帧的平均亮度。所有录屏的 <code>status</code> 都是 <code>completed</code>。</li><li><strong>快速抖动明显下降</strong>：每秒 5 次以上的亮度起伏，19 个光环平均从 0.70 降到 0.28（−60%），19 个全部下降；相邻两帧的亮度差平均从 0.73 降到 0.31。闪烁最重的 Monarch Power 从 1.95 降到 0.56，反馈视频里的 Shadow Sovereign 从 1.12 降到 0.28。各光环的数值见下表。</li><li><strong>周期性</strong>：修复前除 E-Rank Mana 外的 18 个光环，在每秒 5–9 次的频段都有明显的周期成分（幅度 0.12–2.10，大多在每秒 7 次），和反馈视频里约每 4 帧一次的起伏一致（反馈视频本身测得最强成分在每秒 7 次）。修复后同一频段降到 0.05–0.37。</li><li><strong>逐帧对照</strong>：取连续 8 帧并排比较，修复前火焰的轮廓和亮度在相邻几帧之间明显变化，修复后 8 帧基本一致（见下方的逐帧图）。</li><li><strong>风格保持</strong>：19 个光环修复前后的站立截图逐个对照，颜色、轮廓和体量不变；取景框内的平均亮度变化最大的是 Monarch's Domain Aura（111.9 → 107.4，约 4.0%），其余更小。</li><li><strong>实际装备验证</strong>：新开一局试玩后，由游戏自己给角色挂上存档里装备的 Shadow Sovereign Aura（不是测试代码挂的），站立 4 秒的快速抖动为 0.26、最强的快速周期成分 0.12（修复前同一光环为 1.12 和 1.15）。</li><li><strong>控制台</strong>：各局试玩里没有与本次改动相关的错误或警告；游戏自带的 <code>CosmeticsConfig.Validate</code> 通过。测试没有改动存档里装备的光环、拖尾和匕首。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>尚未保存为新版本，也未发布：改动只写在 dash 的编辑版本里，线上玩家看不到。保存和发布需要在 Studio 里操作。</li><li>Demon Flame Aura 和 Shadow Soldier Aura 的快速抖动下降了（−28%、−26%），但亮度起伏的标准差略有上升（0.31 → 0.40、0.50 → 0.56），峰峰值也更大；多出来的是每秒约 2 次的缓慢起伏（火焰的呼吸感），不是闪烁；另录了一段更长的画面复测，结果相近（标准差 0.40–0.50 和 0.43–0.61）。D-Rank Mana Aura 的峰峰值也略高（0.96 → 1.07）。</li><li>Lightning King Aura 的闪电本身就是明暗变化，修复后仍是 19 个里起伏最大的（标准差 1.96 → 1.34，快速抖动 1.47 → 0.79）；这部分是有意保留的。</li><li>高档位的几个光环修复后在每秒约 9 次处还留有一个较弱的周期成分（最大的是 Monarch Power：0.51，修复前在每秒 8 次处为 2.10）。</li><li>粒子变多、变淡之后，单帧画面里火焰尖刺的边缘比以前略柔和。</li><li>测试方式：在游戏大厅里用测试代码逐个切换光环，高画质、单人；正式装备流程只验证了 Shadow Sovereign Aura 这一个。低画质、其他玩家身上的表现和真实手机没有测。</li><li>录屏每一帧的时间间隔不完全均匀，周期成分的数值只用来做前后对比。</li></ul>
+	<div class="tablewrap"><table><caption>19 个光环站立时的逐帧平均亮度起伏（同一机位、同一取景框，各取 4 秒；数值越小越稳）</caption><thead><tr><th scope="col">显示名称</th><th scope="col">亮度标准差 前 → 后</th><th scope="col">峰峰值 前 → 后</th><th scope="col">快速抖动（每秒 5 次以上）前 → 后</th><th scope="col">最强的周期成分（每秒 2–12 次）前 → 后</th></tr></thead><tbody><tr><td>E-Rank Mana Aura（<code>WhiteAura</code>）</td><td>0.14 → 0.09</td><td>0.69 → 0.39</td><td>0.04 → 0.04（−7%）</td><td>0.04（每秒 9.2 次）→ 0.03（每秒 2 次）</td></tr><tr><td>D-Rank Mana Aura（<code>NatureAura</code>）</td><td>0.23 → 0.21</td><td>0.96 → 1.07</td><td>0.13 → 0.07（−47%）</td><td>0.15（每秒 6 次）→ 0.05（每秒 2.3 次）</td></tr><tr><td>C-Rank Mana Aura（<code>WindAura</code>）</td><td>0.33 → 0.30</td><td>1.46 → 1.37</td><td>0.23 → 0.15（−31%）</td><td>0.17（每秒 6 次）→ 0.14（每秒 8.9 次）</td></tr><tr><td>B-Rank Mana Aura（<code>AquaAura</code>）</td><td>0.67 → 0.32</td><td>3.29 → 1.63</td><td>0.45 → 0.16（−63%）</td><td>0.42（每秒 7 次）→ 0.13（每秒 8.9 次）</td></tr><tr><td>A-Rank Mana Aura（<code>HollowAura</code>）</td><td>1.11 → 0.67</td><td>4.47 → 2.70</td><td>0.54 → 0.27（−49%）</td><td>1.45（每秒 2.2 次）→ 0.65（每秒 2.7 次）</td></tr><tr><td>Demon Flame Aura（<code>FireAura</code>）</td><td>0.31 → 0.40</td><td>1.39 → 1.76</td><td>0.17 → 0.12（−28%）</td><td>0.12（每秒 7 次）→ 0.16（每秒 2.2 次）</td></tr><tr><td>Shadow Soldier Aura（<code>SoulAura</code>）</td><td>0.50 → 0.56</td><td>2.17 → 3.29</td><td>0.33 → 0.25（−26%）</td><td>0.28（每秒 7 次）→ 0.21（每秒 2 次）</td></tr><tr><td>Lightning King Aura（<code>ThunderAura</code>）</td><td>1.96 → 1.34</td><td>8.44 → 6.33</td><td>1.47 → 0.79（−46%）</td><td>1.15（每秒 4.5 次）→ 0.64（每秒 2.7 次）</td></tr><tr><td>Blood Knight Aura（<code>CrimsonAura</code>）</td><td>0.65 → 0.32</td><td>3.29 → 1.49</td><td>0.52 → 0.13（−76%）</td><td>0.55（每秒 7 次）→ 0.09（每秒 2 次）</td></tr><tr><td>Monarch's Domain Aura（<code>GalaxyAura</code>）</td><td>1.32 → 0.90</td><td>6.19 → 3.87</td><td>0.56 → 0.36（−36%）</td><td>0.55（每秒 2.5 次）→ 0.29（每秒 8.9 次）</td></tr><tr><td>Frost Elf Aura（<code>CherryBlossomAura</code>）</td><td>0.61 → 0.51</td><td>2.85 → 2.49</td><td>0.51 → 0.18（−65%）</td><td>0.57（每秒 7 次）→ 0.17（每秒 2.9 次）</td></tr><tr><td>Ruler's Light Aura（<code>PrismAura</code>）</td><td>0.75 → 0.67</td><td>4.28 → 3.08</td><td>0.47 → 0.17（−63%）</td><td>0.44（每秒 7 次）→ 0.16（每秒 2.7 次）</td></tr><tr><td>National Hunter Aura（<code>CelestialAura</code>）</td><td>0.87 → 0.54</td><td>4.43 → 2.90</td><td>0.53 → 0.24（−55%）</td><td>0.54（每秒 7 次）→ 0.20（每秒 9.1 次）</td></tr><tr><td>Shadow Sovereign Aura（<code>ShogunAura</code>）</td><td>1.07 → 0.48</td><td>4.65 → 2.27</td><td>1.12 → 0.28（−75%）</td><td>1.15（每秒 7 次）→ 0.17（每秒 9.2 次）</td></tr><tr><td>Clockwork Aura（<code>ClockworkAura</code>）</td><td>1.28 → 0.93</td><td>5.43 → 4.73</td><td>1.16 → 0.41（−64%）</td><td>1.16（每秒 7 次）→ 0.33（每秒 9.2 次）</td></tr><tr><td>Monarch Power Aura（<code>OverdriveAura</code>）</td><td>1.81 → 0.75</td><td>8.92 → 3.33</td><td>1.95 → 0.56（−71%）</td><td>2.10（每秒 8 次）→ 0.51（每秒 9.1 次）</td></tr><tr><td>Ancient Gate Aura（<code>RunicAura</code>）</td><td>1.04 → 0.89</td><td>5.54 → 4.89</td><td>1.02 → 0.39（−62%）</td><td>1.08（每秒 7 次）→ 0.34（每秒 9.1 次）</td></tr><tr><td>Monarch Ascension Aura（<code>AscendantAura</code>）</td><td>1.62 → 0.74</td><td>7.46 → 3.78</td><td>1.47 → 0.52（−65%）</td><td>1.57（每秒 8 次）→ 0.37（每秒 8.8 次）</td></tr><tr><td>Red Gate Aura（<code>BloodmoonAura</code>）</td><td>0.92 → 0.73</td><td>4.42 → 3.31</td><td>0.62 → 0.16（−74%）</td><td>0.66（每秒 7 次）→ 0.28（每秒 2.1 次）</td></tr></tbody></table></div>
+	<h4>前后对比 · 实机录屏与截图</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/aura-trail-fix/aura-flicker-compare-poster.jpg" src="media/2026-12-21/aura-trail-fix/aura-flicker-compare.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>19 个光环站立对比 · 1 分 12 秒</strong>　左边修复前，右边修复后；同一机位、同一块背景板，每个光环 3.8 秒，按档位从低到高，画面上方标出序号和名称。修复前轮廓整体一明一暗地跳，修复后火焰连续流动。无声。 <a class="dl" href="media/2026-12-21/aura-trail-fix/aura-flicker-compare.mp4" download>下载 MP4(14.8 MB)</a></figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/aura-trail-fix/flicker-luma-chart.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/flicker-luma-chart.jpg" alt="4 个闪烁明显的高档位光环（Shadow Sovereign、Monarch Power、Monarch Ascension、Clockwork）的逐帧平均亮度：红线修复前，绿线修复后，纵轴相同。修复前是每秒七八次的锯齿，修复后只剩缓慢的起伏。"></a>
+	<figcaption><span class="kind">前后对比</span>4 个闪烁明显的高档位光环（Shadow Sovereign、Monarch Power、Monarch Ascension、Clockwork）的逐帧平均亮度：红线修复前，绿线修复后，纵轴相同。修复前是每秒七八次的锯齿，修复后只剩缓慢的起伏。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-flicker-frames.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-flicker-frames.jpg" alt="Shadow Sovereign 和 Monarch Power 各取连续 8 帧（相邻两帧相隔 1/30 秒）：修复前火焰顶部的亮度和尖刺形状在几帧之内来回变，修复后 8 帧基本一致。"></a>
+	<figcaption><span class="kind">逐帧</span>Shadow Sovereign 和 Monarch Power 各取连续 8 帧（相邻两帧相隔 1/30 秒）：修复前火焰顶部的亮度和尖刺形状在几帧之内来回变，修复后 8 帧基本一致。</figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/aura-trail-fix/equipped-after-poster.jpg" src="media/2026-12-21/aura-trail-fix/equipped-after.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>实际装备验证 · 17 秒</strong>　新开一局试玩后由游戏自己挂上的 Shadow Sovereign Aura 和 Frost Monarch Trail：先站立，再远景奔跑，最后近景奔跑并停下。光环不闪，身后只有贴地的拖尾。无声。 <a class="dl" href="media/2026-12-21/aura-trail-fix/equipped-after.mp4" download>下载 MP4(2.5 MB)</a></figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-stand-compare-1.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-stand-compare-1.jpg" alt="站立截图，第 1–7 个光环：上排修复前，下排修复后。单帧截图看不出闪烁，用来对照颜色、轮廓和体量有没有变。"></a>
+	<figcaption><span class="kind">修复前 / 修复后</span>站立截图，第 1–7 个光环：上排修复前，下排修复后。单帧截图看不出闪烁，用来对照颜色、轮廓和体量有没有变。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-stand-compare-2.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-stand-compare-2.jpg" alt="站立截图，第 8–13 个光环。"></a>
+	<figcaption><span class="kind">修复前 / 修复后</span>站立截图，第 8–13 个光环。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-stand-compare-3.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-stand-compare-3.jpg" alt="站立截图，第 14–18 个光环和活动光环 Red Gate。Shadow Sovereign 脚边的黑色烟丝已删除、背后的披风换成柔和云团，Red Gate 月亮下方的雾换成柔和雾幕（见下一条）。"></a>
+	<figcaption><span class="kind">修复前 / 修复后</span>站立截图，第 14–18 个光环和活动光环 Red Gate。Shadow Sovereign 脚边的黑色烟丝已删除、背后的披风换成柔和云团，Red Gate 月亮下方的雾换成柔和雾幕（见下一条）。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="aura-trail-upright-sprites">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>删除光环和拖尾里的竖立贴图：奔跑时身后不再留下立在地上的火焰、烟丝、符文和残影</h3>
+			<p class="tags"><span class="tag">未保存 · 编辑版本</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>奔跑时，部分光环和拖尾会在身后一路留下竖着立在地面上的贴图：深紫色的火焰碎片、黑色烟丝、符文、火舌、人形残影、黑焰和星星，停下后还会在原地立一会儿。</p><p>来源有两个：光环里有一批竖向的火焰和烟丝没有跟随角色，角色跑开后它们留在原地；7 条拖尾各有一个专门往路上“插”竖立贴图的发射器。</p></div>
+		<div><h4>改动</h4><p><strong>光环 · 删除 6 个</strong>细长的竖向烟丝和流光：Shadow Sovereign 背后的两层披风烟丝和脚边的黑色烟丝，National Hunter 两根光柱上的流光，Red Gate 月亮下方垂落的雾丝。</p><p><strong>光环 · 17 个改为跟随角色</strong>：9 个高档位光环底部撑起体量的火焰和火花层原来不跟随角色，现在锁在角色身上（<code>LockedToPart</code>）。站立时的样子不变，奔跑时不再留在路上。没有直接删除，是因为删掉后光环底部会缺一块。</p><p><strong>光环 · 新增 3 个替代层</strong>，都是随机朝向的柔和云团、跟随角色：Shadow Sovereign 背后的暗色披风和紫色发光边，Red Gate 的深红色雾幕。</p><p><strong>拖尾 · 7 条各删除 1 个竖立发射器，并各新增 1 个不竖立的替代层</strong>（见下表）。替代层只在奔跑时出现，停下就关闭。其余 15 条拖尾检查过，没有竖立贴图，未改。</p><p>替代层的做法参照两套参考特效包：粒子多而淡、随机朝向、出生和消失时都不可见。复用了其中一套参考包的 3 张柔和贴图（资产 Id <code>123651146610083</code>、<code>101513109669190</code>、<code>82319291546083</code>），其余用 dash 已有的贴图；没有生成新贴图。</p><p>合计（含上一条的调参）：修改 78 个发射器，删除 13 个发射器和 1 个空挂点，新增 10 个发射器；光环和拖尾的发射器总数由 213 个变为 210 个。每项改动前后的数值和被删实例的完整属性都已记录，可以逐项还原。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>奔跑录屏对比</strong>：修复前（改动之前的试玩）和修复后（改动之后新开的试玩），都以每秒 72 格的速度绕圈奔跑再停下。有改动的 9 个光环用远景固定机位各录一遍，22 条拖尾用远景固定机位各录一遍，7 条改动的拖尾另用近景跟拍各录一遍；所有录屏的 <code>status</code> 都是 <code>completed</code>。修复后奔跑中和刚停下的画面里，身后都不再有竖立贴图。</li><li><strong>其余 10 个光环</strong>：运行时逐个读取，这 10 个光环没有任何不跟随角色的发射器；修复后另录了它们的奔跑画面，身后不留任何贴图。</li><li><strong>运行时读数</strong>（新开的试玩）：13 个被删的发射器和 1 个空挂点在游戏里已不存在；10 个新增发射器都在，朝向都是“面向镜头 + 随机旋转”，没有竖向拉长；7 个拖尾替代层站立时关闭、奔跑时开启、停下后关闭。</li><li><strong>19 个光环里仍不跟随角色的发射器只剩 15 个</strong>，都是面向镜头的小颗粒（羽毛、雪、火星、灰烬、齿轮、碎石、光点等，最大不超过 1 格）和 Red Gate 的一层贴地薄雾，不是竖立贴图。</li><li><strong>贴图加载</strong>：复用的 3 张参考包贴图和 1 张 dash 已有贴图，在 dash 的试玩里都加载成功（读数 <code>IsLoaded=true</code>），并在新增的发射器上正常显示。</li><li><strong>实际装备验证</strong>：新开一局试玩后由游戏自己挂上的 Shadow Sovereign Aura 和 Frost Monarch Trail，奔跑和停下时身后只有贴地的拖尾（录屏见上一条）。</li><li><strong>Red Gate 的雾幕返修过一次</strong>：第一版偏亮，把角色盖成一片粉白；调暗调红后重新开试玩录制，取景框内的平均亮度回到修复前的水平（107.7 → 107.5），本页用的是返修后的画面。</li><li><strong>控制台</strong>：各局试玩里没有与本次改动相关的错误或警告；<code>CosmeticsConfig.Validate</code> 通过。有 3 条与本次无关的旧提示（某个资源类型不匹配），光环和拖尾里没有引用它。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>尚未保存为新版本，也未发布：改动只写在 dash 的编辑版本里，线上玩家看不到。保存和发布需要在 Studio 里操作。</li><li>复用的 3 张贴图来自参考特效包（别人上传的 Roblox 资产），目前只在 Studio 试玩里确认能加载；线上服务器里能否加载取决于这些资产的权限，发布后需要再看一眼。</li><li>17 个底部火焰层选择了“跟随角色”而不是删除。它们和各光环主体的竖向火焰一样仍是竖着的贴图，但都跟着角色走，不会留在路上；如果希望连这些也去掉，需要另行调整。</li><li>图案类的竖立贴图删除后没有原样保留：Gate Runes 拖尾不再有立着的符文，Shadow Army 和 Shadow Step 不再有人形残影，换成了光点和雾带。拖尾观感是否不比原来差属于主观判断，请以对比录屏为准。</li><li>Shadow Sovereign 脚边的黑色烟丝、National Hunter 光柱上的流光删除后没有补；Red Gate 的雾由细丝变成了更柔、更散的云团。</li><li>仍留在世界里的 15 个小颗粒发射器，奔跑时会在身后短暂飘散（例如 Frost Elf 的雪花）。</li><li>其余 10 个光环没有录修复前的奔跑画面。近景跟拍的镜头跟着角色走，前后两次的取景不完全一致。修复前的光环奔跑画面里有 3 段出现了游戏自己的升级提示（没有玩家名）。</li><li>测试方式：在游戏大厅里用测试代码逐个切换，高画质、单人；正式装备流程只验证了一组。低画质、其他玩家身上的表现和真实手机没有测。测试角色在奔跑测试中升了级（Studio 专用的测试存档，与线上玩家数据无关），装备的光环、拖尾和匕首没有变。</li><li>改动是在一次试玩进行中写进编辑版本的，Studio 没有生成撤销点，不能用撤销键回退；需要还原时按变更记录逐项恢复。</li></ul>
+	<div class="tablewrap"><table><caption>删除的竖立贴图和替代做法（括号里是发射器名称）</caption><thead><tr><th scope="col">所属</th><th scope="col">删掉的竖立贴图</th><th scope="col">替代做法</th></tr></thead><tbody><tr><td>Shadow Sovereign Aura</td><td>背后的两层竖向披风烟丝（<code>Shroud</code>、<code>Shroud Edge</code>）和脚边的黑色烟丝（<code>Wisps</code>）</td><td>披风换成两层随机朝向的柔和云团：暗色的 <code>Shroud Smoke</code> 和紫色发光边 <code>Shroud Glow</code>，跟随角色；脚边烟丝不补</td></tr><tr><td>National Hunter Aura</td><td>两根光柱上的竖向流光（<code>Runner</code> ×2）</td><td>不补，光柱本身保留</td></tr><tr><td>Red Gate Aura</td><td>月亮下方垂落的竖向雾丝（<code>Mist Fall</code>）</td><td>随机朝向的深红色雾幕（<code>Mist Veil</code>），跟随角色</td></tr><tr><td>Gate Runes Trail</td><td>立在路上的符文（<code>Glyphs</code>）</td><td>密集的小光点（<code>Arcane glow</code>），颜色沿用原来的</td></tr><tr><td>Demon Flame Trail</td><td>竖立的火舌（<code>Flame licks</code>）</td><td>密集的小光点（<code>Fire glow</code>），火焰配色不变</td></tr><tr><td>Cursed Gate Trail</td><td>竖立的鬼火（<code>Cursed licks</code>）</td><td>密集的小光点（<code>Cursed glow</code>），黄绿配色不变</td></tr><tr><td>Shadow Army Trail</td><td>竖立的残影（<code>Shadow rank</code>）</td><td>很淡的柔和雾带（<code>Soul mist</code>）</td></tr><tr><td>Shadow Step Trail</td><td>竖立的残影（<code>After-image</code>）</td><td>很淡的紫色雾带（<code>Ghost haze</code>）</td></tr><tr><td>Eternal Shadow Trail</td><td>竖立的黑焰（<code>Black flames</code>）</td><td>不发光的黑烟（<code>Umbra smoke</code>）</td></tr><tr><td>Starfall Trail</td><td>竖向拉长的星星（<code>Falling stars</code>）</td><td>同一张星星贴图，不再拉长，改为随机朝向、缓慢旋转的小星光（<code>Star glints</code>）</td></tr></tbody></table></div>
+	<h4>前后对比 · 实机录屏与截图</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/aura-trail-fix/trail-run-compare-poster.jpg" src="media/2026-12-21/aura-trail-fix/trail-run-compare.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>7 条拖尾奔跑对比 · 25 秒</strong>　上面修复前，下面修复后；近景跟拍，每条先跑后停，画面上方标出序号和名称。修复前身后立着符文、残影、黑焰、火舌、鬼火和星星，停下后还留在原地；修复后只有贴地的光带和柔和的光点、雾带。无声。 <a class="dl" href="media/2026-12-21/aura-trail-fix/trail-run-compare.mp4" download>下载 MP4(6.9 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-21/aura-trail-fix/aura-run-compare-poster.jpg" src="media/2026-12-21/aura-trail-fix/aura-run-compare.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>9 个光环奔跑对比 · 37 秒</strong>　上面修复前，下面修复后；远景固定机位，绕圈跑后停下，没有装备拖尾。修复前光环底部的火焰和烟丝一路留在身后，修复后跟着角色走。修复前的画面里有 3 段出现游戏自己的升级提示（没有玩家名）。无声。 <a class="dl" href="media/2026-12-21/aura-trail-fix/aura-run-compare.mp4" download>下载 MP4(4.1 MB)</a></figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/trail-run-compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/trail-run-compare.jpg" alt="7 条改动的拖尾：左两列修复前（奔跑中、刚停下），右两列修复后。镜头跟着角色走，前后取景不完全一致。"></a>
+	<figcaption><span class="kind">修复前 / 修复后</span>7 条改动的拖尾：左两列修复前（奔跑中、刚停下），右两列修复后。镜头跟着角色走，前后取景不完全一致。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-run-compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-run-compare.jpg" alt="9 个有改动的光环：左两列修复前，右两列修复后，同一个固定机位。修复后身后剩下的小点是保留的雪花、羽毛、齿轮等小颗粒。"></a>
+	<figcaption><span class="kind">修复前 / 修复后</span>9 个有改动的光环：左两列修复前，右两列修复后，同一个固定机位。修复后身后剩下的小点是保留的雪花、羽毛、齿轮等小颗粒。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-21/aura-trail-fix/aura-run-after-others.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/aura-run-after-others.jpg" alt="其余 10 个光环修复后奔跑中和刚停下的画面：它们没有不跟随角色的发射器，身后不留任何贴图（这 10 个没有录修复前的奔跑画面）。"></a>
+	<figcaption><span class="kind">修复后</span>其余 10 个光环修复后奔跑中和刚停下的画面：它们没有不跟随角色的发射器，身后不留任何贴图（这 10 个没有录修复前的奔跑画面）。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-21/aura-trail-fix/texture-load.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/aura-trail-fix/texture-load.jpg" alt="替代层用到的 4 张柔和贴图在 dash 试玩里的加载证明：上排是直接显示出来的贴图和读数 `IsLoaded=true`，下排是它们在新增发射器上的实际效果。"></a>
+	<figcaption><span class="kind">修复后</span>替代层用到的 4 张柔和贴图在 dash 试玩里的加载证明：上排是直接显示出来的贴图和读数 <code>IsLoaded=true</code>，下排是它们在新增发射器上的实际效果。</figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-20">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-20">2026-12-20</time> 特效第三轮：光环、拖尾重做，匕首新增命中特效，职业攻击特效重做<span class="cnt">1 项</span></h2>
@@ -1493,13 +1590,13 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 </section>
 <section class="note" id="method">
 	<h2>验证方法</h2>
-	<ul class=""><li>12 月 17 日的前 14 项改动记录于 Team Create 云端版本 v552；第 15 项教程修复保存于开发版 v554 与公开项目 dash（Place ID 138487556523563，Universe ID 10773630891）云端 v827；第 16 项神像牙齿红光穿透修复保存于 dash 云端 v833，第 17 项过场写实烟雾特效重制保存于 dash 云端 v835。由于 Roblox MCP 与 Open Cloud 均不支持在 Team Create 下直接发布公开服，公开服需在 Studio 内通过 File → Publish to Roblox 发布。</li><li>12 月 17 日的记录按各项实际采用的方法列出，包括编辑模式下的单独测试、布局和落点模拟、Studio 试玩及音频测量。手机型号标明测试的画面尺寸，真机触控和扬声器听感另行核对。</li><li>12 月 16 日的八批发布都在 Roblox Studio 里用全新测试存档试玩，不影响真实玩家数据，也没有进行 Robux 购买。发布前先移出未完成的改动，再对发布候选重新试玩。标有“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
+	<ul class=""><li>12 月 21 日的闪烁问题用“同机位录屏 + 逐帧亮度统计”来对比：修复前后在同一机位、同一块背景板、同一个取景框下录屏，用 <code>ffmpeg signalstats</code> 算每一帧的平均亮度，比较标准差、峰峰值、每秒 5 次以上的快速抖动和周期成分；竖立贴图用奔跑录屏和运行时读数核对。</li><li>12 月 17 日的前 14 项改动记录于 Team Create 云端版本 v552；第 15 项教程修复保存于开发版 v554 与公开项目 dash（Place ID 138487556523563，Universe ID 10773630891）云端 v827；第 16 项神像牙齿红光穿透修复保存于 dash 云端 v833，第 17 项过场写实烟雾特效重制保存于 dash 云端 v835。由于 Roblox MCP 与 Open Cloud 均不支持在 Team Create 下直接发布公开服，公开服需在 Studio 内通过 File → Publish to Roblox 发布。</li><li>12 月 17 日的记录按各项实际采用的方法列出，包括编辑模式下的单独测试、布局和落点模拟、Studio 试玩及音频测量。手机型号标明测试的画面尺寸，真机触控和扬声器听感另行核对。</li><li>12 月 16 日的八批发布都在 Roblox Studio 里用全新测试存档试玩，不影响真实玩家数据，也没有进行 Robux 购买。发布前先移出未完成的改动，再对发布候选重新试玩。标有“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
 </section>
 <section class="note" id="pending">
 	<h2>未随本次发布(进行中)</h2>
-	<ul class=""><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li></ul>
+	<ul class=""><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-20。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-21。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
