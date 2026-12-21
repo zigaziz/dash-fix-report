@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>6</b><span>天记录</span></li>
-		<li><b>52</b><span>项修复与更新</span></li>
+		<li><b>53</b><span>项修复与更新</span></li>
 		<li><b>110</b><span>张截图与参考图</span></li>
-		<li><b>72</b><span>段验证录屏</span></li>
+		<li><b>75</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">5 项</span></summary>
-	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li><li><a href="#sfx-audition-candidates"><span>03</span>音效候选试听</a></li><li><a href="#vfx-showcase-recording"><span>04</span>特效展示录像</a></li><li><a href="#tower-drop-midair-death"><span>05</span>塔顶跳下时半空判死</a></li></ol>
+	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">6 项</span></summary>
+	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li><li><a href="#sfx-audition-candidates"><span>03</span>音效候选试听</a></li><li><a href="#vfx-showcase-recording"><span>04</span>特效展示录像</a></li><li><a href="#tower-drop-midair-death"><span>05</span>塔顶跳下时半空判死</a></li><li><a href="#terrain-footsteps-removed"><span>06</span>去除地形脚步</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-20">2026-12-20</a><span class="cnt">1 项</span></summary>
@@ -132,8 +132,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-21">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-21">2026-12-21</time> 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像；爬塔关在塔顶跳下时半空判死已修复<span class="cnt">5 项</span></h2>
-		<p><strong>已写入 dash 的编辑版本，未保存为新版本、未发布</strong>（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁，以及移动转向时整个光环跟着跳一下的闪烁；按所有者的决定，删除了脚下会闪烁的滚动光环和扩散波纹；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。光环和拖尾这部分，除了特效本身的参数，只改了一个客户端脚本（<code>WornVfxController</code>，让光环不再跟着角色瞬间转身）；没有改物品 Id、存档或商店。 另外：音效替换已为 105 项各找好 2–3 个免费素材候选，做成 A/B 对照视频，<strong>等待挑选</strong>；这一步没有改动游戏，也没有上传任何音频。 另有一段 4 分 10 秒 的展示录像，把删环之后的 19 个光环、22 条拖尾和 19 把匕首的命中特效整体过了一遍（编辑版本，未保存、未发布）。 另外修复了一个关卡流程问题：爬塔关（第 10、19、25 关）在塔顶停留一会儿之后按跳往下砸，会在半空被追逐怪物判“追上”直接死亡；现在这次下落期间不再判定，正常落地继续。这一项改了两个客户端脚本（<code>ChaserController</code>、<code>StageMechanicsController</code>），没有改数值和服务器脚本，同样未保存、未发布。</p>
+		<h2><time datetime="2026-12-21">2026-12-21</time> 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像；爬塔关在塔顶跳下时半空判死已修复；11 种地形脚步已去除，所有关卡统一用通用脚步声<span class="cnt">6 项</span></h2>
+		<p><strong>已写入 dash 的编辑版本，未保存为新版本、未发布</strong>（线上玩家暂时看不到）。修复 19 个光环站着不动时轮廓一明一暗的闪烁，以及移动转向时整个光环跟着跳一下的闪烁；按所有者的决定，删除了脚下会闪烁的滚动光环和扩散波纹；删除光环和拖尾里会竖着立在地面上、奔跑时一路留在身后的贴图，7 条拖尾换上不竖立的光点和雾带。光环和拖尾这部分，除了特效本身的参数，只改了一个客户端脚本（<code>WornVfxController</code>，让光环不再跟着角色瞬间转身）；没有改物品 Id、存档或商店。 另外：音效替换已为 105 项各找好 2–3 个免费素材候选，做成 A/B 对照视频，<strong>等待挑选</strong>；这一步没有改动游戏，也没有上传任何音频。 另有一段 4 分 10 秒 的展示录像，把删环之后的 19 个光环、22 条拖尾和 19 把匕首的命中特效整体过了一遍（编辑版本，未保存、未发布）。 另外修复了一个关卡流程问题：爬塔关（第 10、19、25 关）在塔顶停留一会儿之后按跳往下砸，会在半空被追逐怪物判“追上”直接死亡；现在这次下落期间不再判定，正常落地继续。这一项改了两个客户端脚本（<code>ChaserController</code>、<code>StageMechanicsController</code>），没有改数值和服务器脚本，同样未保存、未发布。 音效方面先做了一步：按要求去掉了 11 种地形脚步，现在所有关卡的每一步都是同一个通用脚步声（改了一个配置脚本 <code>PlayerAnimConfig</code> 和音效模块 <code>Sfx</code>，删了 11 个声音模板），同样未保存、未发布。</p>
 
 	</header>
 <section class="fix" id="aura-flicker-fix">
@@ -438,6 +438,35 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot">
 	<a href="media/2026-12-21/tower-drop/after-landed-stage25.jpg" data-zoom><img loading="lazy" src="media/2026-12-21/tower-drop/after-landed-stage25.jpg" alt="第 25 关：落在 5 只怪中间，全部砸死（**Combo 5**），显示它在身后 17.1 米。"></a>
 	<figcaption><span class="kind">修复后</span>第 25 关：落在 5 只怪中间，全部砸死（<strong>Combo 5</strong>），显示它在身后 17.1 米。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="terrain-footsteps-removed">
+	<header>
+		<span class="num">06</span>
+		<div>
+			<h3>去除 11 种地形脚步：所有关卡都用同一种通用脚步声</h3>
+			<p class="tags"><span class="tag">未保存 · 编辑版本</span><span class="tag">未发布</span><span class="tag">音效</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>要求</h4><p>以前 33 个关卡里有 32 个按地面类型用不同的脚步声：草面、湿草、石板、岩地、沙地、积雪、脆地、软泥、浅水、月面、天界，一共 11 种。只有大厅、第 29 关这些没有专门分配的地方用通用脚步声。</p><p>看过 2026-12-18 的音效录屏之后的要求：通用脚步声是认可的，其它地形的脚步全部去掉，都用通用脚步声代替。</p></div>
+		<div><h4>改动</h4><p>现在所有关卡（1–33 关）、大厅和其它地方，每一步都是同一个通用脚步声（音效清单里的 039A）。这个声音本身一点没动：还是原来的素材、原来的音量，每一步仍然有随机的高低变化（0.85–1.15 倍速）。</p><p><code>ReplicatedStorage.Configs.PlayerAnimConfig</code>：<code>StepSounds.Stages</code>（哪一关用哪种脚步）和 <code>StartAt</code>（其中 4 种脚步的起播偏移）清空。</p><p><code>ReplicatedStorage.Modules.Sfx</code>：删掉这 11 种脚步在两张素材表里各 11 行（共 22 行），游戏启动时不再准备它们。</p><p><code>ReplicatedStorage.Assets.SFX.Steps</code>：删除 11 个脚步声音模板（下表）。同一个文件夹里的 9 个机关音（蘑菇弹起、海浪、平台碎裂、斧头、压碎机、食人花、气泡、火喷泉、火焰吐息）没有动。</p><p>播放脚步的脚本 <code>PlayerAnimationController</code> 没有改：它本来就是“这一关没有专门的脚步，就用通用的”。</p><p>删除之前，把被删的脚本原文和 11 个模板的全部属性做了记录，可以逐项还原；游戏里没有留备份。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>改之前查引用</strong>：扫描了全部 620 个脚本的源码、所有实例的名字、文本值和文本属性，这 11 个名字只出现在上面三处，没有别的脚本、预加载名单或机关配置用到它们。</li><li><strong>新开一次试玩，逐关询问配置</strong>：在客户端对 1–33 关，以及 0、负数、34–40、1000 以上的关卡号逐个问“这一关用什么脚步”，全部回答通用脚步、起播偏移 0。</li><li><strong>实际跑动，逐帧记录每一步播的是什么</strong>：在第 1 关（原草面）、第 5 关（原沙地）、第 7 关（原积雪）里跑动，并在第 14 关（原浅水）、第 16 关（原积雪）的入口处跑动，这 5 段跑动一共记录到 118 步（第 1 关 26 步、第 5 关 26 步、第 7 关 25 步、第 14 关入口 19 步、第 16 关入口 22 步，其中少数几步落在相邻关卡的范围里）。每一步都是角色身上同一个脚步声，素材、片段位置（3.49 秒处起 0.18 秒）和音量（0.94）都与通用脚步的模板一致，速度在 0.855–1.149 倍之间；没有出现第二种脚步声。</li><li><strong>有声录屏 3 段</strong>（第 1、5、7 关）：用 ffmpeg 确认每段都有音轨而且不是静音（平均音量 −26.4、−16.0、−26.4 dB，峰值 −8.1、0.0、−6.9 dB）。录制时把背景音乐临时静音了，方便听清脚步。</li><li><strong>启动时不再碰这 11 个模板</strong>：音效模块启动后登记了 168 个声音，脚步文件夹里只剩那 9 个机关音；控制台没有“找不到模板”“找不到键”或加载失败的提示，也没有其它和音效有关的报错。</li><li><strong>通用脚步没有被动到</strong>：停止试玩后在编辑版本里核对它的模板，素材、音量、速度等属性和改之前记录的完全一样。编辑版本里没有留下测试用的东西。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>未保存、未发布</strong>：改动只在 Studio 的编辑版本里。</li><li>原来用浅水脚步的两关（第 14、22 关）在测试存档上还没解锁（这两关的推荐等级是 186 和 425，存档是 138 级），所以没有录到水面关卡的实景；第 14 关和第 16 关只在入口处、关卡门前跑动读了数。</li><li>录屏里除了脚步，还有追逐怪物出现的提示、拾取魔力等其它声音。脚步是不是通用脚步，依据是运行时的逐步读数；没有对录音做逐步的波形比对。</li><li>3 段录屏是从更长的录制里剪出来的走动片段，声音没有做任何处理。</li><li>没有覆盖：无尽模式里的实际跑动（只核对了配置对任意关卡号的回答）；手机和手柄；别的玩家的脚步。没有人在真实手机扬声器上听过。</li><li>去掉地形脚步以后，那 11 种脚步的素材所在的音色库仍然会在启动时加载，因为 9 个机关音还在用同一个库。</li><li>测试用的是 Studio 测试存档，试玩结束时核对：等级、Wins、Kills、Guard、装备、赛季经验、画质设置都没有变；进游戏时弹出的离线奖励没有领取。走路自动获得的魔力和经验各多了约 3.8 万（等级不变），游玩时长多了约 16 分钟，这几项没有还原。</li></ul>
+	<div class="tablewrap"><table><caption>去掉的 11 种地形脚步，以及它们原来用在哪些关卡（现在这些关卡都是通用脚步）</caption><thead><tr><th scope="col">去掉的脚步</th><th scope="col">原来用在</th></tr></thead><tbody><tr><td>草面脚步</td><td>第 1、3、10、23 关</td></tr><tr><td>湿草脚步</td><td>第 2 关</td></tr><tr><td>石板脚步</td><td>第 4、8、18、24、31 关</td></tr><tr><td>沙地脚步</td><td>第 5、13 关</td></tr><tr><td>岩地脚步</td><td>第 6、9、15、21、32 关</td></tr><tr><td>积雪脚步</td><td>第 7、16、19、26 关</td></tr><tr><td>脆地脚步</td><td>第 11、17、20、27、28 关</td></tr><tr><td>软泥脚步</td><td>第 12 关</td></tr><tr><td>浅水脚步</td><td>第 14、22 关</td></tr><tr><td>月面脚步</td><td>第 25 关</td></tr><tr><td>天界脚步</td><td>第 30、33 关</td></tr></tbody></table></div>
+	<h4>实机录屏 · 点击播放（有声）</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-21/sfx-steps/steps-stage-01-former-grass-poster.jpg" src="media/2026-12-21/sfx-steps/steps-stage-01-former-grass.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>第 1 关 Goblin Burrow（原来是草面脚步）</strong>：从关卡门口一路往前跑，每一步都是通用脚步声。有声，背景音乐已临时静音。 <a class="dl" href="media/2026-12-21/sfx-steps/steps-stage-01-former-grass.mp4" download>下载 MP4(1.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-21/sfx-steps/steps-stage-07-former-snow-poster.jpg" src="media/2026-12-21/sfx-steps/steps-stage-07-former-snow.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>第 7 关 Hive Entrance（原来是积雪脚步）</strong>：在入口平台上来回跑，每一步都是通用脚步声。画面里的倒计时和 Shadow Stalker 提示是这一关自带的。 <a class="dl" href="media/2026-12-21/sfx-steps/steps-stage-07-former-snow.mp4" download>下载 MP4(1.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-21/sfx-steps/steps-stage-05-former-sand-poster.jpg" src="media/2026-12-21/sfx-steps/steps-stage-05-former-sand.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>第 5 关 Subway Tunnels（原来是沙地脚步）</strong>：在入口处来回跑，每一步都是通用脚步声。开头较响的一声是追逐怪物出现的提示，不是脚步。 <a class="dl" href="media/2026-12-21/sfx-steps/steps-stage-05-former-sand.mp4" download>下载 MP4(2.6 MB)</a></figcaption>
 </figure></div>
 </section>
 </section>
