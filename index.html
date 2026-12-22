@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>6</b><span>天记录</span></li>
-		<li><b>54</b><span>项修复与更新</span></li>
+		<li><b>7</b><span>天记录</span></li>
+		<li><b>55</b><span>项修复与更新</span></li>
 		<li><b>111</b><span>张截图与参考图</span></li>
-		<li><b>85</b><span>段验证录屏</span></li>
+		<li><b>89</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-22">2026-12-22</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#boss-moon-skills-serpent-knight"><span>01</span>两个 Boss 的新 Moon 技能</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-21">2026-12-21</a><span class="cnt">7 项</span></summary>
 	<ol><li><a href="#aura-flicker-fix"><span>01</span>光环闪烁</a></li><li><a href="#aura-trail-upright-sprites"><span>02</span>竖立贴图</a></li><li><a href="#sfx-audition-candidates"><span>03</span>音效候选试听</a></li><li><a href="#vfx-showcase-recording"><span>04</span>特效展示录像</a></li><li><a href="#tower-drop-midair-death"><span>05</span>塔顶跳下时半空判死</a></li><li><a href="#terrain-footsteps-removed"><span>06</span>去除地形脚步</a></li><li><a href="#sfx-replacement-integrated"><span>07</span>音效替换已接入</a></li></ol>
 </details>
@@ -130,6 +134,46 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-22">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-22">2026-12-22</time> 两个 Boss 接入第二个技能<span class="cnt">1 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（版本 1036），尚未发布</strong>。毒蛇 Boss 与猩红骑士 Boss 各接入第二个对峙技能。版本 1036 同时包含 2026-12-21 条目里标为“未保存”的改动。</p>
+
+	</header>
+<section class="fix" id="boss-moon-skills-serpent-knight">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>毒蛇 Boss 与猩红骑士 Boss 各接入第二个 Moon Animator 技能（毒液喷射、剑刃风暴）</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1036</span><span class="tag">未发布</span><span class="tag">Boss 技能</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>第 6 关的毒蛇 Boss 和第 15 关的猩红骑士 Boss，各自在 Moon Animator 里做了两个对峙技能，游戏里却只会用第一个。第二个（毒液喷射、剑刃风暴）只有制作存档，从来没有播放过。</p></div>
+		<div><h4>改动</h4><p>把两个制作存档按现有格式导出为运行时版本：<code>ReplicatedStorage.MoonAnimator2Saves</code> 里的 <code>04_Blue_Venom_Serpent_Action_VenomSpray</code>、<code>05_Crimson_Knight_Commander_Action_BladeStorm</code>，以及 <code>ReplicatedStorage.Assets.VFX.BossSkills</code> 里的同名特效模型。</p><p>同一名玩家每次遇到同一个 Boss 的对峙时，两个技能<strong>轮流使用</strong>：第 1 次是原技能，第 2 次是新技能，依此类推（<code>MoonBossSkillConfig</code>、<code>MonsterService</code>）。</p><p>毒液喷射的命中时点设为第 33 帧（约 1.4 秒），剑刃风暴设为第 12 帧（0.5 秒）。伤害结算沿用现有对峙规则：超时扣 1 点 Guard，绿区内点击则反击。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>实机走完整流程（清怪 → Boss 对峙）：两个 Boss 的第 1、2 次对峙分别用到原技能和新技能；超时后 Boss 出招并扣 1 点 Guard。</li><li>猩红骑士的原技能和剑刃风暴，都测过在绿区内点击反击：对峙正常结束、特效清理干净、不扣 Guard。测试时临时放宽了绿区时间窗，测完已还原。</li><li>在试玩中搭了一个空场地，按实战中的 Boss 尺寸，用游戏自己的播放模块逐个播放四个技能：动作和特效完整，播放后没有残留对象。</li><li>控制台没有与本次改动相关的报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已保存为 dash 版本 1036，尚未发布</strong>。</li><li>这两个技能本身没有单独的音效和镜头轨道；对峙沿用现有的提示音和镜头。</li><li>对峙超时后镜头会回到玩家身上，Boss 不一定在画面里，新旧技能都是如此。</li><li>毒蛇 Boss 的绿区反击没有单独实测（与猩红骑士走同一段代码）。</li><li>没有在真实手机和低画质下看过。</li></ul>
+
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-22/boss-skills/serpent-both-skills-poster.jpg" src="media/2026-12-22/boss-skills/serpent-both-skills.mp4"></video>
+	<figcaption><span class="kind">录屏</span>毒蛇 Boss：先是原有的毒池，然后是<strong>新接入的毒液喷射</strong>（测试场地） <a class="dl" href="media/2026-12-22/boss-skills/serpent-both-skills.mp4" download>下载 MP4(0.4 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-22/boss-skills/knight-both-skills-poster.jpg" src="media/2026-12-22/boss-skills/knight-both-skills.mp4"></video>
+	<figcaption><span class="kind">录屏</span>猩红骑士：先是原有的连斩，然后是<strong>新接入的剑刃风暴</strong>（测试场地） <a class="dl" href="media/2026-12-22/boss-skills/knight-both-skills.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-22/boss-skills/serpent-venomspray-ingame-poster.jpg" src="media/2026-12-22/boss-skills/serpent-venomspray-ingame.mp4"></video>
+	<figcaption><span class="kind">录屏</span>第 6 关实战：第 2 次对峙使用毒液喷射，超时后扣 1 点 Guard <a class="dl" href="media/2026-12-22/boss-skills/serpent-venomspray-ingame.mp4" download>下载 MP4(0.6 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-22/boss-skills/knight-bladestorm-ingame-poster.jpg" src="media/2026-12-22/boss-skills/knight-bladestorm-ingame.mp4"></video>
+	<figcaption><span class="kind">录屏</span>第 15 关实战：第 2 次对峙使用剑刃风暴（出招后镜头回到玩家，特效多在画面外） <a class="dl" href="media/2026-12-22/boss-skills/knight-bladestorm-ingame.mp4" download>下载 MP4(0.9 MB)</a></figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-21">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-21">2026-12-21</time> 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像；爬塔关在塔顶跳下时半空判死已修复；11 种地形脚步已去除，所有关卡统一用通用脚步声；音效替换已接入游戏：105 项换成新的免费素材<span class="cnt">7 项</span></h2>
@@ -1904,7 +1948,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-21。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-22。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>

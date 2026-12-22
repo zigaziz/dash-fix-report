@@ -7,6 +7,82 @@
   "stats": [],
   "days": [
     {
+      "date": "2026-12-22",
+      "label": "2026-12-22",
+      "title": "2026-12-22 · 两个 Boss 接入第二个技能",
+      "summary": "**已保存为 dash 的新版本（版本 1036），尚未发布**。毒蛇 Boss 与猩红骑士 Boss 各接入第二个对峙技能。版本 1036 同时包含 2026-12-21 条目里标为“未保存”的改动。",
+      "fixes": [
+        {
+          "id": "boss-moon-skills-serpent-knight",
+          "short": "两个 Boss 的新 Moon 技能",
+          "title": "毒蛇 Boss 与猩红骑士 Boss 各接入第二个 Moon Animator 技能（毒液喷射、剑刃风暴）",
+          "tags": [
+            "已保存 · 版本 1036",
+            "未发布",
+            "Boss 技能",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "第 6 关的毒蛇 Boss 和第 15 关的猩红骑士 Boss，各自在 Moon Animator 里做了两个对峙技能，游戏里却只会用第一个。第二个（毒液喷射、剑刃风暴）只有制作存档，从来没有播放过。"
+          ],
+          "fix": [
+            "把两个制作存档按现有格式导出为运行时版本：`ReplicatedStorage.MoonAnimator2Saves` 里的 `04_Blue_Venom_Serpent_Action_VenomSpray`、`05_Crimson_Knight_Commander_Action_BladeStorm`，以及 `ReplicatedStorage.Assets.VFX.BossSkills` 里的同名特效模型。",
+            "同一名玩家每次遇到同一个 Boss 的对峙时，两个技能**轮流使用**：第 1 次是原技能，第 2 次是新技能，依此类推（`MoonBossSkillConfig`、`MonsterService`）。",
+            "毒液喷射的命中时点设为第 33 帧（约 1.4 秒），剑刃风暴设为第 12 帧（0.5 秒）。伤害结算沿用现有对峙规则：超时扣 1 点 Guard，绿区内点击则反击。"
+          ],
+          "verified": [
+            "实机走完整流程（清怪 → Boss 对峙）：两个 Boss 的第 1、2 次对峙分别用到原技能和新技能；超时后 Boss 出招并扣 1 点 Guard。",
+            "猩红骑士的原技能和剑刃风暴，都测过在绿区内点击反击：对峙正常结束、特效清理干净、不扣 Guard。测试时临时放宽了绿区时间窗，测完已还原。",
+            "在试玩中搭了一个空场地，按实战中的 Boss 尺寸，用游戏自己的播放模块逐个播放四个技能：动作和特效完整，播放后没有残留对象。",
+            "控制台没有与本次改动相关的报错。"
+          ],
+          "gaps": [
+            "**已保存为 dash 版本 1036，尚未发布**。",
+            "这两个技能本身没有单独的音效和镜头轨道；对峙沿用现有的提示音和镜头。",
+            "对峙超时后镜头会回到玩家身上，Boss 不一定在画面里，新旧技能都是如此。",
+            "毒蛇 Boss 的绿区反击没有单独实测（与猩红骑士走同一段代码）。",
+            "没有在真实手机和低画质下看过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-22/boss-skills/serpent-both-skills.mp4",
+              "poster": "media/2026-12-22/boss-skills/serpent-both-skills-poster.jpg",
+              "caption": "毒蛇 Boss：先是原有的毒池，然后是**新接入的毒液喷射**（测试场地）",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-22/boss-skills/knight-both-skills.mp4",
+              "poster": "media/2026-12-22/boss-skills/knight-both-skills-poster.jpg",
+              "caption": "猩红骑士：先是原有的连斩，然后是**新接入的剑刃风暴**（测试场地）",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-22/boss-skills/serpent-venomspray-ingame.mp4",
+              "poster": "media/2026-12-22/boss-skills/serpent-venomspray-ingame-poster.jpg",
+              "caption": "第 6 关实战：第 2 次对峙使用毒液喷射，超时后扣 1 点 Guard",
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-22/boss-skills/knight-bladestorm-ingame.mp4",
+              "poster": "media/2026-12-22/boss-skills/knight-bladestorm-ingame-poster.jpg",
+              "caption": "第 15 关实战：第 2 次对峙使用剑刃风暴（出招后镜头回到玩家，特效多在画面外）",
+              "audible": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "label": "2026-12-21",
       "title": "2026-12-21 · 光环站立和移动时都不再闪烁，会闪烁的地面环已删除；光环和拖尾里的竖立贴图已删除；音效替换候选试听；全部光环、拖尾和匕首命中特效的展示录像；爬塔关在塔顶跳下时半空判死已修复；11 种地形脚步已去除，所有关卡统一用通用脚步声；音效替换已接入游戏：105 项换成新的免费素材",
@@ -6952,5 +7028,5 @@
     "**手机扬声器试听**。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。",
     "**光环和拖尾修复的真机复核**。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。"
   ],
-  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-21。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
+  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-22。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
 }
