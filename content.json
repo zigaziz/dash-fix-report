@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -176,6 +176,49 @@
               "src": "media/2026-12-24/class-skills/feeding-frenzy.mp4",
               "poster": "media/2026-12-24/class-skills/feeding-frenzy-poster.jpg",
               "caption": "**Feeding Frenzy**：先是主镜头连打三只（原速）和第一只的 0.25 倍慢放，再是侧面连打两只（原速）和第一只的 0.25 倍慢放（角上有标注）",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "loot-trail-fade",
+          "short": "拾取拖尾不再挡镜头",
+          "title": "打倒怪时，拾取物的拖尾不再变成一道宽白光挡住镜头",
+          "tags": [
+            "已保存 · 版本 1288",
+            "未发布",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "冲刺打倒怪的一瞬间，一道很宽的白光会从镜头前斜过，约 0.1 秒。",
+            "这不是技能特效，而是怪倒下时拾取物飞向玩家的拖尾：玩家冲过去后，镜头正好经过怪倒下的位置，拖尾离镜头太近，就占了一大片画面。"
+          ],
+          "fix": [
+            "飞向玩家的拖尾，靠近镜头的那部分会变淡：离镜头不到“镜头到玩家距离”的 70% 时开始变淡，35% 时完全看不见。",
+            "远处的拖尾、颜色、宽度、时长、图标、声音和收入都没有改。改动在 `ReplicatedStorage.Modules.LootDrops`。"
+          ],
+          "verified": [
+            "dash 里都用 Starfall Archer 冲刺，改前改后各录一次主镜头：命中瞬间横过画面的宽白光没有了，只剩边上一小截较淡的白色拖尾；侧面看拖尾和以前一样。",
+            "离线测试：拖尾没有靠近镜头时，和原来完全一样。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "两段录像的镜头远近不同（改后更近），只能比较白光的大小，不是逐帧对照。",
+            "没有测：站着不动时打倒怪、箱子掉落。这两种情况按设计不受影响。",
+            "玩家一帧内跳得很远时，拖尾只有一段，远处那一头也会跟着变淡。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/loot-trail-fade.mp4",
+              "poster": "media/2026-12-24/class-skills/loot-trail-fade-poster.jpg",
+              "caption": "**改前和改后**，都是 Starfall Archer 冲刺的主镜头。每段先放原速，再放 0.25 倍慢放（角上有标注）",
               "wide": true,
               "audible": true
             }

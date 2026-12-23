@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
-		<li><b>87</b><span>项修复与更新</span></li>
+		<li><b>88</b><span>项修复与更新</span></li>
 		<li><b>156</b><span>张截图与参考图</span></li>
-		<li><b>118</b><span>段验证录屏</span></li>
+		<li><b>119</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">3 项</span></summary>
-	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>03</span>Feeding Frenzy</a></li></ol>
+	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">4 项</span></summary>
+	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>03</span>Feeding Frenzy</a></li><li><a href="#loot-trail-fade"><span>04</span>拾取拖尾不再挡镜头</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">27 项</span></summary>
@@ -144,8 +144,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy<span class="cnt">3 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy。</p>
+		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头<span class="cnt">4 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头。</p>
 
 	</header>
 <section class="fix" id="fx-texture-memory">
@@ -209,6 +209,27 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/feeding-frenzy-poster.jpg" src="media/2026-12-24/class-skills/feeding-frenzy.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>Feeding Frenzy</strong>：先是主镜头连打三只（原速）和第一只的 0.25 倍慢放，再是侧面连打两只（原速）和第一只的 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/feeding-frenzy.mp4" download>下载 MP4(1.8 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="loot-trail-fade">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>打倒怪时，拾取物的拖尾不再变成一道宽白光挡住镜头</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1288</span><span class="tag">未发布</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>冲刺打倒怪的一瞬间，一道很宽的白光会从镜头前斜过，约 0.1 秒。</p><p>这不是技能特效，而是怪倒下时拾取物飞向玩家的拖尾：玩家冲过去后，镜头正好经过怪倒下的位置，拖尾离镜头太近，就占了一大片画面。</p></div>
+		<div><h4>改动</h4><p>飞向玩家的拖尾，靠近镜头的那部分会变淡：离镜头不到“镜头到玩家距离”的 70% 时开始变淡，35% 时完全看不见。</p><p>远处的拖尾、颜色、宽度、时长、图标、声音和收入都没有改。改动在 <code>ReplicatedStorage.Modules.LootDrops</code>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>dash 里都用 Starfall Archer 冲刺，改前改后各录一次主镜头：命中瞬间横过画面的宽白光没有了，只剩边上一小截较淡的白色拖尾；侧面看拖尾和以前一样。</li><li>离线测试：拖尾没有靠近镜头时，和原来完全一样。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>两段录像的镜头远近不同（改后更近），只能比较白光的大小，不是逐帧对照。</li><li>没有测：站着不动时打倒怪、箱子掉落。这两种情况按设计不受影响。</li><li>玩家一帧内跳得很远时，拖尾只有一段，远处那一头也会跟着变淡。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/loot-trail-fade-poster.jpg" src="media/2026-12-24/class-skills/loot-trail-fade.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>改前和改后</strong>，都是 Starfall Archer 冲刺的主镜头。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/loot-trail-fade.mp4" download>下载 MP4(1.8 MB)</a></figcaption>
 </figure></div>
 </section>
 </section>
