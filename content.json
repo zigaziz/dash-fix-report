@@ -1122,7 +1122,7 @@
         {
           "id": "auras-replaced",
           "short": "光环换新",
-          "title": "25 个光环全部换成新特效，先放 9 个的录像",
+          "title": "25 个光环全部换成新特效，已放出 17 个的录像",
           "tags": [
             "已保存 · 版本 1329",
             "未发布",
@@ -1134,19 +1134,27 @@
             "media": "实机录屏 · 点击播放"
           },
           "problem": [
-            "19 个可装备的光环和 6 个职业变异光环，要整体换成一套新的特效。"
+            "19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。"
           ],
           "fix": [
             "25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。",
             "名称、价格、解锁条件和玩家已拥有的光环都不变。"
           ],
           "table": {
-            "caption": "这次放出录像的 9 个",
+            "caption": "已放出录像的 17 个",
             "head": [
               "光环",
               "现在的样子"
             ],
             "rows": [
+              [
+                "D-Rank Mana Aura",
+                "绿色光点"
+              ],
+              [
+                "A-Rank Mana Aura",
+                "黄绿色尖焰"
+              ],
               [
                 "Shadow Soldier Aura",
                 "蓝色焰环绕身"
@@ -1172,30 +1180,55 @@
                 "金色大光球"
               ],
               [
-                "Eternal（职业变异）",
-                "白色光球，向外放射光线"
+                "National Hunter Aura",
+                "红色尖焰，身上有黄色爆焰"
               ],
               [
-                "Infinity（职业变异）",
+                "Shadow Sovereign Aura",
+                "蓝紫色大焰，带青色光点"
+              ],
+              [
+                "Monarch Power Aura",
                 "蓝紫色高焰"
               ],
               [
-                "Jackpot（职业变异）",
+                "Ancient Gate Aura",
+                "青色光环"
+              ],
+              [
+                "Monarch Ascension Aura",
+                "红蓝色巨焰"
+              ],
+              [
+                "Red Gate Aura",
+                "红色月球包住全身"
+              ],
+              [
+                "Rune of Lightning Monarch",
+                "淡黄色雷环"
+              ],
+              [
+                "Rune of Eternal Monarch",
+                "白色光球，向外放射光线"
+              ],
+              [
+                "Rune of Jackpot",
                 "彩色光点"
               ]
             ]
           },
           "verified": [
-            "在版本 1329 的大厅里逐个戴上录像，每个约 4 秒，固定机位。这 9 个都正常出现，换下后没有残留。",
-            "6 个可装备的光环走游戏自己的装备流程；3 个职业变异用管理面板换上。"
+            "在版本 1329 的大厅里逐个戴上录像，每个约 4 秒，固定机位。这 17 个都正常出现，换下后没有残留。",
+            "14 个可装备的光环走游戏自己的装备流程；3 个符文用管理面板换上。",
+            "录像时最慢的一帧是 22–24 毫秒（电脑，一个人）。"
           ],
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
-            "**另外 16 个还没有放录像**。其中 E-Rank Mana Aura、C-Rank Mana Aura 和 B-Rank Mana Aura 刚戴上时，会有约 0.3–0.4 秒的实心色块，正在查；其余的等修好后一起重录。",
-            "Clockwork Aura、职业变异 Transcendent 和 Celestial 第一次戴上时也出现过色块，提前戴过一遍后没有再出现。",
-            "Frost Elf Aura 的火焰有时会挡住人物的下半身。",
+            "**还有 6 个没有录像**：E-Rank Mana Aura、C-Rank Mana Aura、B-Rank Mana Aura、Clockwork Aura、Rune of Transcendent 和 Rune of Ruler's Blessing。它们刚戴上时，会有约 0.25–0.5 秒的实心色块，还在查，修好后再录。",
+            "**有两个正在换**：Demon Flame Aura 和 National Hunter Aura 几乎一样，Rune of Boundless Shadow 和 Monarch Power Aura 几乎一样。Demon Flame Aura 和 Rune of Boundless Shadow 会各换一个新的，换好后再放录像。",
+            "Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。",
             "录像只有站着不动的画面，没有跑动的。",
-            "没有测过帧数，也没有用真手机和两名玩家测过。",
+            "没有和旧光环比过帧数，也没有用真手机和两名玩家测过。",
             "商店和背包里的图标还是旧样子。"
           ],
           "media": [
@@ -1203,7 +1236,15 @@
               "type": "video",
               "src": "media/2026-12-24/class-skills/auras-new-1.mp4",
               "poster": "media/2026-12-24/class-skills/auras-new-1-poster.jpg",
-              "caption": "9 个光环依次戴上（原速），左上角是名称",
+              "caption": "第一段：6 个光环和 2 个符文（原速），左上角是名称",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/auras-new-2.mp4",
+              "poster": "media/2026-12-24/class-skills/auras-new-2-poster.jpg",
+              "caption": "第二段：另外 8 个光环和 Rune of Lightning Monarch（原速），左上角是名称。Monarch Ascension Aura 很高，那一段的镜头放得更远",
               "wide": true,
               "audible": true
             }
