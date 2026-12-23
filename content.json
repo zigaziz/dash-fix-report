@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效等镜头定好再画、双人互看测试、Boss 普通还手",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1329），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效等镜头定好再画、双人互看测试、Boss 普通还手。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效等镜头定好再画、双人互看测试、Boss 普通还手、光环换新",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1329），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效等镜头定好再画、双人互看测试、Boss 普通还手、光环换新。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -1107,6 +1107,96 @@
               "src": "media/2026-12-24/class-skills/boss-normal-counter.mp4",
               "poster": "media/2026-12-24/class-skills/boss-normal-counter-poster.jpg",
               "caption": "**普通战斗里的还手**：依次是巨型蜘蛛、狼人头领、三头守门者。每段先放原速，再放命中那一刻的 0.25 倍慢放（角上有标注）。普通战斗的镜头离得近，Boss 上半身会出画面",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "auras-replaced",
+          "short": "光环换新",
+          "title": "25 个光环全部换成新特效，先放 9 个的录像",
+          "tags": [
+            "已保存 · 版本 1329",
+            "未发布",
+            "饰品特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "19 个可装备的光环和 6 个职业变异光环，要整体换成一套新的特效。"
+          ],
+          "fix": [
+            "25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。",
+            "名称、价格、解锁条件和玩家已拥有的光环都不变。"
+          ],
+          "table": {
+            "caption": "这次放出录像的 9 个",
+            "head": [
+              "光环",
+              "现在的样子"
+            ],
+            "rows": [
+              [
+                "Shadow Soldier Aura",
+                "蓝色焰环绕身"
+              ],
+              [
+                "Lightning King Aura",
+                "青色闪电缠身"
+              ],
+              [
+                "Blood Knight Aura",
+                "红色尖焰，外面绕着白色旋线"
+              ],
+              [
+                "Monarch's Domain Aura",
+                "紫色光环"
+              ],
+              [
+                "Frost Elf Aura",
+                "冰蓝色高焰"
+              ],
+              [
+                "Ruler's Light Aura",
+                "金色大光球"
+              ],
+              [
+                "Eternal（职业变异）",
+                "白色光球，向外放射光线"
+              ],
+              [
+                "Infinity（职业变异）",
+                "蓝紫色高焰"
+              ],
+              [
+                "Jackpot（职业变异）",
+                "彩色光点"
+              ]
+            ]
+          },
+          "verified": [
+            "在版本 1329 的大厅里逐个戴上录像，每个约 4 秒，固定机位。这 9 个都正常出现，换下后没有残留。",
+            "6 个可装备的光环走游戏自己的装备流程；3 个职业变异用管理面板换上。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "**另外 16 个还没有放录像**。其中 E-Rank Mana Aura、C-Rank Mana Aura 和 B-Rank Mana Aura 刚戴上时，会有约 0.3–0.4 秒的实心色块，正在查；其余的等修好后一起重录。",
+            "Clockwork Aura、职业变异 Transcendent 和 Celestial 第一次戴上时也出现过色块，提前戴过一遍后没有再出现。",
+            "Frost Elf Aura 的火焰有时会挡住人物的下半身。",
+            "录像只有站着不动的画面，没有跑动的。",
+            "没有测过帧数，也没有用真手机和两名玩家测过。",
+            "商店和背包里的图标还是旧样子。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/auras-new-1.mp4",
+              "poster": "media/2026-12-24/class-skills/auras-new-1-poster.jpg",
+              "caption": "9 个光环依次戴上（原速），左上角是名称",
               "wide": true,
               "audible": true
             }
