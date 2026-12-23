@@ -94,7 +94,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ul class="stats">
 		<li><b>8</b><span>天记录</span></li>
 		<li><b>82</b><span>项修复与更新</span></li>
-		<li><b>148</b><span>张截图与参考图</span></li>
+		<li><b>149</b><span>张截图与参考图</span></li>
 		<li><b>114</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -795,12 +795,16 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<div><h4>改动</h4><p>开场换成咆哮，攻击只保留连斩，剑刃风暴移除。</p><p>剑全程在手里，不再脱手；对峙镜头不再跑到出口门栏外侧。</p><p>特效按素材重做：刀光是一整条平滑的弧线，不再有折角；取消“扫过玩家后变淡”，半月、火焰、烟尘、碎石和星芒恢复到素材的浓度；光晕碰到地面和墙之前渐隐；刀光的发光调低，颜色不再偏白；慢放停在第一刀之前，放开后整套按正常速度播完。</p><p>修好出招前后看起来大小不一致：骑士本身一直没变，是对峙镜头退得太远；现在镜头按真实轮廓取景。</p><p>骑士换了站位，剑不再穿进柱子；同时挪开 2 根柱子、2 只火盆和 3 只小怪，给连斩留出空间。</p><p>脚下烟尘接近地面时逐渐变淡，不再切成一条直线。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>抽帧看到砸地的地裂正中玩家。</li><li>重做的特效在测试场景里与素材逐时刻并排比较过，走廊宽度按第 15 关搭建，没有看到直边切口。</li><li>8 个可能的最后一只小怪位置都实测过：逐帧检查，剑和身体没有碰到柱子或墙，最少余量 2.0 格。改前录到的 194 帧里，剑有 149 帧在柱子里。</li><li>不按：护盾 3→2；反击成功：落在骑士身前 26 格，朝向骑士。</li><li>判定条阶段骑士占画面高度：近 0.60，中 0.53，远 0.54，和对峙前的约 0.52 接近（版本 1241）。</li><li>三段录屏抽帧看过：主镜头不按那段，出招阶段每 0.1 秒看一帧，没有看到直边；反击和侧面每 0.25 秒看一帧。骑士体型前后一致，剑一直在手里；反击成功时攻击被打断，随后重新锁定并冲刺穿过。</li></ul>
+	<ul class="checks"><li>抽帧看到砸地的地裂正中玩家。</li><li>重做的特效在测试场景里与素材逐时刻并排比较过，走廊宽度按第 15 关搭建，没有看到直边切口。</li><li>8 个可能的最后一只小怪位置都实测过：逐帧检查，剑和身体没有碰到柱子或墙，最少余量 2.0 格。改前录到的 194 帧里，剑有 149 帧在柱子里。</li><li>不按：护盾 3→2；反击成功：落在骑士身前 26 格，朝向骑士。</li><li>判定条阶段骑士占画面高度：近 0.60，中 0.53，远 0.54，和对峙前的约 0.52 接近（版本 1241）。</li><li>三段录屏抽帧看过：主镜头和侧面不按的两段，出招阶段每 0.1 秒看一帧，刀光和烟尘都没有看到直边；反击那段每 0.25 秒看一帧。骑士体型前后一致，剑一直在手里；反击成功时攻击被打断，随后重新锁定并冲刺穿过。</li></ul>
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>没有在手机尺寸、低画质、多人、无尽和练习模式下完整测过。</li><li>前两刀的刀光从玩家头顶经过，按素材保留。</li><li>镜头拉近（版本 1241）后，特效盖住画面多少没有重新测。</li><li>骑士 60 度以外的站位由离线推算覆盖，没有逐一实测；玩家跑到别处再触发时，路线可能不同。</li><li>对峙结束后回到普通战斗，骑士看起来的大小由玩家距离决定，会和对峙中不同。</li><li>主镜头里，最大的几道刀光会超出画面；侧面机位右边有一根柱子，会挡住一部分刀光，不挡人物。</li><li>侧面机位里玩家比较小。</li></ul>
 	<div class="tablewrap"><table><caption>骑士的大小（第 15 关）</caption><thead><tr><th scope="col"></th><th scope="col">改前</th><th scope="col">改后</th></tr></thead><tbody><tr><td>站立时头顶高度</td><td>50.4–50.9 格</td><td>没有改</td></tr><tr><td>判定条阶段占画面高度</td><td>0.33–0.35（没有记录玩家距离）</td><td>近 0.60，中 0.53，远 0.54（对峙前约 0.52）</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/boss/crimson-knight-commander-poster.jpg" src="media/2026-12-23/boss/crimson-knight-commander.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>猩红骑士</strong> · 版本 1245：不反击、反击成功、侧面机位，三段完整对峙 <a class="dl" href="media/2026-12-23/boss/crimson-knight-commander.mp4" download>下载 MP4(6.0 MB)</a></figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-23/boss/crimson-knight-commander-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/crimson-knight-commander-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（主镜头，版本 1245），同一阶段 7 个时刻。两边机位相反，所以刀光的左右方向不同。"></a>
+	<figcaption><span class="kind">前后对比</span>上排是<strong>素材</strong>，下排是<strong>游戏实录</strong>（主镜头，版本 1245），同一阶段 7 个时刻。两边机位相反，所以刀光的左右方向不同。</figcaption>
 </figure></div>
 </section>
 </section>
