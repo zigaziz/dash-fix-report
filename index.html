@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>102</b><span>项修复与更新</span></li>
 		<li><b>158</b><span>张截图与参考图</span></li>
-		<li><b>137</b><span>段验证录屏</span></li>
+		<li><b>138</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -527,18 +527,18 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">18</span>
 		<div>
-			<h3>25 个光环全部换成新特效，已放出 17 个的录像</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1329</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">体验改进</span></p>
+			<h3>25 个光环全部换成新特效，刚戴上时的色块也修好了</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1342</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">体验改进</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。</p></div>
-		<div><h4>改动</h4><p>25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。</p><p>名称、价格、解锁条件和玩家已拥有的光环都不变。</p></div>
+		<div><h4>问题</h4><p>19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。</p><p>新特效里有 6 个，刚戴上时会先出现约 0.25–0.5 秒的实心色块：E-Rank、C-Rank、B-Rank Mana Aura，Clockwork Aura，Rune of Transcendent 和 Rune of Ruler's Blessing。</p><p>另外有两对看起来几乎一样：Demon Flame Aura 和 National Hunter Aura，Rune of Boundless Shadow 和 Monarch Power Aura。</p></div>
+		<div><h4>改动</h4><p>25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。</p><p>名称、价格、解锁条件和玩家已拥有的光环都不变。</p><p><strong>色块（版本 1342）</strong>：色块是光束的贴图还没读好时，引擎画出来的。现在光束等贴图读好才显示。改动在 <code>WornVfxController</code>。</p><p><strong>换掉两个（版本 1342）</strong>：Demon Flame Aura 换成黑红色火焰，Rune of Boundless Shadow 换成绕身的黑紫色暗球，不再和另外两个撞样子。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>在版本 1329 的大厅里逐个戴上录像，每个约 4 秒，固定机位。这 17 个都正常出现，换下后没有残留。</li><li>14 个可装备的光环走游戏自己的装备流程；3 个符文用管理面板换上。</li><li>录像时最慢的一帧是 22–24 毫秒（电脑，一个人）。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li><strong>还有 6 个没有录像</strong>：E-Rank Mana Aura、C-Rank Mana Aura、B-Rank Mana Aura、Clockwork Aura、Rune of Transcendent 和 Rune of Ruler's Blessing。它们刚戴上时，会有约 0.25–0.5 秒的实心色块，还在查，修好后再录。</li><li><strong>有两个正在换</strong>：Demon Flame Aura 和 National Hunter Aura 几乎一样，Rune of Boundless Shadow 和 Monarch Power Aura 几乎一样。Demon Flame Aura 和 Rune of Boundless Shadow 会各换一个新的，换好后再放录像。</li><li>Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。</li><li>录像只有站着不动的画面，没有跑动的。</li><li>没有和旧光环比过帧数，也没有用真手机和两名玩家测过。</li><li>商店和背包里的图标还是旧样子。</li></ul>
-	<div class="tablewrap"><table><caption>已放出录像的 17 个</caption><thead><tr><th scope="col">光环</th><th scope="col">现在的样子</th></tr></thead><tbody><tr><td>D-Rank Mana Aura</td><td>绿色光点</td></tr><tr><td>A-Rank Mana Aura</td><td>黄绿色尖焰</td></tr><tr><td>Shadow Soldier Aura</td><td>蓝色焰环绕身</td></tr><tr><td>Lightning King Aura</td><td>青色闪电缠身</td></tr><tr><td>Blood Knight Aura</td><td>红色尖焰，外面绕着白色旋线</td></tr><tr><td>Monarch's Domain Aura</td><td>紫色光环</td></tr><tr><td>Frost Elf Aura</td><td>冰蓝色高焰</td></tr><tr><td>Ruler's Light Aura</td><td>金色大光球</td></tr><tr><td>National Hunter Aura</td><td>红色尖焰，身上有黄色爆焰</td></tr><tr><td>Shadow Sovereign Aura</td><td>蓝紫色大焰，带青色光点</td></tr><tr><td>Monarch Power Aura</td><td>蓝紫色高焰</td></tr><tr><td>Ancient Gate Aura</td><td>青色光环</td></tr><tr><td>Monarch Ascension Aura</td><td>红蓝色巨焰</td></tr><tr><td>Red Gate Aura</td><td>红色月球包住全身</td></tr><tr><td>Rune of Lightning Monarch</td><td>淡黄色雷环</td></tr><tr><td>Rune of Eternal Monarch</td><td>白色光球，向外放射光线</td></tr><tr><td>Rune of Jackpot</td><td>彩色光点</td></tr></tbody></table></div>
+	<ul class="checks"><li>25 个都在 dash 的大厅里逐个戴上录像，每个约 4 秒，固定机位：都正常出现，换下后没有残留。17 个在版本 1329 录，8 个在版本 1342 录。</li><li>19 个可装备的光环走游戏自己的装备流程；6 个符文用管理面板换上。</li><li>色块：正常试玩录了两遍，6 个都没有。快速连换三个、跑动中戴上、重生、别人身上戴、卸下也都没有。</li><li>录像时最慢的一帧是 22–27 毫秒（电脑，一个人）。</li><li>换掉的两个在电脑上模拟手机横屏、低画质测过，和换之前相比，每帧相差不到 0.4 毫秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>那 6 个带光束的光环，刚戴上时光束会晚约 0.1–0.7 秒出现。</li><li>Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。</li><li>录像只有站着不动的画面，没有跑动的。</li><li>除了换掉的两个，没有和旧光环比过帧数。没有用真手机测过，也没有用两台客户端互相看过。</li><li>商店和背包里的图标还是旧样子。</li></ul>
+	<div class="tablewrap"><table><caption>25 个光环现在的样子</caption><thead><tr><th scope="col">光环</th><th scope="col">现在的样子</th></tr></thead><tbody><tr><td>E-Rank Mana Aura</td><td>淡白色气旋</td></tr><tr><td>D-Rank Mana Aura</td><td>绿色光点</td></tr><tr><td>C-Rank Mana Aura</td><td>青蓝色光束向上</td></tr><tr><td>B-Rank Mana Aura</td><td>紫红色高焰</td></tr><tr><td>A-Rank Mana Aura</td><td>黄绿色尖焰</td></tr><tr><td>Demon Flame Aura</td><td>黑红色火焰裹身，头顶一团红火（新换）</td></tr><tr><td>Shadow Soldier Aura</td><td>蓝色焰环绕身</td></tr><tr><td>Lightning King Aura</td><td>青色闪电缠身</td></tr><tr><td>Blood Knight Aura</td><td>红色尖焰，外面绕着白色旋线</td></tr><tr><td>Monarch's Domain Aura</td><td>紫色光环</td></tr><tr><td>Frost Elf Aura</td><td>冰蓝色高焰</td></tr><tr><td>Ruler's Light Aura</td><td>金色大光球</td></tr><tr><td>National Hunter Aura</td><td>红色尖焰，身上有黄色爆焰</td></tr><tr><td>Shadow Sovereign Aura</td><td>蓝紫色大焰，带青色光点</td></tr><tr><td>Clockwork Aura</td><td>青色钟盘，脚下也有一圈</td></tr><tr><td>Monarch Power Aura</td><td>蓝紫色高焰</td></tr><tr><td>Ancient Gate Aura</td><td>青色光环</td></tr><tr><td>Monarch Ascension Aura</td><td>红蓝色巨焰</td></tr><tr><td>Red Gate Aura</td><td>红色月球包住全身</td></tr><tr><td>Rune of Lightning Monarch</td><td>淡黄色雷环</td></tr><tr><td>Rune of Transcendent</td><td>粉白色旋光</td></tr><tr><td>Rune of Ruler's Blessing</td><td>白色星光，身上有绿光</td></tr><tr><td>Rune of Eternal Monarch</td><td>白色光球，向外放射光线</td></tr><tr><td>Rune of Boundless Shadow</td><td>黑紫色暗球绕身，头上一圈小球（新换）</td></tr><tr><td>Rune of Jackpot</td><td>彩色光点</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/auras-new-1-poster.jpg" src="media/2026-12-24/class-skills/auras-new-1.mp4"></video>
 	<figcaption><span class="kind">录屏</span>第一段：6 个光环和 2 个符文（原速），左上角是名称 <a class="dl" href="media/2026-12-24/class-skills/auras-new-1.mp4" download>下载 MP4(5.6 MB)</a></figcaption>
@@ -546,6 +546,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/auras-new-2-poster.jpg" src="media/2026-12-24/class-skills/auras-new-2.mp4"></video>
 	<figcaption><span class="kind">录屏</span>第二段：另外 8 个光环和 Rune of Lightning Monarch（原速），左上角是名称。Monarch Ascension Aura 很高，那一段的镜头放得更远 <a class="dl" href="media/2026-12-24/class-skills/auras-new-2.mp4" download>下载 MP4(6.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/auras-new-3-poster.jpg" src="media/2026-12-24/class-skills/auras-new-3.mp4"></video>
+	<figcaption><span class="kind">录屏</span>第三段：修好色块的 6 个和换掉的 2 个（版本 1342，原速），左上角是名称 <a class="dl" href="media/2026-12-24/class-skills/auras-new-3.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
 </figure></div>
 </section>
 </section>
