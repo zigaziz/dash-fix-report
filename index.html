@@ -92,9 +92,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>8</b><span>天记录</span></li>
-		<li><b>84</b><span>项修复与更新</span></li>
-		<li><b>154</b><span>张截图与参考图</span></li>
+		<li><b>9</b><span>天记录</span></li>
+		<li><b>85</b><span>项修复与更新</span></li>
+		<li><b>155</b><span>张截图与参考图</span></li>
 		<li><b>115</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">27 项</span></summary>
 	<ol><li><a href="#class-skill-fx-1223"><span>01</span>四个职业技能的新特效</a></li><li><a href="#skills-new-fx-only"><span>02</span>技能只保留新版特效</a></li><li><a href="#sfx-final-choices"><span>03</span>音效替换定稿</a></li><li><a href="#class-accessory-fit"><span>04</span>盾牌、背包和冰冠</a></li><li><a href="#counter-safe-landing"><span>05</span>反击后的安全落点</a></li><li><a href="#summon-altar-animated"><span>06</span>召唤台动画</a></li><li><a href="#red-gate-visibility"><span>07</span>Red Gate 不再过暗</a></li><li><a href="#studio-playtest-isolated"><span>08</span>试玩不影响线上</a></li><li><a href="#boss-blue-venom-serpent"><span>09</span>蓝毒巨蛇</a></li><li><a href="#boss-giant-arachnid"><span>10</span>巨型蜘蛛</a></li><li><a href="#boss-goblin-chieftain"><span>11</span>哥布林酋长</a></li><li><a href="#zone18-ceiling-raised"><span>12</span>第 18 关洞顶抬高</a></li><li><a href="#zone18-ice-solid"><span>13</span>第 18 关冰台碰撞</a></li><li><a href="#gatekeeper-finish-fixed"><span>14</span>第 24 关卡住修复</a></li><li><a href="#demon-king-black-square"><span>15</span>雷魔王黑色方块</a></li><li><a href="#boss-roar-v6"><span>16</span>咆哮特效</a></li><li><a href="#boss-standoff-camera"><span>17</span>对峙镜头</a></li><li><a href="#boss-frost-bear-alpha"><span>18</span>霜熊</a></li><li><a href="#boss-orc-shaman-king"><span>19</span>兽人萨满王</a></li><li><a href="#boss-ant-king"><span>20</span>蚁王</a></li><li><a href="#boss-werewolf-packlord"><span>21</span>狼人头领</a></li><li><a href="#boss-frost-elf-chieftain"><span>22</span>霜精灵酋长</a></li><li><a href="#boss-lightning-demon-king"><span>23</span>雷魔王</a></li><li><a href="#boss-three-headed-gatekeeper"><span>24</span>三头守门者</a></li><li><a href="#boss-crimson-knight-commander"><span>25</span>猩红骑士</a></li><li><a href="#boss-lowend-check"><span>26</span>低画质和手机检查</a></li><li><a href="#background-music"><span>27</span>背景音乐</a></li></ol>
 </details>
@@ -138,6 +142,34 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-24">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存<span class="cnt">1 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1281），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存。</p>
+
+	</header>
+<section class="fix" id="fx-texture-memory">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>特效贴图改用省内存的载入方式，人多时不再变成简化画面</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1281</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">Boss 技能</span><span class="tag">缺陷修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>特效的贴图是进游戏后现场生成的，所有特效共用一份有限的额度，在测试电脑上约 80 MB。额度用完后，后载入的特效会变成简化画面。</p><p>在测试场景里，15 个职业加一个 Boss 时就会出现：Lance Charge 变成简化光效，Twin Judgement 的刀光也有建不出来的。</p></div>
+		<div><h4>改动</h4><p>职业技能和 Boss 的特效改用同一个模块 <code>ReplicatedStorage.Modules.FxArt</code> 载入贴图：生成后转成不占这份额度的静态图，相同的图只留一份。</p><p>自己的职业和眼前的 Boss 先载入。职业没人用、或 Boss 打完离开 60 秒后，释放它的贴图，再用时重新载入。</p><p>贴图真的载不出来时，备用的简化画面以前有一张图已经失效，部分特效几乎看不见；现在换成有效的图。</p><p>正常情况下，玩家看到的特效不变。贴图尺寸、伤害、触发条件和音效都没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>dash 里 11 个 Boss 各真实对峙一次，和之前的录像对比：形状、颜色和顺序一致，没有空白贴图，最长一帧 27–37 毫秒。蓝毒巨蛇和雷魔王的旧录像机位不同，只比了形状和颜色。</li><li>dash 里已有的 7 个新特效技能各真实触发一次，贴图都在；其中 6 个录了侧面，最长一帧 19–28 毫秒。</li><li>用过 Ricochet Arrow 后换成别的职业，超过两分钟再换回来，特效照常出现。</li><li>召唤台打开、循环和召唤一次都正常；没有和这次改动有关的报错。</li><li>测试场景里，15 个职业加一个 Boss 全部完整显示，占用的额度降到 3.8 MB。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li><strong>没有用真手机测过</strong>。手机的额度由设备决定，这里的数字都来自电脑。</li><li>dash 里还没有测：低画质、手机尺寸，以及一次加载 8–12 个职业。</li><li>载入会变慢：测试场景里，自己的职业约 1 秒，单个 Boss 0.3–1.3 秒。没载完时放技能，只有动作、没有特效。</li><li>静态图仍会占用显存，只是不再受这份额度限制。</li></ul>
+	<div class="tablewrap"><table><caption>加上贴图最多的猩红骑士，在测试场景里同时载入</caption><thead><tr><th scope="col">职业数量</th><th scope="col">改前</th><th scope="col">改后</th></tr></thead><tbody><tr><td>1、2、4、8 个</td><td>全部完整</td><td>全部完整</td></tr><tr><td>15 个</td><td>Lance Charge 变成简化画面</td><td>全部完整</td></tr></tbody></table></div>
+	<h4>对比图</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-24/class-skills/fx-simple-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/class-skills/fx-simple-before-after.jpg" alt="贴图载不出来时的**简化画面**，每组左边是改前（before）、右边是改后（after）。在测试场景里用替身直接播放，不是游戏实录。Supply Run 和 Lance Charge 在这一刻看不出差别。"></a>
+	<figcaption><span class="kind">前后对比</span>贴图载不出来时的<strong>简化画面</strong>，每组左边是改前（before）、右边是改后（after）。在测试场景里用替身直接播放，不是游戏实录。Supply Run 和 Lance Charge 在这一刻看不出差别。</figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-23">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除；音效替换定稿；盾牌、背包和冰冠调整；反击后落在安全距离；召唤台动画、Red Gate 变亮、试玩不影响线上；Boss 对峙更新（蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士）；关卡、镜头、特效修复与检查（第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查）；新增背景音乐<span class="cnt">27 项</span></h2>
@@ -2730,7 +2762,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>Red Gate 录屏</strong>。补录 Red Gate 开启时跑关和无尽模式怒气升高的画面。</li><li><strong>召唤台图片</strong>。发布后在线上客户端和真机上确认召唤台动画能正常显示。</li><li><strong>Boss 准备动作与镜头</strong>。检查没有专属准备动作的 Boss 为什么会选中狼人的攻击动作，并复核冰熊的镜头移动和骑士、蚁王场景的遮挡。</li><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-23。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-24。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
