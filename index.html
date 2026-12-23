@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
-		<li><b>86</b><span>项修复与更新</span></li>
+		<li><b>87</b><span>项修复与更新</span></li>
 		<li><b>156</b><span>张截图与参考图</span></li>
-		<li><b>117</b><span>段验证录屏</span></li>
+		<li><b>118</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">2 项</span></summary>
-	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li></ol>
+	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">3 项</span></summary>
+	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>03</span>Feeding Frenzy</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">27 项</span></summary>
@@ -144,8 +144,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley<span class="cnt">2 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1285），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley。</p>
+		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy<span class="cnt">3 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy。</p>
 
 	</header>
 <section class="fix" id="fx-texture-memory">
@@ -188,6 +188,27 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/starfall-volley-poster.jpg" src="media/2026-12-24/class-skills/starfall-volley.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>Starfall Volley</strong>：五段依次是主镜头，侧面相距 40、14、95 格，以及第二只要打两下的怪。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/starfall-volley.mp4" download>下载 MP4(3.6 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="skill-feeding-frenzy">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>Feeding Frenzy：连击翻倍时甩出蓝色光鞭和召唤阵</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1288</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>Hound Tamer 打倒怪、连击翻倍时没有专门的特效，看不出翻倍已经生效。</p></div>
+		<div><h4>改动</h4><p>连击翻倍时，左手甩出一道蓝色光鞭，0.15 秒落在左前方地面，落点展开蓝色召唤阵，升起几道细光，约 0.6 秒淡出。</p><p>位置放在左前方，因为正前方会被自己的身体挡住。没有任何动物出现。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>dash 里真实冲刺触发，每打倒一只出现一次。连打三只、连打两只、二段跳落地后马上打怪，都正常；蓝色召唤阵贴着地面。</li><li>dash 里技能播放时，没有超过 26 毫秒的帧。</li><li>录屏按每秒 10 帧看过：每打倒一只，左前方都出现蓝色召唤阵，约 0.6 秒淡出，没有残留。红色的大嘴和爪痕是另外的命中效果，不属于这个特效。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 3.6%（57.4 降到 55.4），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>贴着墙、悬崖边、窄路、台阶和空中只甩鞭、不画阵，约 7 格以上的平整地面才会画。dash 里遇到过一次：前方正好是两块平台之间的空隙，只甩鞭，没有悬空的阵。</li><li>dash 里没有测：窄路、移动平台、手机、两名玩家互看，以及和 Stealth Step 前后衔接时是否叠在一起。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>第一次冲刺命中时，玩家身后有一条红色光带，在主镜头里会铺满画面下半部约 0.1 秒。它看起来不属于这个特效，来源还没有查明。</li></ul>
+
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/feeding-frenzy-poster.jpg" src="media/2026-12-24/class-skills/feeding-frenzy.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Feeding Frenzy</strong>：先是主镜头连打三只（原速）和第一只的 0.25 倍慢放，再是侧面连打两只（原速）和第一只的 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/feeding-frenzy.mp4" download>下载 MP4(1.8 MB)</a></figcaption>
 </figure></div>
 </section>
 </section>
