@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>7</b><span>天记录</span></li>
-		<li><b>57</b><span>项修复与更新</span></li>
-		<li><b>113</b><span>张截图与参考图</span></li>
-		<li><b>91</b><span>段验证录屏</span></li>
+		<li><b>8</b><span>天记录</span></li>
+		<li><b>59</b><span>项修复与更新</span></li>
+		<li><b>115</b><span>张截图与参考图</span></li>
+		<li><b>97</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#class-skill-fx-1223"><span>01</span>四个职业技能的新特效</a></li><li><a href="#skills-new-fx-only"><span>02</span>技能只保留新版特效</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-22">2026-12-22</a><span class="cnt">3 项</span></summary>
 	<ol><li><a href="#boss-moon-skills-serpent-knight"><span>01</span>两个 Boss 的新 Moon 技能</a></li><li><a href="#hud-prompt-lane"><span>02</span>战斗提示不再堆叠</a></li><li><a href="#boss-standoffs-live"><span>03</span>Boss 实机对峙合集</a></li></ol>
 </details>
@@ -134,6 +138,80 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-23">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除<span class="cnt">2 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版。</p>
+
+	</header>
+<section class="fix" id="class-skill-fx-1223">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1137</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>这几个职业技能触发时画面很平：Lance Charge 和 Supply Run 只有一圈通用光环，Twin Bolt 只有施法动作，Ricochet Arrow 弹向第二个敌人时没有专门的特效，很难看出技能已经生效。</p></div>
+		<div><h4>改动</h4><p><strong>Lance Charge</strong>（Gate Lancer、Berserker、Ruler's Vessel）：连续跑动 1.5 秒触发加速时，身后出现破风气环、一串扬尘和白色风痕；拿长枪的 Gate Lancer 和 Ruler's Vessel 枪尖还会爆出金光。Berserker 拿的是大刀，所以没有枪尖金光。</p><p><strong>Supply Run</strong>（Raid Porter）：加速跑动时拖出白色风痕，并循环播放奔跑动作；站着不动时不显示。</p><p><strong>Twin Bolt</strong>（Apprentice Mage）：触发时左右手交替射出 5 发火弹，落点爆燃。火弹只是画面效果，朝角色前方飞约 19 格，不瞄准敌人。</p><p><strong>Ricochet Arrow</strong>（Ricochet Ranger）：第 5 次冲刺弹向第二个敌人时，一支金色光箭从第一个敌人处飞出，射进真正被弹到的敌人。随后又把箭身和光尾加粗到 2.4 倍、箭头放大到 2 倍并加亮。</p><p>速度、伤害、冷却、触发条件、名称、图标和音效都没有改。特效模块放在 <code>ServerStorage.JobSkillFx</code>，有人使用对应职业时才下发；参数在 <code>ReplicatedStorage.Configs.JobSkillFxConfig</code>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>Lance Charge：三个职业都用按键跑动、在正常速度下触发，连续跑 1.71–1.78 秒后加速，移动速度从 72 升到 94；旧光环 0 个，结束后残留 0 个。</li><li>Supply Run：按键跑动触发，移动速度 101；旧光环 0 个，停下后残留 0 个。</li><li>Twin Bolt：鼠标点击冲刺击杀一只哥布林后由服务器触发。飞行 6 格外有墙时，火弹会在墙前爆开。</li><li>Ricochet Arrow：5、10、15、17、20、40 格各测 2 次，12 次都出箭，敌人倒下时箭尖偏差 0.00 格；附近没有第二个敌人时不出箭。收尾时修好了两种不出箭的情况：两个敌人靠得很近，以及第二个敌人要打多下才倒。</li><li>换职业、死亡、重生和低画质下检查过 Ricochet Arrow，特效都能正常清理。</li><li>成品录屏每 0.25 秒抽一帧看过，效果从出现到消失完整，没有玩家名。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>Ricochet Arrow 的最终外观在版本 1132 保存，Ruler's Vessel 的枪上金光在版本 1137 保存，都未发布</strong>。</li><li>没有在手机真机上测过。Ricochet Arrow 在 dash 里没有测两名玩家互看，也没有测低帧率。</li><li>Lance Charge 的盾牌边缘在动作中仍会碰到头部，要完全避开得改左臂动作。</li><li>Berserker 的 Lance Charge 与 Rampage 同时生效的画面没有测；Rampage 和 Blood Knight 的 Momentum 仍是旧光环。</li><li>Twin Bolt 的特效在有人第一次选用该职业时才下发，下发完成前触发只有动作。</li></ul>
+
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/lance-charge-gate-lancer-poster.jpg" src="media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Lance Charge · Gate Lancer</strong>：远景、近景各一次触发，最后是近景的半速重放 <a class="dl" href="media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4" download>下载 MP4(1.2 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/lance-charge-rulers-vessel-poster.jpg" src="media/2026-12-23/class-skills/lance-charge-rulers-vessel.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Lance Charge · Ruler's Vessel</strong>：远景、近景各一次触发，最后是近景的半速重放 <a class="dl" href="media/2026-12-23/class-skills/lance-charge-rulers-vessel.mp4" download>下载 MP4(1.9 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/lance-charge-berserker-poster.jpg" src="media/2026-12-23/class-skills/lance-charge-berserker.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Lance Charge · Berserker</strong>：一次触发，接同一次的半速重放（大刀，没有枪尖金光） <a class="dl" href="media/2026-12-23/class-skills/lance-charge-berserker.mp4" download>下载 MP4(0.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/supply-run-poster.jpg" src="media/2026-12-23/class-skills/supply-run.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Supply Run</strong>：远景、近景各一次触发，最后是近景的半速重放 <a class="dl" href="media/2026-12-23/class-skills/supply-run.mp4" download>下载 MP4(0.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/twin-bolt-poster.jpg" src="media/2026-12-23/class-skills/twin-bolt.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Twin Bolt</strong>：点击冲刺击杀哥布林后触发，接同一次的半速重放 <a class="dl" href="media/2026-12-23/class-skills/twin-bolt.mp4" download>下载 MP4(1.4 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/ricochet-arrow-poster.jpg" src="media/2026-12-23/class-skills/ricochet-arrow.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Ricochet Arrow</strong>：正常速度两遍，第一遍的四分之一速重放，再加一遍近景 <a class="dl" href="media/2026-12-23/class-skills/ricochet-arrow.mp4" download>下载 MP4(2.2 MB)</a></figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-23/class-skills/ricochet-arrow-compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/class-skills/ricochet-arrow-compare.jpg" alt="光箭加粗后与素材原样的对照：左上是素材包，其余三张是游戏画面（近景、全景、低画质）"></a>
+	<figcaption><span class="kind">前后对比</span>光箭加粗后与素材原样的对照：左上是素材包，其余三张是游戏画面（近景、全景、低画质）</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-23/class-skills/rulers-vessel-spear-light.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/class-skills/rulers-vessel-spear-light.jpg" alt="Ruler's Vessel 提速时枪上也有金光"></a>
+	<figcaption><span class="kind">修复后</span>Ruler's Vessel 提速时枪上也有金光</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="skills-new-fx-only">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>已换新的职业技能和 Boss 技能只保留新版特效，旧版移除</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1115</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">Boss 技能</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>换上新特效后，旧特效和新旧切换开关仍留在游戏里。特效还没下发完时会先闪出旧光环，游戏也要多装一份用不到的素材。</p></div>
+		<div><h4>改动</h4><p>7 个已换新的职业技能和 10 个有新素材的 Boss 技能，删除旧特效和新旧切换开关。</p><p>特效还没下发完就触发时，只播动作，不再闪出旧特效。</p><p>一共改了 12 个脚本。Boss 出招的轮换规则没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>12 个脚本都能编译；逐个触发 7 个职业技能和 10 个 Boss 技能，新特效都出现，旧特效 0 个，没有报错。</li><li>模拟特效没下发就触发：抽测的 7 个技能和 10 个 Boss 都只有动作，新旧特效都是 0。</li><li>蓝毒巨蛇连续出招 4 次，两种攻击照常轮流（当天晚些时候 Boss 攻击另有调整，会单独记录）。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已保存为 dash 版本 1115，未发布</strong>。</li><li><strong>没有测出内存下降</strong>：两次试玩之间读数会波动，只能确认对象变少。</li><li>除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。</li><li>四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳还没有新特效。Rampage 和 Momentum 仍用旧光环。</li><li>没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。</li></ul>
+	<div class="tablewrap"><table><caption>大厅客户端读数</caption><thead><tr><th scope="col">读数</th><th scope="col">改动前</th><th scope="col">改动后</th></tr></thead><tbody><tr><td>对象总数</td><td>182202</td><td>154327（少 27875）</td></tr><tr><td>动作文件里的对象</td><td>78472</td><td>51383</td></tr><tr><td>Boss 特效模型里的对象</td><td>2091</td><td>1282</td></tr><tr><td>内存中位数</td><td>5977 MB</td><td>6170 MB</td></tr></tbody></table></div>
+
+</section>
+</section>
 <section class="day-group" id="day-2026-12-22">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-22">2026-12-22</time> 两个 Boss 接入第二个技能；战斗提示不再堆叠 · Boss 实机对峙合集<span class="cnt">3 项</span></h2>
@@ -1992,13 +2070,13 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 </section>
 <section class="note" id="method">
 	<h2>验证方法</h2>
-	<ul class=""><li>Boss 对峙用模拟存档快速进入关卡，击杀最后一个小怪触发游戏流程。把每段录像与实际技能名、出招和结算事件对应，再检查合并视频的时间戳、画面和音轨。</li><li>12 月 21 日的音效响度用“游戏内逐项播放 + Studio 录屏 + 逐段响度计算”来量：每段录音首尾各放一次已认可的参考音做对时和校准，再用 <code>ffmpeg</code> 解出音轨、按播放时刻切段算响度（LUFS），和档位目标及替换前的声音比较；实际游玩时用临时探针记录每次播放的素材和片段。</li><li>12 月 21 日的闪烁问题用“同机位录屏 + 逐帧亮度统计”来对比：修复前后在同一机位、同一块背景板、同一个取景框下录屏，用 <code>ffmpeg signalstats</code> 算每一帧的平均亮度，比较标准差、峰峰值、每秒 5 次以上的快速抖动和周期成分；竖立贴图用奔跑录屏和运行时读数核对。</li><li>12 月 17 日的前 14 项改动记录于 Team Create 云端版本 v552；第 15 项教程修复保存于开发版 v554 与公开项目 dash（Place ID 138487556523563，Universe ID 10773630891）云端 v827；第 16 项神像牙齿红光穿透修复保存于 dash 云端 v833，第 17 项过场写实烟雾特效重制保存于 dash 云端 v835。由于 Roblox MCP 与 Open Cloud 均不支持在 Team Create 下直接发布公开服，公开服需在 Studio 内通过 File → Publish to Roblox 发布。</li><li>12 月 17 日的记录按各项实际采用的方法列出，包括编辑模式下的单独测试、布局和落点模拟、Studio 试玩及音频测量。手机型号标明测试的画面尺寸，真机触控和扬声器听感另行核对。</li><li>12 月 16 日的八批发布都在 Roblox Studio 里用全新测试存档试玩，不影响真实玩家数据，也没有进行 Robux 购买。发布前先移出未完成的改动，再对发布候选重新试玩。标有“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
+	<ul class=""><li>12 月 23 日的职业技能录屏用固定机位和真实按键触发，测试代码只用来设等级、换职业、传送、摆放目标和隐藏玩家名；半速和四分之一速重放由同一段录像剪出。成品每 0.25 秒抽一帧检查。</li><li>Boss 对峙用模拟存档快速进入关卡，击杀最后一个小怪触发游戏流程。把每段录像与实际技能名、出招和结算事件对应，再检查合并视频的时间戳、画面和音轨。</li><li>12 月 21 日的音效响度用“游戏内逐项播放 + Studio 录屏 + 逐段响度计算”来量：每段录音首尾各放一次已认可的参考音做对时和校准，再用 <code>ffmpeg</code> 解出音轨、按播放时刻切段算响度（LUFS），和档位目标及替换前的声音比较；实际游玩时用临时探针记录每次播放的素材和片段。</li><li>12 月 21 日的闪烁问题用“同机位录屏 + 逐帧亮度统计”来对比：修复前后在同一机位、同一块背景板、同一个取景框下录屏，用 <code>ffmpeg signalstats</code> 算每一帧的平均亮度，比较标准差、峰峰值、每秒 5 次以上的快速抖动和周期成分；竖立贴图用奔跑录屏和运行时读数核对。</li><li>12 月 17 日的前 14 项改动记录于 Team Create 云端版本 v552；第 15 项教程修复保存于开发版 v554 与公开项目 dash（Place ID 138487556523563，Universe ID 10773630891）云端 v827；第 16 项神像牙齿红光穿透修复保存于 dash 云端 v833，第 17 项过场写实烟雾特效重制保存于 dash 云端 v835。由于 Roblox MCP 与 Open Cloud 均不支持在 Team Create 下直接发布公开服，公开服需在 Studio 内通过 File → Publish to Roblox 发布。</li><li>12 月 17 日的记录按各项实际采用的方法列出，包括编辑模式下的单独测试、布局和落点模拟、Studio 试玩及音频测量。手机型号标明测试的画面尺寸，真机触控和扬声器听感另行核对。</li><li>12 月 16 日的八批发布都在 Roblox Studio 里用全新测试存档试玩，不影响真实玩家数据，也没有进行 Robux 购买。发布前先移出未完成的改动，再对发布候选重新试玩。标有“发布候选”的截图和录屏来自这一轮。</li><li>读数类验证(例如某个窗口是否可见、牌子的文字和颜色)直接从运行中的游戏里读取,并和预期值逐项比对。</li><li>未覆盖的情况(例如真实手机、线上服务器)在各项的“未覆盖 / 已知限制”里写明。</li></ul>
 </section>
 <section class="note" id="pending">
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>Boss 准备动作与镜头</strong>。检查没有专属准备动作的 Boss 为什么会选中狼人的攻击动作，并复核冰熊的镜头移动和骑士、蚁王场景的遮挡。</li><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-22。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-23。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>

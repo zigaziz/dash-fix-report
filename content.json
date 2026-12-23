@@ -7,6 +7,182 @@
   "stats": [],
   "days": [
     {
+      "date": "2026-12-23",
+      "label": "2026-12-23",
+      "title": "2026-12-23 · 四个职业技能换上新特效，旧版特效移除",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号），尚未发布**，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版。",
+      "fixes": [
+        {
+          "id": "class-skill-fx-1223",
+          "short": "四个职业技能的新特效",
+          "title": "Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效",
+          "tags": [
+            "已保存 · 版本 1137",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "这几个职业技能触发时画面很平：Lance Charge 和 Supply Run 只有一圈通用光环，Twin Bolt 只有施法动作，Ricochet Arrow 弹向第二个敌人时没有专门的特效，很难看出技能已经生效。"
+          ],
+          "fix": [
+            "**Lance Charge**（Gate Lancer、Berserker、Ruler's Vessel）：连续跑动 1.5 秒触发加速时，身后出现破风气环、一串扬尘和白色风痕；拿长枪的 Gate Lancer 和 Ruler's Vessel 枪尖还会爆出金光。Berserker 拿的是大刀，所以没有枪尖金光。",
+            "**Supply Run**（Raid Porter）：加速跑动时拖出白色风痕，并循环播放奔跑动作；站着不动时不显示。",
+            "**Twin Bolt**（Apprentice Mage）：触发时左右手交替射出 5 发火弹，落点爆燃。火弹只是画面效果，朝角色前方飞约 19 格，不瞄准敌人。",
+            "**Ricochet Arrow**（Ricochet Ranger）：第 5 次冲刺弹向第二个敌人时，一支金色光箭从第一个敌人处飞出，射进真正被弹到的敌人。随后又把箭身和光尾加粗到 2.4 倍、箭头放大到 2 倍并加亮。",
+            "速度、伤害、冷却、触发条件、名称、图标和音效都没有改。特效模块放在 `ServerStorage.JobSkillFx`，有人使用对应职业时才下发；参数在 `ReplicatedStorage.Configs.JobSkillFxConfig`。"
+          ],
+          "verified": [
+            "Lance Charge：三个职业都用按键跑动、在正常速度下触发，连续跑 1.71–1.78 秒后加速，移动速度从 72 升到 94；旧光环 0 个，结束后残留 0 个。",
+            "Supply Run：按键跑动触发，移动速度 101；旧光环 0 个，停下后残留 0 个。",
+            "Twin Bolt：鼠标点击冲刺击杀一只哥布林后由服务器触发。飞行 6 格外有墙时，火弹会在墙前爆开。",
+            "Ricochet Arrow：5、10、15、17、20、40 格各测 2 次，12 次都出箭，敌人倒下时箭尖偏差 0.00 格；附近没有第二个敌人时不出箭。收尾时修好了两种不出箭的情况：两个敌人靠得很近，以及第二个敌人要打多下才倒。",
+            "换职业、死亡、重生和低画质下检查过 Ricochet Arrow，特效都能正常清理。",
+            "成品录屏每 0.25 秒抽一帧看过，效果从出现到消失完整，没有玩家名。"
+          ],
+          "gaps": [
+            "**Ricochet Arrow 的最终外观在版本 1132 保存，Ruler's Vessel 的枪上金光在版本 1137 保存，都未发布**。",
+            "没有在手机真机上测过。Ricochet Arrow 在 dash 里没有测两名玩家互看，也没有测低帧率。",
+            "Lance Charge 的盾牌边缘在动作中仍会碰到头部，要完全避开得改左臂动作。",
+            "Berserker 的 Lance Charge 与 Rampage 同时生效的画面没有测；Rampage 和 Blood Knight 的 Momentum 仍是旧光环。",
+            "Twin Bolt 的特效在有人第一次选用该职业时才下发，下发完成前触发只有动作。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4",
+              "poster": "media/2026-12-23/class-skills/lance-charge-gate-lancer-poster.jpg",
+              "caption": "**Lance Charge · Gate Lancer**：远景、近景各一次触发，最后是近景的半速重放",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/lance-charge-rulers-vessel.mp4",
+              "poster": "media/2026-12-23/class-skills/lance-charge-rulers-vessel-poster.jpg",
+              "caption": "**Lance Charge · Ruler's Vessel**：远景、近景各一次触发，最后是近景的半速重放",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/lance-charge-berserker.mp4",
+              "poster": "media/2026-12-23/class-skills/lance-charge-berserker-poster.jpg",
+              "caption": "**Lance Charge · Berserker**：一次触发，接同一次的半速重放（大刀，没有枪尖金光）",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/supply-run.mp4",
+              "poster": "media/2026-12-23/class-skills/supply-run-poster.jpg",
+              "caption": "**Supply Run**：远景、近景各一次触发，最后是近景的半速重放",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/twin-bolt.mp4",
+              "poster": "media/2026-12-23/class-skills/twin-bolt-poster.jpg",
+              "caption": "**Twin Bolt**：点击冲刺击杀哥布林后触发，接同一次的半速重放",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/class-skills/ricochet-arrow.mp4",
+              "poster": "media/2026-12-23/class-skills/ricochet-arrow-poster.jpg",
+              "caption": "**Ricochet Arrow**：正常速度两遍，第一遍的四分之一速重放，再加一遍近景",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "src": "media/2026-12-23/class-skills/ricochet-arrow-compare.jpg",
+              "kind": "前后对比",
+              "caption": "光箭加粗后与素材原样的对照：左上是素材包，其余三张是游戏画面（近景、全景、低画质）",
+              "wide": true
+            },
+            {
+              "src": "media/2026-12-23/class-skills/rulers-vessel-spear-light.jpg",
+              "kind": "修复后",
+              "caption": "Ruler's Vessel 提速时枪上也有金光",
+              "wide": true
+            }
+          ]
+        },
+        {
+          "id": "skills-new-fx-only",
+          "short": "技能只保留新版特效",
+          "title": "已换新的职业技能和 Boss 技能只保留新版特效，旧版移除",
+          "tags": [
+            "已保存 · 版本 1115",
+            "未发布",
+            "职业特效",
+            "Boss 技能",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "换上新特效后，旧特效和新旧切换开关仍留在游戏里。特效还没下发完时会先闪出旧光环，游戏也要多装一份用不到的素材。"
+          ],
+          "fix": [
+            "7 个已换新的职业技能和 10 个有新素材的 Boss 技能，删除旧特效和新旧切换开关。",
+            "特效还没下发完就触发时，只播动作，不再闪出旧特效。",
+            "一共改了 12 个脚本。Boss 出招的轮换规则没有改。"
+          ],
+          "table": {
+            "caption": "大厅客户端读数",
+            "head": [
+              "读数",
+              "改动前",
+              "改动后"
+            ],
+            "rows": [
+              [
+                "对象总数",
+                "182202",
+                "154327（少 27875）"
+              ],
+              [
+                "动作文件里的对象",
+                "78472",
+                "51383"
+              ],
+              [
+                "Boss 特效模型里的对象",
+                "2091",
+                "1282"
+              ],
+              [
+                "内存中位数",
+                "5977 MB",
+                "6170 MB"
+              ]
+            ]
+          },
+          "verified": [
+            "12 个脚本都能编译；逐个触发 7 个职业技能和 10 个 Boss 技能，新特效都出现，旧特效 0 个，没有报错。",
+            "模拟特效没下发就触发：抽测的 7 个技能和 10 个 Boss 都只有动作，新旧特效都是 0。",
+            "蓝毒巨蛇连续出招 4 次，两种攻击照常轮流（当天晚些时候 Boss 攻击另有调整，会单独记录）。"
+          ],
+          "gaps": [
+            "**已保存为 dash 版本 1115，未发布**。",
+            "**没有测出内存下降**：两次试玩之间读数会波动，只能确认对象变少。",
+            "除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。",
+            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳还没有新特效。Rampage 和 Momentum 仍用旧光环。",
+            "没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "label": "2026-12-22",
       "title": "2026-12-22 · 两个 Boss 接入第二个技能；战斗提示不再堆叠 · Boss 实机对峙合集",
@@ -7250,6 +7426,7 @@
     }
   ],
   "method": [
+    "12 月 23 日的职业技能录屏用固定机位和真实按键触发，测试代码只用来设等级、换职业、传送、摆放目标和隐藏玩家名；半速和四分之一速重放由同一段录像剪出。成品每 0.25 秒抽一帧检查。",
     "Boss 对峙用模拟存档快速进入关卡，击杀最后一个小怪触发游戏流程。把每段录像与实际技能名、出招和结算事件对应，再检查合并视频的时间戳、画面和音轨。",
     "12 月 21 日的音效响度用“游戏内逐项播放 + Studio 录屏 + 逐段响度计算”来量：每段录音首尾各放一次已认可的参考音做对时和校准，再用 `ffmpeg` 解出音轨、按播放时刻切段算响度（LUFS），和档位目标及替换前的声音比较；实际游玩时用临时探针记录每次播放的素材和片段。",
     "12 月 21 日的闪烁问题用“同机位录屏 + 逐帧亮度统计”来对比：修复前后在同一机位、同一块背景板、同一个取景框下录屏，用 `ffmpeg signalstats` 算每一帧的平均亮度，比较标准差、峰峰值、每秒 5 次以上的快速抖动和周期成分；竖立贴图用奔跑录屏和运行时读数核对。",
@@ -7266,5 +7443,5 @@
     "**手机扬声器试听**。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。",
     "**光环和拖尾修复的真机复核**。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。"
   ],
-  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-22。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
+  "footer": "首次生成于 2026-12-16，最近更新于 2026-12-23。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。"
 }
