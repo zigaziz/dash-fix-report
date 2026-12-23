@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1293），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1295），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -375,6 +375,58 @@
               "src": "media/2026-12-24/class-skills/stealth-step-full.mp4",
               "poster": "media/2026-12-24/class-skills/stealth-step-full-poster.jpg",
               "caption": "**Stealth Step**：依次是主镜头和侧面（Stealth Assassin）、侧面（Hound Tamer）、落地后马上冲刺。每段先放原速，再放 0.25 倍慢放（角上有标注）。最后一段里红黑色的斩击是冲刺命中的效果，不属于这个技能",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "skill-twin-judgement",
+          "short": "Twin Judgement",
+          "title": "Twin Judgement：金紫横斩接一记重劈",
+          "tags": [
+            "已保存 · 版本 1295",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Ruler's Vessel 的双重打击没有专门的特效，看不出打了两下。"
+          ],
+          "fix": [
+            "冲到怪身前时，一道金紫横斩扫过怪身，紧接着一记重劈从右上斜劈下来，约 0.45 秒结束。",
+            "怪要挨满两下才倒时（例如 Loot Goblin），两刀之间多四道交叉追斩，重劈后地面裂开最长 15 格的金色裂缝，全程约 1.4 秒。",
+            "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里用真实冲刺触发：一击打倒的怪出短版，要挨两下的 Loot Goblin 出完整版，多四道追斩和一条金色地裂。",
+            "裂缝和光圈都贴着路面。Boss 体型的怪用读数确认也贴地，画面里被脚挡住，看不到。",
+            "dash 里连打三只和连打八只，都没有超过 26 毫秒的帧。",
+            "录屏按每秒 10 帧看过：完整版在重劈那一刻地面裂开，裂缝约 0.6 秒后淡掉，没有残留。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "完整版自己放一次，帧数少 8.2%（57.0 降到 52.3；上一版代码测得 7.3%），**超过原目标 5%**；短版少 3.7%。权衡后保留完整画面。",
+            "自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 27.3 毫秒。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "测试场景里，刚进场后的第一轮有 1 帧 37.1 毫秒，原因没有查明；dash 里换职业后的第一次没有单独测。",
+            "完整版侧面那条录像里有超过 60 毫秒的帧，原因还没有查明。",
+            "和 Lance Charge、Wings of Light 同时生效的画面没有测，移动平台也没有测。",
+            "两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。",
+            "没有用真手机测过。",
+            "重劈的刀光和武器原有的金色翅膀重叠，不太显眼。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/twin-judgement.mp4",
+              "poster": "media/2026-12-24/class-skills/twin-judgement-poster.jpg",
+              "caption": "**Twin Judgement**（Ruler's Vessel）：先是短版的主镜头和侧面，再是完整版（打 Loot Goblin）的主镜头和侧面。每段先放原速，再放 0.25 倍慢放（角上有标注）。画面里的金色翅膀是武器原有的效果",
               "wide": true,
               "audible": true
             }
