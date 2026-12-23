@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1303），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1305），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -642,7 +642,7 @@
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
             "帧数影响明显超过原目标，配置较低的电脑上可能感觉得到。",
             "测试场景里第一次双人互看时，有东西出现在离人和怪约 44 格的地方，只出现一次，原因没有查明。",
-            "和 Rampage 的击杀加速同时出现过，没有报错；当时 Rampage 还是旧特效，和新特效一起的画面还没有看过。",
+            "版本 1303 时，和击杀加速同时出现只测过旧特效；版本 1305 换成新特效后重新看过，没有叠成一团，见 2026-12-24 的“Rampage 和 Momentum”。",
             "飞得最快的一瞬间，红光和人物腿上有细横纹，侧面和主镜头里都有，主镜头里约 0.07 秒。像是高速移动的拖影，原因没有查明。",
             "主镜头里飞向最后一只怪时，右上方会闪过一道很宽的白带，约 0.07 秒，来源没有查明。",
             "没有测：遇到 Boss 试炼或战利品爆炸时的暂停、飞斩中死亡或换职业。",
@@ -655,6 +655,68 @@
               "src": "media/2026-12-24/class-skills/crimson-harvest.mp4",
               "poster": "media/2026-12-24/class-skills/crimson-harvest-poster.jpg",
               "caption": "**Crimson Harvest**（Blood Knight）：依次是主镜头连斩 5 只、侧面近景、侧面全程，以及中途遇到要打两下的怪。每段先放原速，再放 0.25 倍慢放（角上有标注）。侧面的画面在飞斩时会晃动",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "skill-rampage",
+          "short": "Rampage 和 Momentum",
+          "title": "Rampage 和 Momentum：打倒怪后的加速有了新特效",
+          "tags": [
+            "已保存 · 版本 1305",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Berserker 的 Rampage 和 Blood Knight 的 Momentum 加速时只有一圈旧光环。"
+          ],
+          "fix": [
+            "**Rampage**：打倒怪后加速的 2 秒里，肩拳发出橙红热光，弧光从身体两侧向后张开，脚下踏出火花，约每 0.67 秒有一对金色冲击环掠过。连续打倒怪时一直延续，不从头播。",
+            "**Momentum**：同一套特效，换成红色；Blood Knight 加速时也换成同一个跑姿。",
+            "和 Lance Charge 同时生效时只显示 Rampage，它结束后风痕直接接回。旧光环已移除。",
+            "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里真实冲刺打倒怪触发，两个职业都测过，加速约 2 秒，和素材对照一致。冲刺结束到起步之间特效不断，没有闪灭；连打两只怪，加速延续、不叠层。",
+            "和 Lance Charge 的交接两种顺序都测过：Rampage 结束后接上 Lance Charge；Lance Charge 途中打倒怪，换成 Rampage。装前装后的 Lance Charge 录像对比一样。",
+            "和 Crimson Harvest 同时出现时，刀轮和血雾盖住大半，红光没有叠成一团。",
+            "dash 里加速时没有超过 26 毫秒的帧；连打两只的那条录像有一帧 28 毫秒，在 Rampage 结束以后。",
+            "录屏按每秒 10 帧看过：两个职业的特效都从打倒怪那一下亮到加速结束，结束后很快收掉，没有残留。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "自己放，帧数少 11.9%（58.0 降到 51.1），**明显超过原目标 5%**，最慢一帧 22 毫秒。特效在整段加速期间一直亮着，所以影响也持续整段加速。权衡后保留完整画面。",
+            "自己放，同时有 3 个别人放：最慢一帧约 32 毫秒，没有超过 33 毫秒，但很接近。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "帧数影响明显超过原目标，而且会持续整段加速，配置较低的电脑上可能感觉得到。",
+            "弧光张开的角度和肩拳的亮度有意比素材大，因为从背后看，原样几乎看不见。",
+            "测试场景里，台阶上双手武器偶尔会低于台阶面约 0.2 格；dash 里的台阶、窄路和移动平台没有测。",
+            "没有测：红色版和关卡里的红色危险提示放在一起是否容易混淆。",
+            "两名玩家互看还没有测。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/rampage.mp4",
+              "poster": "media/2026-12-24/class-skills/rampage-poster.jpg",
+              "caption": "**Rampage · Berserker**：先是主镜头和侧面近景，每段先放原速，再放 0.25 倍慢放（角上有标注）；然后是连打两只怪、加速延续；最后是 Lance Charge 途中打倒怪，换成 Rampage。主镜头那段结束时能看到它接回 Lance Charge",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/momentum.mp4",
+              "poster": "media/2026-12-24/class-skills/momentum-poster.jpg",
+              "caption": "**Momentum · Blood Knight**：主镜头、侧面近景，以及和 Crimson Harvest 同时出现，每段先放原速，再放 0.25 倍慢放（角上有标注）",
               "wide": true,
               "audible": true
             }
@@ -704,7 +766,7 @@
             "**Ricochet Arrow 的最终外观在版本 1132 保存，Ruler's Vessel 的枪上金光在版本 1137 保存，都未发布**。",
             "没有在手机真机上测过。Ricochet Arrow 在 dash 里没有测两名玩家互看，也没有测低帧率。",
             "Lance Charge 的盾牌边缘在动作中仍会碰到头部，要完全避开得改左臂动作。",
-            "Berserker 的 Lance Charge 与 Rampage 同时生效的画面没有测；Rampage 和 Blood Knight 的 Momentum 仍是旧光环。",
+            "Rampage 和 Blood Knight 的 Momentum 当时仍是旧光环，Berserker 的 Lance Charge 与 Rampage 同时生效的画面当时也没有测；都已在版本 1305 补上，见 2026-12-24 的“Rampage 和 Momentum”。",
             "Twin Bolt 的特效在有人第一次选用该职业时才下发，下发完成前触发只有动作。"
           ],
           "media": [
@@ -832,7 +894,7 @@
             "**已保存为 dash 版本 1115，未发布**。",
             "**没有测出内存下降**：两次试玩之间读数会波动，只能确认对象变少。",
             "除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。",
-            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 仍用旧光环。",
+            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 当时仍用旧光环，已在版本 1305 换成新特效，见 2026-12-24 的“Rampage 和 Momentum”。",
             "没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。"
           ]
         },
