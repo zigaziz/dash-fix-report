@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
-		<li><b>88</b><span>项修复与更新</span></li>
+		<li><b>89</b><span>项修复与更新</span></li>
 		<li><b>156</b><span>张截图与参考图</span></li>
-		<li><b>119</b><span>段验证录屏</span></li>
+		<li><b>120</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">4 项</span></summary>
-	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>03</span>Feeding Frenzy</a></li><li><a href="#loot-trail-fade"><span>04</span>拾取拖尾不再挡镜头</a></li></ol>
+	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">5 项</span></summary>
+	<ol><li><a href="#fx-texture-memory"><span>01</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>02</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>03</span>Feeding Frenzy</a></li><li><a href="#loot-trail-fade"><span>04</span>拾取拖尾不再挡镜头</a></li><li><a href="#skill-leap-smash-landing"><span>05</span>Leap Smash 落地特效</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">27 项</span></summary>
@@ -144,8 +144,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头<span class="cnt">4 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头。</p>
+		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效<span class="cnt">5 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1289），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效。</p>
 
 	</header>
 <section class="fix" id="fx-texture-memory">
@@ -232,6 +232,27 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<figcaption><span class="kind">录屏</span><strong>改前和改后</strong>，都是 Starfall Archer 冲刺的主镜头。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/loot-trail-fade.mp4" download>下载 MP4(1.8 MB)</a></figcaption>
 </figure></div>
 </section>
+<section class="fix" id="skill-leap-smash-landing">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>Leap Smash：另外四个职业的二段跳也有落地特效</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1289</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>Ricochet Ranger、Saint、Blood Knight 和 Shadow Sovereign 的二段跳没有新的落地特效，只有 Hammer Fighter 有。</p></div>
+		<div><h4>改动</h4><p>二段跳起跳处留下一圈很淡的气浪；双脚落地的同一刻，脚下出现冲击环、尘土、碎石和发光地裂，约 0.8 秒后消失。</p><p>从最高点落下不到 5 格时，只有一小圈环和薄尘；普通单跳、空中冲刺后落地都不出现。</p><p>这四个职业没有锤子，所以没有锤子轨迹和锤头光；二段跳动作不变，Hammer Fighter 不变。</p><p>自己落地时使用素材的完整大小和亮度；别人落地，以及低画质下，用缩小、变淡的版本。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>dash 里四个职业都真实二段跳触发：落地那一刻脚下展开冲击环、尘土、碎石和裂纹，约 0.8 秒消失。只跳一次不出现。</li><li>dash 里地面的环贴着路面；落点靠近平台边缘时，环会缩小，不会伸出去悬空。播放时没有超过 26 毫秒的帧。</li><li>录屏按每秒 10 帧看过：六段里特效都在双脚着地时出现，约 0.8 秒消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 2.3%，在 5% 的目标内，最慢一帧 22 毫秒。</li><li>测试场景里，落地特效和双脚着地在同一帧；坡面、台阶和高处落下都贴着地面。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>站在升降平台、陡坡和水面上的落地没有测；普通斜坡和台阶只在测试场景里看过。</li><li>同时有别人落地时的帧时间没有测。</li><li>两名玩家互看还没有测。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/leap-smash-landing-poster.jpg" src="media/2026-12-24/class-skills/leap-smash-landing.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Leap Smash 落地特效</strong>：依次是主镜头（Saint）、高角度（Blood Knight），以及 Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign 的侧面。每段先放原速，再放落地那一刻的 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/leap-smash-landing.mp4" download>下载 MP4(2.7 MB)</a></figcaption>
+</figure></div>
+</section>
 </section>
 <section class="day-group" id="day-2026-12-23">
 	<header class="note day-header">
@@ -302,7 +323,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	</div>
 	<h4>如何验证</h4>
 	<ul class="checks"><li>12 个脚本都能编译；逐个触发 7 个职业技能和 10 个 Boss 技能，新特效都出现，旧特效 0 个，没有报错。</li><li>模拟特效没下发就触发：抽测的 7 个技能和 10 个 Boss 都只有动作，新旧特效都是 0。</li><li>蓝毒巨蛇连续出招 4 次，两种攻击照常轮流（当天晚些时候 Boss 攻击另有调整，会单独记录）。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已保存为 dash 版本 1115，未发布</strong>。</li><li><strong>没有测出内存下降</strong>：两次试玩之间读数会波动，只能确认对象变少。</li><li>除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。</li><li>四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳还没有新特效。Rampage 和 Momentum 仍用旧光环。</li><li>没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已保存为 dash 版本 1115，未发布</strong>。</li><li><strong>没有测出内存下降</strong>：两次试玩之间读数会波动，只能确认对象变少。</li><li>除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。</li><li>四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 仍用旧光环。</li><li>没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。</li></ul>
 	<div class="tablewrap"><table><caption>大厅客户端读数</caption><thead><tr><th scope="col">读数</th><th scope="col">改动前</th><th scope="col">改动后</th></tr></thead><tbody><tr><td>对象总数</td><td>182202</td><td>154327（少 27875）</td></tr><tr><td>动作文件里的对象</td><td>78472</td><td>51383</td></tr><tr><td>Boss 特效模型里的对象</td><td>2091</td><td>1282</td></tr><tr><td>内存中位数</td><td>5977 MB</td><td>6170 MB</td></tr></tbody></table></div>
 
 </section>

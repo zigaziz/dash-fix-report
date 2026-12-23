@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1288），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1289），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -223,6 +223,56 @@
               "audible": true
             }
           ]
+        },
+        {
+          "id": "skill-leap-smash-landing",
+          "short": "Leap Smash 落地特效",
+          "title": "Leap Smash：另外四个职业的二段跳也有落地特效",
+          "tags": [
+            "已保存 · 版本 1289",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Ricochet Ranger、Saint、Blood Knight 和 Shadow Sovereign 的二段跳没有新的落地特效，只有 Hammer Fighter 有。"
+          ],
+          "fix": [
+            "二段跳起跳处留下一圈很淡的气浪；双脚落地的同一刻，脚下出现冲击环、尘土、碎石和发光地裂，约 0.8 秒后消失。",
+            "从最高点落下不到 5 格时，只有一小圈环和薄尘；普通单跳、空中冲刺后落地都不出现。",
+            "这四个职业没有锤子，所以没有锤子轨迹和锤头光；二段跳动作不变，Hammer Fighter 不变。",
+            "自己落地时使用素材的完整大小和亮度；别人落地，以及低画质下，用缩小、变淡的版本。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里四个职业都真实二段跳触发：落地那一刻脚下展开冲击环、尘土、碎石和裂纹，约 0.8 秒消失。只跳一次不出现。",
+            "dash 里地面的环贴着路面；落点靠近平台边缘时，环会缩小，不会伸出去悬空。播放时没有超过 26 毫秒的帧。",
+            "录屏按每秒 10 帧看过：六段里特效都在双脚着地时出现，约 0.8 秒消失，没有残留。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "自己放一次，帧数少 2.3%，在 5% 的目标内，最慢一帧 22 毫秒。",
+            "测试场景里，落地特效和双脚着地在同一帧；坡面、台阶和高处落下都贴着地面。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "站在升降平台、陡坡和水面上的落地没有测；普通斜坡和台阶只在测试场景里看过。",
+            "同时有别人落地时的帧时间没有测。",
+            "两名玩家互看还没有测。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/leap-smash-landing.mp4",
+              "poster": "media/2026-12-24/class-skills/leap-smash-landing-poster.jpg",
+              "caption": "**Leap Smash 落地特效**：依次是主镜头（Saint）、高角度（Blood Knight），以及 Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign 的侧面。每段先放原速，再放落地那一刻的 0.25 倍慢放（角上有标注）",
+              "wide": true,
+              "audible": true
+            }
+          ]
         }
       ]
     },
@@ -396,7 +446,7 @@
             "**已保存为 dash 版本 1115，未发布**。",
             "**没有测出内存下降**：两次试玩之间读数会波动，只能确认对象变少。",
             "除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。",
-            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳还没有新特效。Rampage 和 Momentum 仍用旧光环。",
+            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 仍用旧光环。",
             "没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。"
           ]
         },
