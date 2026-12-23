@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1298），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1299），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -491,6 +491,58 @@
               "src": "media/2026-12-24/class-skills/super-charge.mp4",
               "poster": "media/2026-12-24/class-skills/super-charge-poster.jpg",
               "caption": "**Super Charge**：依次是蓄力近景（走动取消，再重新蓄）、蓄满放出 8 只的主镜头和收尾侧面、没蓄满放出 4 只。每段先放原速，再放 0.25 倍慢放（角上有标注）",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "skill-unstoppable-lighter",
+          "short": "Unstoppable 省开销",
+          "title": "Unstoppable：画法更省，自己放时恢复完整效果",
+          "tags": [
+            "已保存 · 版本 1299",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Unstoppable 的特效较费性能：在测试场景里对比开关特效层，原来的版本让帧数少 9.7%。为了不挡视线，自己放时也比素材暗。"
+          ],
+          "fix": [
+            "Iron Wall Tanker 加速时的四道弧光和盾沿改成段数更少的弯线，弧线更平滑，颜色、大小、形状和持续时间不变。",
+            "自己放时恢复素材的完整亮度、细线、光斑和碎光。",
+            "别人放的，以及低画质下，用减量版。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里第 5 次冲刺真实触发，加速约 2 秒：身前红紫两色的盾光、向后的弧光和碎光都在，和素材对照一致。加速结束后特效消失，停下再跑没有残留。",
+            "盾光在真实塔盾的前面，没有穿插。",
+            "dash 里的五段录像都没有超过 26 毫秒的帧。",
+            "录屏逐帧看过触发后的一段：盾光和弧光跟着人物走，跑出去后一直都在。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "最终版自己放一次，帧数少 6.5%，**超过原目标 5%**，最慢一帧 20 毫秒。对比的是完全不运行特效，和上面 9.7% 的测法不同，不能直接相减。权衡后按这个结果采用。",
+            "和合并线段之前的版本逐像素比了 10 个时刻：除第一次加载那一格外，主镜头里看得出变化的像素最多 0.006%，侧面近景最多 0.098%。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "最终版没有测过同时有 3 个别人放的情况。",
+            "只计算、不画的对照组里出现过一帧 34 毫秒。",
+            "没有测：加速中死亡或换职业。",
+            "两名玩家互看还没有测。",
+            "没有用真手机测过。",
+            "冲刺结束到开始跑之间，人物停住的那一刻，特效会淡掉约 0.1 秒，一开始跑就重新亮起。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/unstoppable.mp4",
+              "poster": "media/2026-12-24/class-skills/unstoppable-poster.jpg",
+              "caption": "**Unstoppable**（Iron Wall Tanker）：主镜头里第 5 次冲刺触发，加速跑到结束；然后是侧面近景；最后是加速结束后停下再跑，没有残留。前两段先放原速，再放触发那一刻的 0.25 倍慢放（角上有标注）。侧面里人跑得快，很快就出画面，加速全程请看主镜头",
               "wide": true,
               "audible": true
             }
