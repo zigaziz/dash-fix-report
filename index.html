@@ -182,12 +182,12 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<div><h4>改动</h4><p>冲刺打中怪、继续冲向下一只时，手边闪出光弓，六支带蓝色光尾的金箭升空，落在接下来真正要打的那只怪脚下。</p><p>人穿过怪的那一刻箭落地，升起金柱和一圈涟漪；两只怪之间有一道星光相连。没有第二只怪时什么都不画。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>dash 里真实点击冲刺触发，录了四种情况：两只怪相距 40、14、95 格，以及第二只要打两下的怪。箭落在下一只怪脚下，和打中是同一刻。</li><li>dash 里换成 Starfall Archer 后的第一次冲刺，最长一帧 21 毫秒；其余几次 20–22 毫秒。</li><li>录屏按每秒 10 帧看过：光弓、箭雨、金柱和涟漪依次出现，约 1 秒内消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 4.5%（56.9 降到 54.4），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>测试场景里，进场后的第一轮有 2 帧超过 33 毫秒，最慢 48.7 毫秒，原因没有查明；dash 里换职业后的第一次冲刺没有出现。</li><li>素材里搭箭、拉弓约 0.4 秒的蓄力没有放，因为冲刺已经开始。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。对方画面里箭晚约 0.35 秒出现。</li><li>没有用真手机测过。</li><li>dash 里没有测：连锁途中怪被别人打死、两名玩家互看、手机上的箭雨，以及箭雨会不会挡住危险提示。</li><li>主镜头里，命中的一瞬间有一道宽白光从镜头前斜过，约 0.1 秒。这是怪倒下时拾取物飞向玩家的拖尾，游戏里原来就有，不属于这个特效；让它靠近镜头时淡出的改动正在做，还没有装进游戏。</li></ul>
+	<ul class="checks"><li>dash 里真实点击冲刺触发，录了四种情况：两只怪相距 40、14、95 格，以及第二只要打两下的怪。箭落在下一只怪脚下，和打中是同一刻。</li><li>dash 里换成 Starfall Archer 后的第一次冲刺，最长一帧 21 毫秒；其余几次 20–22 毫秒。</li><li>录屏按每秒 10 帧看过：光弓、箭雨、金柱和涟漪依次出现，约 1 秒内消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 4.5%（56.9 降到 54.4），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li><li>主镜头录像是版本 1288 重录的：命中瞬间从镜头前斜过的宽白光已经没有了，见“拾取拖尾不再挡镜头”。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>测试场景里，进场后的第一轮有 2 帧超过 33 毫秒，最慢 48.7 毫秒，原因没有查明；dash 里换职业后的第一次冲刺没有出现。</li><li>素材里搭箭、拉弓约 0.4 秒的蓄力没有放，因为冲刺已经开始。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。对方画面里箭晚约 0.35 秒出现。</li><li>没有用真手机测过。</li><li>dash 里没有测：连锁途中怪被别人打死、两名玩家互看、手机上的箭雨，以及箭雨会不会挡住危险提示。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/starfall-volley-poster.jpg" src="media/2026-12-24/class-skills/starfall-volley.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Starfall Volley</strong>：五段依次是主镜头，侧面相距 40、14、95 格，以及第二只要打两下的怪。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/starfall-volley.mp4" download>下载 MP4(3.6 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>Starfall Volley</strong>：五段依次是主镜头，侧面相距 40、14、95 格，以及第二只要打两下的怪。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/starfall-volley.mp4" download>下载 MP4(3.7 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="skill-feeding-frenzy">
