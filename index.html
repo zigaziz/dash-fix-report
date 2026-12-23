@@ -94,7 +94,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ul class="stats">
 		<li><b>8</b><span>天记录</span></li>
 		<li><b>83</b><span>项修复与更新</span></li>
-		<li><b>150</b><span>张截图与参考图</span></li>
+		<li><b>154</b><span>张截图与参考图</span></li>
 		<li><b>114</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -141,7 +141,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <section class="day-group" id="day-2026-12-23">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除；音效替换定稿；盾牌、背包和冰冠调整；反击后落在安全距离；召唤台动画、Red Gate 变亮、试玩不影响线上；Boss 对峙更新（蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士）；关卡、镜头、特效修复与检查（第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查）<span class="cnt">26 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1261），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致；反击 Boss 后会跳回安全距离并重新锁定；召唤台有了动画，Red Gate 和无尽模式不再过暗，Studio 试玩不再影响线上排行榜。 Boss 对峙正在逐个更新，每个 Boss 统一用咆哮开场、只保留一种攻击，已附录屏：蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士。另有单项更新：第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查。</p>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1271），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致；反击 Boss 后会跳回安全距离并重新锁定；召唤台有了动画，Red Gate 和无尽模式不再过暗，Studio 试玩不再影响线上排行榜。 Boss 对峙正在逐个更新，每个 Boss 统一用咆哮开场、只保留一种攻击，已附录屏：蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士。另有单项更新：第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查。</p>
 
 	</header>
 <section class="fix" id="class-skill-fx-1223">
@@ -811,21 +811,37 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">26</span>
 		<div>
-			<h3>11 个 Boss：低画质和手机屏幕检查</h3>
-			<p class="tags"><span class="tag">已检查 · 版本 1261</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">体验改进</span></p>
+			<h3>11 个 Boss：低画质和手机屏幕检查，手机对峙界面修正</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1271</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
 		<div><h4>检查什么</h4><p>Boss 对峙换了新特效和新镜头，需要确认低画质下特效是否完整，手机屏幕上是否看得清、按得到。</p></div>
-		<div><h4>结论和处理</h4><p>33 场真实对峙（高画质、低画质、手机模拟各 11 场）都正常走完，没有特效报错或残留，命中画面都看得懂。</p><p>没有发现低画质才有的问题：11 个 Boss 在低画质下都走完整画法，没有一个换成简化版。</p><p>找到 4 条小问题。<strong>正在修</strong>：手机上判定条写的是 Click，触屏应写 Tap；手机上 Boss 命中后，按钮马上回来，会挡住玩家。</p><p><strong>保留现状</strong>：霜熊身后冷雾有一条淡淡的竖直边；雷魔王的判定条会压住玩家脚部。原因见已知限制。</p></div>
+		<div><h4>结论和处理</h4><p>33 场真实对峙（高画质、低画质、手机模拟各 11 场）都正常走完，没有特效报错或残留，命中画面都看得懂。</p><p>没有发现低画质才有的问题：11 个 Boss 在低画质下都走完整画法，没有一个换成简化版。</p><p><strong>已修好</strong>：手机上判定条写的是 Click，现在写 Tap；电脑上仍写 Click（版本 1271）。</p><p><strong>改善了一部分</strong>：手机上从对峙开始到 Boss 打中，DASH、跳跃、锁定和摇杆都不出现，玩家能操作的那一刻马上回来；反击时落地就回来（版本 1271）。打中之后按钮仍会挡住玩家，见已知限制。</p><p><strong>保留现状</strong>：霜熊身后冷雾有一条淡淡的竖直边；雷魔王的判定条会压住玩家脚部。原因见已知限制。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>每场都由真实冲刺打死最后一只小怪触发，不按判定，等 Boss 打中；没有播放假特效。</li><li>低画质：Studio 画质调到 1 级，并强制游戏自己的低档；高画质为 21 级。</li><li>手机是<strong>电脑上的模拟，不是真机</strong>：Studio 模拟 iPhone 17 Pro 横屏，触屏输入，界面全部保留。</li><li>手机模拟里，判定条完整可见，没有被特效或其他界面盖住；玩家全部完整在画面内，Boss 有 10 个完整，萨满王约 93%（法杖顶端出画，电脑上也一样）。</li><li>判定条出现的第一帧，模糊和景深都已经消失，33 场都是这样。</li><li>帧时间中位数都在 16–17 毫秒，被 60 帧上限封顶。超过 33 毫秒的情况，高画质、低画质、手机模拟各 3 处，最慢 36.9 毫秒，都在咆哮时。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash 的版本 1261 上做的检查，检查本身没有改动游戏；这个版本尚未发布。</li><li>没有用真手机测过。这台电脑比低端手机强得多，帧时间只能说明低画质没有变慢，<strong>不能证明低端手机跑得动</strong>，内存也一样。</li><li>正在修的两条还没有装进游戏，修好并测过后再更新这一条。</li><li>霜熊身后的冷雾在命中前后约半秒有一条较淡的竖直边，高低画质都有；去掉它要改动素材原来的样子，所以保留。</li><li>雷魔王的判定条会压住玩家脚部，约占人物高度的 25%（电脑）到 29%（手机）；人和 Boss 的上身都清楚，所以保留。</li><li>每个 Boss 每种条件只测一场，镜头角度每场会有不同；反击成功、无尽和多人没有测。</li></ul>
+	<ul class="checks"><li>每场都由真实冲刺打死最后一只小怪触发，不按判定，等 Boss 打中；没有播放假特效。</li><li>低画质：Studio 画质调到 1 级，并强制游戏自己的低档；高画质为 21 级。</li><li>手机是<strong>电脑上的模拟，不是真机</strong>：Studio 模拟 iPhone 17 Pro 横屏，触屏输入，界面全部保留。</li><li>手机模拟里，判定条完整可见，没有被特效或其他界面盖住；玩家全部完整在画面内，Boss 有 10 个完整，萨满王约 93%（法杖顶端出画，电脑上也一样）。</li><li>判定条出现的第一帧，模糊和景深都已经消失，33 场都是这样。</li><li>帧时间中位数都在 16–17 毫秒，被 60 帧上限封顶。超过 33 毫秒的情况，高画质、低画质、手机模拟各 3 处，最慢 36.9 毫秒，都在咆哮时。</li><li>手机对峙界面（版本 1271）：在 iPhone 17 Pro 横屏模拟里打第 9 关蜘蛛，没按和反击各一轮，按钮都按时消失、按时回来；电脑上另测一轮，没有变化；回到大厅后没有多出 DASH 按钮。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。检查是在版本 1261 上做的，手机界面的修正在版本 1271。</li><li>没有用真手机测过。这台电脑比低端手机强得多，帧时间只能说明低画质没有变慢，<strong>不能证明低端手机跑得动</strong>，内存也一样。</li><li>Boss 打中后镜头还停约 1.2 秒，但玩家这时已经能动，所以按钮必须回来。这段时间 DASH 最多盖住玩家 44%，加上命中特效，玩家仍然很难看清。让按钮变淡的改动已写好，还没有装进游戏。</li><li>霜熊身后的冷雾在命中前后约半秒有一条较淡的竖直边，高低画质都有；去掉它要改动素材原来的样子，所以保留。</li><li>雷魔王的判定条会压住玩家脚部，约占人物高度的 25%（电脑）到 29%（手机）；人和 Boss 的上身都清楚，所以保留。</li><li>每个 Boss 每种条件只测一场，镜头角度每场会有不同；反击成功、无尽和多人没有测。</li><li>手机对峙界面的修正只在第 9 关蜘蛛上测过，其他 Boss 用的是同一套界面，没有逐个测。</li></ul>
 	<div class="tablewrap"><table><caption>帧时间（毫秒，中位数 / 最慢一帧；在同一台电脑上测）</caption><thead><tr><th scope="col">关卡和 Boss</th><th scope="col">咆哮 高画质</th><th scope="col">咆哮 低画质</th><th scope="col">攻击 高画质</th><th scope="col">攻击 低画质</th></tr></thead><tbody><tr><td>3 哥布林酋长</td><td>16.7 / 34.7</td><td>16.6 / 35.3</td><td>16.6 / 17.9</td><td>16.5 / 18.0</td></tr><tr><td>6 蓝毒巨蛇</td><td>16.6 / 33.8</td><td>16.7 / 32.6</td><td>16.7 / 18.9</td><td>16.7 / 18.1</td></tr><tr><td>9 巨型蜘蛛</td><td>16.7 / 29.4</td><td>16.6 / 30.4</td><td>16.6 / 18.6</td><td>16.7 / 18.2</td></tr><tr><td>12 狼人头领</td><td>16.6 / 34.8</td><td>16.7 / 35.9</td><td>16.4 / 27.8</td><td>16.5 / 26.5</td></tr><tr><td>15 猩红骑士</td><td>16.6 / 27.2</td><td>16.6 / 30.0</td><td>16.8 / 21.8</td><td>16.6 / 18.9</td></tr><tr><td>18 霜熊</td><td>16.6 / 28.3</td><td>16.6 / 26.9</td><td>16.7 / 18.4</td><td>16.7 / 18.2</td></tr><tr><td>21 霜精灵</td><td>16.6 / 31.6</td><td>16.6 / 28.8</td><td>16.7 / 18.0</td><td>16.6 / 17.9</td></tr><tr><td>24 守门者</td><td>16.6 / 30.4</td><td>16.5 / 28.6</td><td>16.5 / 27.3</td><td>16.5 / 24.6</td></tr><tr><td>27 雷魔王</td><td>16.7 / 27.6</td><td>16.6 / 29.2</td><td>16.3 / 27.8</td><td>16.2 / 25.3</td></tr><tr><td>30 萨满王</td><td>16.7 / 31.0</td><td>16.7 / 29.8</td><td>16.5 / 18.1</td><td>16.5 / 17.6</td></tr><tr><td>33 蚁王</td><td>16.5 / 30.7</td><td>16.7 / 33.7</td><td>16.6 / 17.8</td><td>16.3 / 17.8</td></tr></tbody></table></div>
-	<h4>检查总图</h4><div class="gallery"><figure class="shot wide">
-	<a href="media/2026-12-23/boss/boss-lowend-check.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/boss-lowend-check.jpg" alt="每行一个 Boss，从左到右：高画质命中、低画质命中、低画质判定条、**手机模拟**判定条、**手机模拟**命中。最右一列能看到按钮挡住玩家的问题，正在修。"></a>
-	<figcaption><span class="kind">手机模拟</span>每行一个 Boss，从左到右：高画质命中、低画质命中、低画质判定条、<strong>手机模拟</strong>判定条、<strong>手机模拟</strong>命中。最右一列能看到按钮挡住玩家的问题，正在修。</figcaption>
+	<h4>检查总图和手机截图</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-23/boss/boss-lowend-check.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/boss-lowend-check.jpg" alt="每行一个 Boss，从左到右：高画质命中、低画质命中、低画质判定条、**手机模拟**判定条、**手机模拟**命中。版本 1261，手机界面修正之前。"></a>
+	<figcaption><span class="kind">手机模拟</span>每行一个 Boss，从左到右：高画质命中、低画质命中、低画质判定条、<strong>手机模拟</strong>判定条、<strong>手机模拟</strong>命中。版本 1261，手机界面修正之前。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-23/boss/phone-bar-tap.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/phone-bar-tap.jpg" alt="手机模拟：判定条写 Tap，画面上没有按钮"></a>
+	<figcaption><span class="kind">修复后</span>手机模拟：判定条写 Tap，画面上没有按钮</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-23/boss/phone-attack-buttons-away.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/phone-attack-buttons-away.jpg" alt="手机模拟：Boss 出手时，DASH、跳跃、锁定和摇杆都不出现"></a>
+	<figcaption><span class="kind">修复后</span>手机模拟：Boss 出手时，DASH、跳跃、锁定和摇杆都不出现</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-23/boss/phone-counter-landed.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/phone-counter-landed.jpg" alt="手机模拟：反击落地后，按钮马上回来"></a>
+	<figcaption><span class="kind">修复后</span>手机模拟：反击落地后，按钮马上回来</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-23/boss/phone-after-hit.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/phone-after-hit.jpg" alt="手机模拟：Boss 打中后按钮回来，仍会挡住玩家（已知限制）"></a>
+	<figcaption><span class="kind">手机模拟</span>手机模拟：Boss 打中后按钮回来，仍会挡住玩家（已知限制）</figcaption>
 </figure></div>
 </section>
 </section>
