@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>8</b><span>天记录</span></li>
-		<li><b>61</b><span>项修复与更新</span></li>
+		<li><b>62</b><span>项修复与更新</span></li>
 		<li><b>118</b><span>张截图与参考图</span></li>
-		<li><b>100</b><span>段验证录屏</span></li>
+		<li><b>101</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">4 项</span></summary>
-	<ol><li><a href="#class-skill-fx-1223"><span>01</span>四个职业技能的新特效</a></li><li><a href="#skills-new-fx-only"><span>02</span>技能只保留新版特效</a></li><li><a href="#sfx-final-choices"><span>03</span>音效替换定稿</a></li><li><a href="#class-accessory-fit"><span>04</span>盾牌、背包和冰冠</a></li></ol>
+	<summary><a href="#day-2026-12-23">2026-12-23</a><span class="cnt">5 项</span></summary>
+	<ol><li><a href="#class-skill-fx-1223"><span>01</span>四个职业技能的新特效</a></li><li><a href="#skills-new-fx-only"><span>02</span>技能只保留新版特效</a></li><li><a href="#sfx-final-choices"><span>03</span>音效替换定稿</a></li><li><a href="#class-accessory-fit"><span>04</span>盾牌、背包和冰冠</a></li><li><a href="#counter-safe-landing"><span>05</span>反击后的安全落点</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-22">2026-12-22</a><span class="cnt">3 项</span></summary>
@@ -140,8 +140,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-23">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除；音效替换定稿；盾牌、背包和冰冠调整<span class="cnt">4 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致。</p>
+		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除；音效替换定稿；盾牌、背包和冰冠调整；反击后落在安全距离<span class="cnt">5 项</span></h2>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致；反击 Boss 后会跳回安全距离并重新锁定。</p>
 
 	</header>
 <section class="fix" id="class-skill-fx-1223">
@@ -267,6 +267,27 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot wide">
 	<a href="media/2026-12-23/accessories/crown-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/accessories/crown-before-after.jpg" alt="冰冠：上排是放大之前，下排是现在的 1.3 倍。上排厚头发的 3 张用重新摆放的同款头发拍摄"></a>
 	<figcaption><span class="kind">前后对比</span>冰冠：上排是放大之前，下排是现在的 1.3 倍。上排厚头发的 3 张用重新摆放的同款头发拍摄</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="counter-safe-landing">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>反击 Boss 后会跳回安全距离，落地前就能重新锁定</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1178</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">镜头</span><span class="tag">体验改进</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>反击命中后，玩家停在 Boss 脚边或两腿之间，镜头被 Boss 的腿挡住，看不清局面，也不方便接下一次冲刺。</p></div>
+		<div><h4>改动</h4><p>反击命中且 Boss 还活着时，玩家向后跳回一段距离（约 0.3–0.5 秒），落地时面向 Boss，镜头转到玩家身后，白色锁定高亮在落地前就亮起。</p><p>落点按 Boss 的身高计算，只选同一房间里平整、没有障碍、与 Boss 之间没有墙的位置；找不到合格的位置时，沿用原来的结束方式。</p><p>跳回途中按移动键，会立刻交还控制。锁定亮起后、镜头交还前点击冲刺，会被记住并在交还时立刻执行；以前这次点击会丢失。</p><p>对峙镜头改为全程使用同一个视角，Boss 在画面里更大。</p><p>伤害、护盾、判定和奖励没有改，也没有加无敌时间。涉及 <code>MonsterService</code>、<code>BossStandoffController</code>、<code>DashController</code>、<code>CinematicCamera</code>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>11 个 Boss 都实际反击一次，并打了第二次冲刺、到达 Boss。</li><li>跳回途中按移动键，当帧交还控制。</li><li>狼人：锁定亮起后 0.06、0.18、0.29 秒点击，都在反击开始后 0.73 秒内冲出；点击后改变移动方向则取消。</li><li>反击失手或不操作：和以前一样扣 1 面护盾（3→2）。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>落点在版本 1175 保存，点击不丢失在版本 1178 保存，都未发布</strong>。</li><li>录屏来自版本 1175，之后 Boss 的动作又有调整，Boss 对峙的最终录屏会另外更新。</li><li>三头守门者的读数来自选点规则最后一次调整之前。</li><li>没有专门测玩家贴墙或在墙角的情况；无尽、练习和多人没有实测；触屏和手柄的点击没有实测。</li><li>玩家的身体会挡住 Boss 的脚；霜熊、蚁王的镜头高度当时还不合格，留到各自的 Boss 任务里调整。</li></ul>
+	<div class="tablewrap"><table><caption>反击后的落点（真实冲刺触发对峙，点击反击）</caption><thead><tr><th scope="col">Boss</th><th scope="col">落点距离（格）</th><th scope="col">重新锁定（从反击起，秒）</th></tr></thead><tbody><tr><td>哥布林</td><td>125</td><td>0.37</td></tr><tr><td>蓝毒巨蛇</td><td>87</td><td>0.37</td></tr><tr><td>巨型蜘蛛</td><td>91</td><td>0.37</td></tr><tr><td>狼人头领</td><td>125–130</td><td>0.37</td></tr><tr><td>骑士</td><td>61–69</td><td>0.36</td></tr><tr><td>霜熊</td><td>128</td><td>0.36</td></tr><tr><td>霜精灵</td><td>69</td><td>0.37</td></tr><tr><td>三头守门者</td><td>78</td><td>0.35</td></tr><tr><td>雷魔王</td><td>78</td><td>0.37</td></tr><tr><td>兽人萨满王</td><td>128</td><td>0.37</td></tr><tr><td>蚁王</td><td>130</td><td>0.36</td></tr></tbody></table></div>
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/counter-landing/landing-werewolf-poster.jpg" src="media/2026-12-23/counter-landing/landing-werewolf.mp4"></video>
+	<figcaption><span class="kind">录屏</span>狼人头领：绿区内点击反击，跳回并重新锁定（白色高亮），接第二次冲刺 <a class="dl" href="media/2026-12-23/counter-landing/landing-werewolf.mp4" download>下载 MP4(2.9 MB)</a></figcaption>
 </figure></div>
 </section>
 </section>
