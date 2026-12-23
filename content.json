@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1301），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1303），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -597,6 +597,63 @@
               "src": "media/2026-12-24/class-skills/frozen-revival.mp4",
               "poster": "media/2026-12-24/class-skills/frozen-revival-poster.jpg",
               "caption": "**Frozen Revival**（Frost Monarch's Heir）：依次是主镜头、近景、高机位（都站着不动），以及复活后马上往前跑。除高机位只放原速外，每段先放原速，再放 0.25 倍慢放（角上有标注）。复活前的火焰翅膀是游戏原有的“本局还能复活”标记，用掉后就消失",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "skill-crimson-harvest",
+          "short": "Crimson Harvest",
+          "title": "Crimson Harvest：飞斩时血色刀轮跟着人走",
+          "tags": [
+            "已保存 · 版本 1303",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Blood Knight 每第 10 次冲刺会连续飞斩，旧特效和真实飞行路线对不上，也看不出砍中了哪些怪。"
+          ],
+          "fix": [
+            "飞斩时身边有一圈血色刀轮，跟着角色从一只怪飞到下一只怪，最多 5 只；每砍中一只，那只怪身上单独出现一道回斩，约半秒散掉。",
+            "飞斩结束时刀轮、血线和血滴按素材的先后淡出，落点留下一圈贴低的血雾。",
+            "旧特效已移除，同名的音效保留。",
+            "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里第 10 次冲刺真实触发，连斩 5 只都打中：血色刀轮跟着人飞，每只被砍中的怪身上有一道回斩，落地后血雾散开。各层都在，和素材对照一致；整体按 0.8 倍，对应真实能打到的范围。",
+            "遇到要打两下的 Loot Goblin，停下来打时刀轮一直在，打完继续飞。地面的血光贴着路面，打 Boss 体型的怪也看过。",
+            "dash 里技能播放时没有超过 26 毫秒的帧。原始录像里另有 58–70 毫秒的帧，都在 5 秒以后，是人物被追击者抓到、送回大厅，和技能无关。",
+            "录屏按每秒 10 帧看过：刀轮从第一只怪一直跟到落地，落地后血雾和血线约 0.8 秒散完，没有残留。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "自己放一次，实测帧数少 16.3%，**明显超过原目标 5%**，最慢一帧 26 毫秒。",
+            "实测时“关掉特效”的一组仍在后台计算，所以真实影响更大，换算约 **17%**。这是**推算值**，没有直接测。",
+            "自己放，同时有 3 个别人放：最慢一帧 29 毫秒，没有超过 33 毫秒的帧。",
+            "试过省开销的写法，画面会有差别，所以保留完整画面。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "帧数影响明显超过原目标，配置较低的电脑上可能感觉得到。",
+            "测试场景里第一次双人互看时，有东西出现在离人和怪约 44 格的地方，只出现一次，原因没有查明。",
+            "和 Rampage 的击杀加速同时出现过，没有报错；当时 Rampage 还是旧特效，和新特效一起的画面还没有看过。",
+            "飞得最快的一瞬间，红光和人物腿上有细横纹，侧面和主镜头里都有，主镜头里约 0.07 秒。像是高速移动的拖影，原因没有查明。",
+            "主镜头里飞向最后一只怪时，右上方会闪过一道很宽的白带，约 0.07 秒，来源没有查明。",
+            "没有测：遇到 Boss 试炼或战利品爆炸时的暂停、飞斩中死亡或换职业。",
+            "两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/crimson-harvest.mp4",
+              "poster": "media/2026-12-24/class-skills/crimson-harvest-poster.jpg",
+              "caption": "**Crimson Harvest**（Blood Knight）：依次是主镜头连斩 5 只、侧面近景、侧面全程，以及中途遇到要打两下的怪。每段先放原速，再放 0.25 倍慢放（角上有标注）。侧面的画面在飞斩时会晃动",
               "wide": true,
               "audible": true
             }
