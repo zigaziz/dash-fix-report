@@ -464,16 +464,16 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">15</span>
 		<div>
 			<h3>Crimson Harvest 和另外 13 个技能的特效改为等镜头定好再画，比以前少错一帧</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1322</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">缺陷修复</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1342</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
 		<div><h4>问题</h4><p>Crimson Harvest 飞斩结束、镜头切回背后的一瞬间，连续的红光会断成一排斜条，人物腿上也有细横纹，约 0.07 秒。</p><p>原因是特效先按旧的人物和镜头位置画好，人和镜头随后才移动。另外 13 个技能的画法相同，也可能出错，但没有在录像里看到过。</p></div>
-		<div><h4>改动</h4><p>这 14 个技能都改为等人物和镜头移动完再画，不会再用到旧位置。</p><p><strong>这不是完全对齐</strong>：细条、光点这类始终朝向镜头的图片，设好后引擎要晚一帧才显示。所以它们比以前少错一帧，但还差一帧；月牙这类零件上的图片当帧就准。</p><p>差的这一帧平时看不出来，只有镜头突然大幅跳动时才看得到。</p><p>形状、颜色、亮度、时长和画的次数都没有改。</p></div>
+		<div><h4>改动</h4><p>这 14 个技能都改为等人物和镜头移动完再画，不会再用到旧位置。</p><p><strong>这不是完全对齐</strong>：细条、光点这类始终朝向镜头的图片，设好后引擎要晚一帧才显示。所以它们比以前少错一帧，但还差一帧；月牙这类零件上的图片当帧就准。</p><p>差的这一帧平时看不出来，只有镜头突然大幅跳动时才看得到。Crimson Harvest 落地时镜头会连跳两次，<strong>版本 1342</strong> 又改了落地之后的画法，去掉了第二帧的错位；其他 13 个技能没有动。</p><p>形状、颜色、亮度、时长和画的次数都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
 	<ul class="checks"><li>Crimson Harvest 普通连斩的主镜头在 dash 里重录，逐帧看过：红带连续，细横纹没有了。</li><li>其余技能在 dash 里都放过并看过画面，没有报错，也没有残留。</li><li>技能期间最慢的一帧：Supply Run 26 毫秒，Feeding Frenzy 有一次 48 毫秒，再放 4 次都没有再出现；其余不超过 26 毫秒。</li><li>离线测试：改前画的时候会读到旧镜头或旧位置，改后不再读到。这里测的是读到的位置，不包括引擎晚显示的那一帧。</li><li>引擎晚一帧显示这件事，是后来实测查出来的。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li><strong>还有一处没修好</strong>：飞斩途中遇到要打两下的怪，停下来打完再落地时，红光最多有两帧仍会断成斜条（录像里约 0.07 秒）。第二帧正在改；第一帧会保留，作为已知限制。普通连斩 5 只的主镜头里没有看到。</li><li>只有 Crimson Harvest 有改前改后的对照录像。</li><li>其他技能页面上的录像都是改之前录的，没有重录。</li><li>没有用真手机测过。两名玩家互看只在测试场地里测过，见“双人互看测试”。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>Crimson Harvest 飞斩途中遇到要打两下的怪，打完落地的那一瞬间，镜头离得更近的那一帧偶尔还会闪过几根小斜条，约 0.017 秒。4 次重录里录到这一帧 2 次，其中 1 次有斜条。决定不再改。</li><li>只有 Crimson Harvest 有改前改后的对照录像。</li><li>其他技能页面上的录像都是改之前录的，没有重录。</li><li>没有用真手机测过。两名玩家互看只在测试场地里测过，见“双人互看测试”。</li></ul>
 	<div class="tablewrap"><table><caption>改了哪些</caption><thead><tr><th scope="col">技能</th><th scope="col">按镜头转向的部分</th></tr></thead><tbody><tr><td>Crimson Harvest</td><td>血线、刃光</td></tr><tr><td>Rampage 和 Momentum</td><td>尾弧、踏地火花</td></tr><tr><td>Unstoppable</td><td>光点</td></tr><tr><td>Frozen Revival</td><td>光点、光柱</td></tr><tr><td>Leap Smash</td><td>碎冰、光条</td></tr><tr><td>Starfall Volley</td><td>箭、星光线</td></tr><tr><td>Chain Blessing</td><td>金弧、光点</td></tr><tr><td>Feeding Frenzy</td><td>鞭子</td></tr><tr><td>Stealth Step</td><td>闪光、弧线</td></tr><tr><td>Twin Judgement</td><td>刀光</td></tr><tr><td>Chain Slash 和 Super Charge</td><td>所有斩线</td></tr><tr><td>Lance Charge</td><td>光点、拖尾</td></tr><tr><td>Supply Run</td><td>光点、风线</td></tr><tr><td>Twin Bolt</td><td>光点、火线</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/harvest-before-after-poster.jpg" src="media/2026-12-24/class-skills/harvest-before-after.mp4"></video>
