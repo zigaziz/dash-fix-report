@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1299），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1301），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -543,6 +543,60 @@
               "src": "media/2026-12-24/class-skills/unstoppable.mp4",
               "poster": "media/2026-12-24/class-skills/unstoppable-poster.jpg",
               "caption": "**Unstoppable**（Iron Wall Tanker）：主镜头里第 5 次冲刺触发，加速跑到结束；然后是侧面近景；最后是加速结束后停下再跑，没有残留。前两段先放原速，再放触发那一刻的 0.25 倍慢放（角上有标注）。侧面里人跑得快，很快就出画面，加速全程请看主镜头",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "skill-frozen-revival",
+          "short": "Frozen Revival",
+          "title": "Frozen Revival：复活时冰封碎开，展开冰翼",
+          "tags": [
+            "已保存 · 版本 1301",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Frost Monarch's Heir 每局第一次死亡会复活，但只有一次普通的命中光效，看不出是职业技能救了自己。"
+          ],
+          "fix": [
+            "角色回到平台的那一刻，脚下出现雪花阵，冰块在 0.12 秒内把角色包住，随后开裂碎开，背后展开冰翼、头顶一颗金星，然后淡出。站着不动时，全程约 1.4 秒。",
+            "**不影响操作**：玩家一移动、跳跃或冲刺，冰块马上在原地碎开，冰翼跟着人走；站着不动时最晚约 0.7 秒碎开。",
+            "复活时原来那次命中光效已去掉；格挡和变异复活不变。",
+            "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
+            "伤害、触发条件、冷却和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里真实触发：站着被追击者抓到，由游戏自己的复活把人放回平台。冰块包住人，约 0.6 秒后碎开，背后展开冰翼，头顶一颗金星，脚下雪花阵平贴地面，和素材对照一致。",
+            "复活后马上往前跑：冰块提前碎开并留在原地，冰翼跟着人走，不影响移动。",
+            "dash 里五段录像，复活那几秒都没有超过 26 毫秒的帧。原始录像里另有一帧 72 毫秒，在 4 秒以后，是人物再次被追击者抓到、送回大厅，和技能无关。",
+            "录屏按每秒 10 帧看过：复活那一刻火焰翅膀消失、冰块出现，两者没有重叠；特效从开始到消失约 1.4 秒，没有残留。",
+            "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
+            "自己放一次，实测帧数少 8.4%，**超过原目标 5%**，最慢一帧 27 毫秒。",
+            "实测时“关掉特效”的一组仍在后台计算，所以真实影响更大，换算约 **9.5%**。这是**推算值**，没有直接测。",
+            "自己放，同时有 3 个别人放：最慢一帧 32 毫秒，没有超过 33 毫秒，但很接近。",
+            "试过省开销的写法，画面会有差别，所以保留完整画面。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "在测试场景里，帧数影响超过原目标；加 3 个别人时最慢一帧离 33 毫秒很近。",
+            "没有测：掉下平台后的复活（试过的那一关，平台之间的缝走不下去，没有触发）、会移动或消失的平台、无尽模式的复活点，以及同一局第二次死亡。",
+            "站着不动时，自己最多约 0.7 秒被冰挡住、看不太清；一移动就碎开。",
+            "两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/frozen-revival.mp4",
+              "poster": "media/2026-12-24/class-skills/frozen-revival-poster.jpg",
+              "caption": "**Frozen Revival**（Frost Monarch's Heir）：依次是主镜头、近景、高机位（都站着不动），以及复活后马上往前跑。除高机位只放原速外，每段先放原速，再放 0.25 倍慢放（角上有标注）。复活前的火焰翅膀是游戏原有的“本局还能复活”标记，用掉后就消失",
               "wide": true,
               "audible": true
             }
