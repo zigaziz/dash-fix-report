@@ -1920,7 +1920,7 @@
           "labels": {
             "problem": "检查什么",
             "fix": "结论和处理",
-            "media": "检查总图和手机截图"
+            "media": "检查总图、手机截图和录屏"
           },
           "problem": [
             "Boss 对峙换了新特效和新镜头，需要确认低画质下特效是否完整，手机屏幕上是否看得清、按得到。"
@@ -1983,6 +1983,14 @@
               "src": "media/2026-12-23/boss/phone-buttons-faded.jpg",
               "kind": "修复后",
               "caption": "手机模拟，版本 1285：同一段时间按钮变淡，能看见后面的玩家。两张图不是同一时刻，毒液多少不同"
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-23/boss/phone-button-fade.mp4",
+              "poster": "media/2026-12-23/boss/phone-button-fade-poster.jpg",
+              "caption": "手机模拟，版本 1285：前一段不按，打中后按钮变淡，镜头回来后恢复；后一段在镜头停留时按住 DASH，按钮变实并冲刺出去",
+              "wide": true,
+              "audible": true
             }
           ],
           "table": {
