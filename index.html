@@ -350,20 +350,20 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">10</span>
 		<div>
 			<h3>Unstoppable：画法更省，自己放时恢复完整效果</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1299</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1303</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
 		<div><h4>问题</h4><p>Unstoppable 的特效较费性能：在测试场景里对比开关特效层，原来的版本让帧数少 9.7%。为了不挡视线，自己放时也比素材暗。</p></div>
-		<div><h4>改动</h4><p>Iron Wall Tanker 加速时的四道弧光和盾沿改成段数更少的弯线，弧线更平滑，颜色、大小、形状和持续时间不变。</p><p>自己放时恢复素材的完整亮度、细线、光斑和碎光。</p><p>别人放的，以及低画质下，用减量版。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+		<div><h4>改动</h4><p>Iron Wall Tanker 加速时的四道弧光和盾沿改成段数更少的弯线，弧线更平滑，颜色、大小、形状和持续时间不变。</p><p>自己放时恢复素材的完整亮度、细线、光斑和碎光。</p><p>别人放的，以及低画质下，用减量版。</p><p>冲刺结束到起步的短暂停顿里，特效不再闪灭。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>dash 里第 5 次冲刺真实触发，加速约 2 秒：身前红紫两色的盾光、向后的弧光和碎光都在，和素材对照一致。加速结束后特效消失，停下再跑没有残留。</li><li>盾光在真实塔盾的前面，没有穿插。</li><li>dash 里的五段录像都没有超过 26 毫秒的帧。</li><li>录屏逐帧看过触发后的一段：盾光和弧光跟着人物走，跑出去后一直都在。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>最终版自己放一次，帧数少 6.5%，<strong>超过原目标 5%</strong>，最慢一帧 20 毫秒。对比的是完全不运行特效，和上面 9.7% 的测法不同，不能直接相减。权衡后按这个结果采用。</li><li>和合并线段之前的版本逐像素比了 10 个时刻：除第一次加载那一格外，主镜头里看得出变化的像素最多 0.006%，侧面近景最多 0.098%。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>最终版没有测过同时有 3 个别人放的情况。</li><li>只计算、不画的对照组里出现过一帧 34 毫秒。</li><li>没有测：加速中死亡或换职业。</li><li>两名玩家互看还没有测。</li><li>没有用真手机测过。</li><li>冲刺结束到开始跑之间，人物停住的那一刻，特效会淡掉约 0.1 秒，一开始跑就重新亮起。</li></ul>
+	<ul class="checks"><li>dash 里第 5 次冲刺真实触发，加速约 2 秒：身前红紫两色的盾光、向后的弧光和碎光都在，和素材对照一致。加速结束后特效消失，停下再跑没有残留。</li><li>盾光在真实塔盾的前面，没有穿插。</li><li>dash 里的五段录像都没有超过 26 毫秒的帧。</li><li><strong>停顿补丁（版本 1303）</strong>：之前冲刺结束到开始跑之间会停约 0.2 秒，特效在这时灭一下再亮；现在这段时间一直亮着。触发后站着不动，特效约半秒内消失；加速结束照旧马上收尾。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>最终版自己放一次，帧数少 6.5%，<strong>超过原目标 5%</strong>，最慢一帧 20 毫秒。对比的是完全不运行特效，和上面 9.7% 的测法不同，不能直接相减。权衡后按这个结果采用。</li><li>和合并线段之前的版本逐像素比了 10 个时刻：除第一次加载那一格外，主镜头里看得出变化的像素最多 0.006%，侧面近景最多 0.098%。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>最终版没有测过同时有 3 个别人放的情况。</li><li>只计算、不画的对照组里出现过一帧 34 毫秒。</li><li>没有测：加速中死亡或换职业。</li><li>两名玩家互看还没有测。</li><li>没有用真手机测过。</li><li>冲刺后停超过约 0.35 秒才跑，特效仍会先灭再亮，这是“停下就收”的规则本身。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/unstoppable-poster.jpg" src="media/2026-12-24/class-skills/unstoppable.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Unstoppable</strong>（Iron Wall Tanker）：主镜头里第 5 次冲刺触发，加速跑到结束；然后是侧面近景；最后是加速结束后停下再跑，没有残留。前两段先放原速，再放触发那一刻的 0.25 倍慢放（角上有标注）。侧面里人跑得快，很快就出画面，加速全程请看主镜头 <a class="dl" href="media/2026-12-24/class-skills/unstoppable.mp4" download>下载 MP4(2.0 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>Unstoppable</strong>（Iron Wall Tanker）：先是主镜头里第 5 次冲刺触发，加速跑到结束，先放原速，再放触发那一刻的 0.25 倍慢放（角上有标注）；然后是触发后站着不动，特效很快消失；最后是加速结束后停下再跑，没有残留。侧面录像正在重录，之后补上 <a class="dl" href="media/2026-12-24/class-skills/unstoppable.mp4" download>下载 MP4(1.9 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="skill-frozen-revival">
