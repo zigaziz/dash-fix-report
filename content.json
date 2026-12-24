@@ -9,9 +9,121 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集",
-      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪",
+      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。",
       "fixes": [
+        {
+          "id": "small-monsters-first",
+          "short": "自动锁定先小怪后 Boss",
+          "title": "Boss 关自动锁定：先打小怪，清完再触发 Boss 对峙",
+          "tags": [
+            "已保存 · 版本 1482",
+            "未发布",
+            "体验改进",
+            "战斗"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "Boss 关里要先清完小怪、而且 Boss 还活着，才会触发 Boss 对峙。",
+            "以前自动锁定常常先选中 Boss，玩家冲着冲着就把 Boss 打死了，这一关的对峙也就没了。"
+          ],
+          "fix": [
+            "Boss 关里只要还有够得着的小怪，自动锁定和冲刺就先选小怪，清完后触发对峙。",
+            "**想先打 Boss 仍然可以**：把镜头转向 Boss，或在手机上点 Boss，就会打 Boss。",
+            "小怪都够不着时会改选 Boss，不会自动往回冲很远。追击者已经逼近、来不及打的小怪也会跳过。",
+            "有小怪但还够不着时，会提示 `Clear the small monsters first!`，每关最多两次。",
+            "连锁技能、闪避反击和 Super Charge 同样把 Boss 放到最后。伤害、距离、连锁次数和奖励都没有改。",
+            "触发对峙的条件没有改。第 35 关和无尽模式没有这种对峙，照原来的规则选。",
+            "改动在 `DashController`、`LockOnController`、`MonsterService`，新增 `ReplicatedStorage.Modules.BossLast`。"
+          ],
+          "table": {
+            "caption": "dash 里的真实玩法：从关口出发，按住前进、只点冲刺，不转镜头（Weakest Hunter）",
+            "head": [
+              "关卡",
+              "等级",
+              "触发对峙",
+              "用时"
+            ],
+            "rows": [
+              [
+                "3",
+                "300",
+                "2 次中 2 次",
+                "约 8 秒"
+              ],
+              [
+                "3（小怪要打 1–5 下）",
+                "19",
+                "2 次中 2 次",
+                "约 8 秒"
+              ],
+              [
+                "3（手机按钮模式）",
+                "300",
+                "1 次中 1 次",
+                "没有记录"
+              ],
+              [
+                "12",
+                "300",
+                "3 次中 3 次（含录像）",
+                "12–14 秒"
+              ],
+              [
+                "18",
+                "300",
+                "2 次中 2 次",
+                "约 9 秒"
+              ],
+              [
+                "27",
+                "700",
+                "2 次中 2 次",
+                "13–15 秒"
+              ],
+              [
+                "27",
+                "673",
+                "2 次中 1 次",
+                "没有记录"
+              ],
+              [
+                "33",
+                "1109",
+                "2 次中 2 次",
+                "7–8 秒"
+              ]
+            ]
+          },
+          "verified": [
+            "**前后对比**：临时关掉新规则、其他都不变，第 3 关（19 级）先打死了 Boss，还剩 3 只小怪；第 12 关（300 级）还剩 9 只。两次都没有对峙。",
+            "镜头转向 Boss 后，锁定变成 Boss，点击也打到 Boss。转镜头这一步由测试代码代替。",
+            "对峙用过之后，锁定恢复原来的规则，选最近的 Boss。",
+            "无尽模式跑完一局，结算、开箱和回大厅都正常。",
+            "和这次改动有关的报错为 0。"
+          ],
+          "gaps": [
+            "保存在版本 1482，还没有发布。",
+            "**不保证每次都能触发**。第 27 关 673 级有一次还剩 7 只小怪时，护盾被反击打光，人被送回大厅。",
+            "等级太低时仍然过不去：第 12 关 150 级、第 27 关 600 级、第 33 关 900 级都被追击者抓到。第 12 关关掉新规则试过一次，也一样；第 27、33 关没有做这个对比。",
+            "第 6、9、15、21、24、30 关没有在 dash 里跑，只在测试窗口里跑过。没有连锁技能时，第 24、27、30 关在测试窗口里常常清不完小怪。",
+            "dash 里只用 Weakest Hunter 跑过。没有测：其他职业、连锁技能、手柄、真实手机触屏。",
+            "录像里触发对峙后没有按反击，所以玩家没有打赢这次对峙。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/auto-lock/stage-12-small-monsters-first.mp4",
+              "poster": "media/2026-12-24/auto-lock/stage-12-small-monsters-first-poster.jpg",
+              "caption": "**第 12 关**：从进关开始只按冲刺，先清完小怪，约第 14 秒触发 Boss 对峙。22 秒，有声音。",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
         {
           "id": "class-weapons-reel",
           "short": "16 个职业武器合集",
