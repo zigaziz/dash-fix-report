@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1387），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1389），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -1307,7 +1307,7 @@
           "short": "无尽模式验收",
           "title": "无尽模式实跑三局：发怒、大招和结算都正常，6 个问题已修好",
           "tags": [
-            "已保存 · 版本 1387",
+            "已保存 · 版本 1389",
             "未发布",
             "无尽模式",
             "缺陷修复",
@@ -1329,7 +1329,8 @@
             "**开场窗口**：一次只出一个；进关卡或进无尽时自动收起，奖励保留，回大厅后再弹出。",
             "**大厅自动弹窗（版本 1382）**：Daily Rewards、Update Logs、Season results 也改成进关卡或进无尽时自动收起，回大厅后再弹出，奖励保留。有存档时按 E 进无尽，它们先让开，只显示“继续上一局”的询问。",
             "**Red Gate 过暗（版本 1382）**：已修，见“Red Gate 不再过暗”。",
-            "**奖励展示（版本 1387）**：新职业展示、Awakening Station 和 Class 的抽取大展示、开箱动画、通行证奖励，进关卡或进无尽时都会自动收起，奖励照常在背包里。在关卡里收到的奖励不弹窗，只出一行提示，回大厅后显示一次。"
+            "**奖励展示（版本 1387）**：新职业展示、Awakening Station 和 Class 的抽取大展示、开箱动画、通行证奖励，进关卡或进无尽时都会自动收起，奖励照常在背包里。在关卡里收到的奖励不弹窗，只出一行提示，回大厅后显示一次。",
+            "**Auto roll 开关（版本 1389）**：已修好。进关卡或进无尽打断自动连抽时，Class 窗口里的 Auto roll 开关会一起关闭，不再显示为打开。"
           ],
           "table": {
             "caption": "修补前验收的三局（版本 1343）",
@@ -1380,7 +1381,8 @@
             "**Update Logs 和 Season results（版本 1382）**：同样自动收起，回大厅后再弹出。Update Logs 关掉后不再弹；Season results 排在询问之后，奖励只领到一次。",
             "**奖励展示（版本 1387）**：新职业展示没点 Nice 就进无尽，会收起，能正常冲刺，回大厅后不再弹，新职业只到账 1 个。Awakening Station 十连进第 5 关、Class 抽到 A 级进无尽，展示同样收起，回大厅后不再弹。",
             "**自动连抽、开箱和通行证（版本 1387）**：自动连抽时进关卡，连抽会停下，之后材料没有再减少。开箱动画中进关卡，会收起并出提示，回大厅后显示一次结果。通行证的宝箱和职业展示进关卡收起；关卡里领到的通行证装备回大厅后显示一次，只到账 1 件。",
-            "版本 1387 又复测了 Daily Rewards、Update Logs、Season results 和“继续上一局”的询问，和版本 1382 一样正常。"
+            "版本 1387 又复测了 Daily Rewards、Update Logs、Season results 和“继续上一局”的询问，和版本 1382 一样正常。",
+            "**Auto roll 开关（版本 1389）**：连抽时进无尽，连抽停下，开关变为关闭；无尽里 5 秒、回大厅后 6 秒，材料都没有减少。回大厅再打开开关，能正常连抽，再点一次就停。按抽取按钮上的 Stop 只停这一轮，开关仍打开。开关开着但没在抽时进第 5 关再回来，开关不变，也不会自己开抽。"
           ],
           "gaps": [
             "陷进平台的问题，修补后是在第 26 关和第 16 关验证的，没有在无尽模式里原样重现。第 26 关另有一次松开时被追击者抓到，作废不算。第 16 关是用测试代码把人放进板里，塌陷和恢复由游戏触发。",
@@ -1390,7 +1392,7 @@
             "点“继续上一局”的 Continue 后，Welcome back 会在黑幕后面短暂打开约 0.4 秒，录像里看不到。Cores saved 窗口没有触发，没测。",
             "询问窗口刚出现时，会和正在收起的 Daily 或 Season results 重叠约 0.1 到 0.2 秒。",
             "**有意保留**：玩家自己打开的窗口（如 Awakening Station、Class）进关卡或无尽后不会自动收起，仍会盖住大半个画面，要自己关。",
-            "自动连抽停下后，Class 窗口里的 Auto roll 开关在关卡里仍显示为打开，实际没有继续抽。",
+            "Auto roll 开关的修补只实测了连抽时进无尽；连抽时进普通关卡、连抽时出现“继续上一局”的询问、重新进游戏后开关是否仍关闭，都没有测，也没在手机上测。奖励展示那段录像是版本 1387 录的，里面 Auto roll 开关还显示为打开。",
             "奖励展示的测试里，Class 的 A 级是用管理员功能指定的，等级、通行证、赛季名次和材料由测试代码设置，开箱和等级通行证奖励由服务器直接发放，没有点按钮；进关卡用管理员传送。没测手机、真实购买、收礼物、无尽大奖，也没测开着奖励展示时按 E 出现的询问。没有同场景的修改前录像。",
             "自动弹窗用独立的测试存档测：Season results 用游戏自带的测试入口触发，Daily 的天数用管理员功能设置，Update Logs 改了测试存档的已读记录和首次加入日期。没在手机上测，第 7 天 Daily 的职业抽取也没测。",
             "**无尽模式里的复活没有测**：它要花 Robux，没有点。",
