@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1414），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收。",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1419），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -239,7 +239,7 @@
           "short": "Leap Smash 落地特效",
           "title": "Leap Smash：另外四个职业的二段跳也有落地特效",
           "tags": [
-            "已保存 · 版本 1329",
+            "已保存 · 版本 1419",
             "未发布",
             "职业特效",
             "体验改进"
@@ -249,7 +249,8 @@
             "media": "实机录屏 · 点击播放"
           },
           "problem": [
-            "Ricochet Ranger、Saint、Blood Knight 和 Shadow Sovereign 的二段跳没有新的落地特效，只有 Hammer Fighter 有。"
+            "Ricochet Ranger、Saint、Blood Knight 和 Shadow Sovereign 的二段跳没有新的落地特效，只有 Hammer Fighter 有。",
+            "Hammer Fighter 的 Leap Smash，锤头和冲击波偏在身体左边约 2 格。"
           ],
           "fix": [
             "二段跳起跳处留下一圈很淡的气浪；双脚落地的同一刻，脚下出现冲击环、尘土、碎石和发光地裂，约 0.8 秒后消失。",
@@ -257,7 +258,8 @@
             "这四个职业没有锤子，所以没有锤子轨迹和锤头光；二段跳动作不变。",
             "自己落地时使用素材的完整大小和亮度；别人落地，以及低画质下，用缩小、变淡的版本。",
             "伤害、触发条件、冷却和音效都没有改。",
-            "**版本 1329**：别人放 Hammer Fighter 的 Leap Smash 时，普通画质下也会变淡；自己放的不变。"
+            "**版本 1329**：别人放 Hammer Fighter 的 Leap Smash 时，普通画质下也会变淡；自己放的不变。",
+            "**锤子砸正前（版本 1419）**：Hammer Fighter 从头顶竖直砸到正前方，冲击波、地裂和弧光都以锤头为中心。伤害、判定、速度、节奏和声音没有改，普通跑、待机和跳跃的姿势也没有改。"
           ],
           "verified": [
             "dash 里四个职业都真实二段跳触发：落地那一刻脚下展开冲击环、尘土、碎石和裂纹，约 0.8 秒消失。只跳一次不出现。",
@@ -266,7 +268,8 @@
             "Hammer Fighter 在版本 1329 里自己放过一次，和原来一样，没有报错。",
             "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
             "自己放一次，帧数少 2.3%，在 5% 的目标内，最慢一帧 22 毫秒。",
-            "测试场景里，落地特效和双脚着地在同一帧；坡面、台阶和高处落下都贴着地面。"
+            "测试场景里，落地特效和双脚着地在同一帧；坡面、台阶和高处落下都贴着地面。",
+            "**锤子砸正前（版本 1419）**：在 dash 里用真实按键看过原地二段跳、跑动二段跳（三个落点）和普通冲刺命中，没有报错。对峙反击成功一次，护盾没掉；第一次按键没按准，没有反击成功。在测试场景里量，锤头和正前方的偏差是 0 格。"
           ],
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
@@ -274,7 +277,9 @@
             "同时有别人落地时的帧时间没有测。",
             "两名玩家互看只在测试场地里测过，5 个职业在对方画面里都是减量版，见“双人互看测试”。Ricochet Ranger 有一个方向数出 5 段特效，应该是 4 段，还没查清。",
             "别人放 Hammer Fighter 时，挥锤那一段锤子上的光没有变淡。",
-            "没有用真手机测过。"
+            "没有用真手机测过。",
+            "锤头落在两块平台之间的空隙上时，没有冲击波。旧版在同一个落点也是这样。",
+            "版本 1419 的新姿势，别人看到的画面没有测；对峙反击的镜头里人很小，看不清武器姿势；上下坡只在测试场景里测过。"
           ],
           "media": [
             {
@@ -287,9 +292,17 @@
             },
             {
               "type": "video",
+              "src": "media/2026-12-24/class-skills/leap-smash-hammer-front.mp4",
+              "poster": "media/2026-12-24/class-skills/leap-smash-hammer-front-poster.jpg",
+              "caption": "**Hammer Fighter 的 Leap Smash 砸正前方**（版本 1419）：依次是跟随镜头跑动跳、背后、正侧面，最后是侧面的**半速重放**",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
               "src": "media/2026-12-24/class-skills/leap-smash-hammer-fighter.mp4",
               "poster": "media/2026-12-24/class-skills/leap-smash-hammer-fighter-poster.jpg",
-              "caption": "**Hammer Fighter 自己放的 Leap Smash**（版本 1329），画面和原来一样。先放原速，再放 0.25 倍慢放（角上有标注）",
+              "caption": "**Hammer Fighter 自己放的 Leap Smash**（版本 1329，改姿势之前）。先放原速，再放 0.25 倍慢放（角上有标注）",
               "wide": true,
               "audible": true
             }
@@ -524,7 +537,7 @@
           "short": "Unstoppable 省开销",
           "title": "Unstoppable：画法更省，自己放时恢复完整效果",
           "tags": [
-            "已保存 · 版本 1303",
+            "已保存 · 版本 1419",
             "未发布",
             "职业特效",
             "体验改进"
@@ -534,14 +547,16 @@
             "media": "实机录屏 · 点击播放"
           },
           "problem": [
-            "Unstoppable 的特效较费性能：在测试场景里对比开关特效层，原来的版本让帧数少 9.7%。为了不挡视线，自己放时也比素材暗。"
+            "Unstoppable 的特效较费性能：在测试场景里对比开关特效层，原来的版本让帧数少 9.7%。为了不挡视线，自己放时也比素材暗。",
+            "Iron Wall Tanker 攻击时盾牌会翻倒，Unstoppable 加速跑时盾牌几乎躺平。"
           ],
           "fix": [
             "Iron Wall Tanker 加速时的四道弧光和盾沿改成段数更少的弯线，弧线更平滑，颜色、大小、形状和持续时间不变。",
             "自己放时恢复素材的完整亮度、细线、光斑和碎光。",
             "别人放的，以及低画质下，用减量版。",
             "冲刺结束到起步的短暂停顿里，特效不再闪灭。",
-            "伤害、触发条件、冷却和音效都没有改。"
+            "伤害、触发条件、冷却和音效都没有改。",
+            "**盾牌竖直（版本 1419）**：冲刺、攻击和 Unstoppable 加速跑时，盾牌竖直立在身前、正对前方，红紫盾光贴着盾面。伤害、判定、速度、节奏和声音没有改，普通跑、待机和跳跃的姿势也没有改。"
           ],
           "verified": [
             "dash 里第 5 次冲刺真实触发，加速约 2 秒：身前红紫两色的盾光、向后的弧光和碎光都在，和素材对照一致。加速结束后特效消失，停下再跑没有残留。",
@@ -550,7 +565,9 @@
             "**停顿补丁（版本 1303）**：之前冲刺结束到开始跑之间会停约 0.2 秒，特效在这时灭一下再亮；现在这段时间一直亮着。触发后站着不动，特效约半秒内消失；加速结束照旧马上收尾。",
             "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
             "最终版自己放一次，帧数少 6.5%，**超过原目标 5%**，最慢一帧 20 毫秒。对比的是完全不运行特效，和上面 9.7% 的测法不同，不能直接相减。权衡后按这个结果采用。",
-            "和合并线段之前的版本逐像素比了 10 个时刻：除第一次加载那一格外，主镜头里看得出变化的像素最多 0.006%，侧面近景最多 0.098%。"
+            "和合并线段之前的版本逐像素比了 10 个时刻：除第一次加载那一格外，主镜头里看得出变化的像素最多 0.006%，侧面近景最多 0.098%。",
+            "**盾牌竖直（版本 1419）**：在 dash 里用真实按键看过冲刺命中、连打两只、第 5 次冲刺触发的加速跑（正后方和侧面），没有报错。对峙反击成功一次，护盾没掉。",
+            "Berserker、Blood Knight、Ruler's Vessel 的攻击动作改前改后逐帧比较，时刻相同的帧里角度没有差别。Ruler's Vessel 只在冲刺接攻击的过渡处有两帧不同（4.9 度和 16.3 度），那里两个动作正在混合，每次播放的进度不一样。"
           ],
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
@@ -559,14 +576,23 @@
             "没有测：加速中死亡或换职业。",
             "两名玩家互看只在测试场地里测过（版本 1322），正常，见“双人互看测试”。",
             "没有用真手机测过。",
-            "冲刺后停超过约 0.35 秒才跑，特效仍会先灭再亮，这是“停下就收”的规则本身。"
+            "冲刺后停超过约 0.35 秒才跑，特效仍会先灭再亮，这是“停下就收”的规则本身。",
+            "版本 1419 的新姿势，别人看到的画面没有测；其余 12 个职业的动作没有逐个比对；上下坡只在测试场景里测过。"
           ],
           "media": [
             {
               "type": "video",
+              "src": "media/2026-12-24/class-skills/unstoppable-shield-upright.mp4",
+              "poster": "media/2026-12-24/class-skills/unstoppable-shield-upright-poster.jpg",
+              "caption": "**盾牌竖直的 Unstoppable**（Iron Wall Tanker，版本 1419）：跟随镜头冲刺接加速跑、加速跑侧面、冲刺命中侧面，最后是命中的**半速重放**",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
               "src": "media/2026-12-24/class-skills/unstoppable.mp4",
               "poster": "media/2026-12-24/class-skills/unstoppable-poster.jpg",
-              "caption": "**Unstoppable**（Iron Wall Tanker）：先是主镜头里第 5 次冲刺触发，加速跑到结束，再是侧面近景，每段先放原速，再放 0.25 倍慢放（角上有标注）；然后是触发后站着不动，特效很快消失；最后是加速结束后停下再跑，没有残留",
+              "caption": "**Unstoppable**（版本 1303，盾牌改竖直之前）：先是主镜头里第 5 次冲刺触发，加速跑到结束，再是侧面近景，每段先放原速，再放 0.25 倍慢放（角上有标注）；然后是触发后站着不动，特效很快消失；最后是加速结束后停下再跑，没有残留",
               "wide": true,
               "audible": true
             }
