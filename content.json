@@ -9,9 +9,49 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具。",
       "fixes": [
+        {
+          "id": "admin-test-tools",
+          "short": "管理员测试工具",
+          "title": "管理员测试工具：在正式游戏里直接试 Boss、技能、武器和活动",
+          "tags": [
+            "已保存 · 版本 1473",
+            "未发布",
+            "管理工具",
+            "测试"
+          ],
+          "labels": {
+            "fix": "改动"
+          },
+          "problem": [
+            "想在正式游戏里检查某个 Boss、职业技能或活动时，管理员得先一关一关打过去，或等活动自己出现，很费时间。"
+          ],
+          "fix": [
+            "管理界面新增测试页，只有管理员能打开。普通玩家的玩法没有改。",
+            "**Boss 对峙**：11 个 Boss 任选一个，直接开始真实对峙。结束后关卡恢复原样。",
+            "**职业技能**：16 个职业的技能都能试，可以选一击能打死的怪、打不死的怪或 Boss 体型的怪。职业只是临时换，结束后变回原来的。",
+            "**武器和资源**：一键解锁剑皮肤和职业槽，补充测试要用的货币和道具。这些会真的写进管理员自己的存档。",
+            "**活动**：Loot Storm、Red Gate、Cursed Gate 可以随时开和关，只影响当前服务器。同服玩家会看到游戏原有的活动提示。",
+            "测试里打倒的怪不算击杀数，也不给奖励。每个操作都由服务器再核对一次管理员身份。"
+          ],
+          "verified": [
+            "**在 dash 里实测**，五类功能各用真实点击试了一遍：资源一键全加；14 把剑皮肤和 5 个职业槽解锁；三个活动开和关都生效；Starfall Volley 用临时职业放出，结束后变回原来的职业；雷魔王的真实对峙走完，结束后关卡恢复。",
+            "技能和 Boss 测试前后，Wins、Mana 和击杀数都没有变。",
+            "用普通玩家的权限试过：界面不会出现，11 种直接调用全部被服务器拒绝，数值不变。",
+            "关掉管理界面后，正常的对峙反击、冲刺打怪、击杀和奖励都照常。",
+            "4 轮试玩，客户端和服务器都没有报错。测试时给测试存档加的东西已经改回。"
+          ],
+          "gaps": [
+            "保存在版本 1473，还没有发布。",
+            "没有可公开的截图或录像：画面里有玩家名。",
+            "在 dash 里只试了雷魔王和 Starfall Volley。其余 10 个 Boss、其他职业技能和单项资源只在测试窗口里点过。",
+            "测试里的冲刺仍会算进“冲刺若干次”这类任务。",
+            "没有测：真实服务器、手机、两人同服。"
+          ],
+          "media": []
+        },
         {
           "id": "reward-chest-particles",
           "short": "奖励宝箱减粒子",
