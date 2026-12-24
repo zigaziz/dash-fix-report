@@ -9,9 +9,75 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗。",
       "fixes": [
+        {
+          "id": "ranged-spot-fight",
+          "short": "远程技能原地战斗",
+          "title": "远程技能一下打不死怪时，停在原地放，不再冲到怪面前",
+          "tags": [
+            "已保存 · 版本 1451",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "用弓箭、火球这类远程技能打一下打不死的怪和 Boss 时，人仍会冲到怪面前贴身打，看起来不像远程职业。"
+          ],
+          "fix": [
+            "这一击打不死时，人停在按下时的位置，面向怪放技能；之后每点一次再放一次；最后一下冲过怪。在空中点击就停在空中放。",
+            "一击能打死的怪和以前一样，边冲边放。近战职业不变。",
+            "原地出手时身体站直、双脚不动，只抬手。",
+            "伤害、次数、冷却和奖励都没有改。原地战斗时，服务器允许的距离上限是 170 格，其他仍是 90 格。",
+            "改了 `MonsterService`、`MultiHitController`、`DashController` 和 `PlayerAnimationController`，新增 `ReplicatedStorage.Modules.SpotFight`。"
+          ],
+          "verified": [
+            "**在 dash 里真实点击**：真怪（大兽人）和真 Boss（雷魔王、霜熊、哥布林）都看过，空中点击会停在空中放。",
+            "红框没闪开时照常受伤，战斗继续：霜熊、哥布林和雷魔王各掉了 1 格护盾。",
+            "GIVE UP 按钮会出现，点了立刻结束，能走开。站着不动被追击者抓住，正常回大厅，没有卡住。",
+            "Starfall Archer 对峙反击雷魔王成功后，能接着把它打倒。",
+            "客户端和服务器第一轮没有报错；最后一轮各有 1 条，是 Roblox 自带的待机动作下载失败，和改动无关。"
+          ],
+          "gaps": [
+            "保存在版本 1451，还没有发布。",
+            "Chain Blessing 原地打 45 格外的怪，星印只剩一小点，75 格外几乎看不出打中。下一个版本再改。",
+            "站在移动平台上时，人会停在世界里的固定位置，不跟平台走。",
+            "第 35 关有弱点的 Boss 没有测；按设计，最后一下进入弱点阶段时放原来的武器特效。",
+            "没有测：闪避成功后的反击、侧面镜头、手机、低画质、两名真实玩家互看和手柄。"
+          ],
+          "table": {
+            "caption": "哪些技能会停在原地",
+            "head": [
+              "技能",
+              "什么时候停在原地"
+            ],
+            "rows": [
+              [
+                "Twin Bolt（Apprentice Mage）、Starfall Volley（Starfall Archer）",
+                "每次打不死都是"
+              ],
+              [
+                "Chain Blessing（Saint）、Ricochet Arrow（Ricochet Ranger）",
+                "只有触发了技能的那次冲刺开打的战斗，整场都是"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/ranged-spot-fight.mp4",
+              "poster": "media/2026-12-24/class-skills/ranged-spot-fight-poster.jpg",
+              "caption": "**原地战斗**（版本 1451）：依次是 Starfall Archer 打雷魔王、Apprentice Mage 打霜熊、Ricochet Ranger 打哥布林 Boss，最后是 Starfall Archer 在空中点击，停在空中放。每段最后一下都冲过怪",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
         {
           "id": "rebirth-ready-notice",
           "short": "可以转生的提示",
