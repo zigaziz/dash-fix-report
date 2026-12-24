@@ -1150,16 +1150,16 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<div><h4>改动</h4><p>开场换成咆哮，攻击保留爪击；爪光从玩家身上斜着穿过，以前从玩家右侧约 12 格处划过。</p><p>爪痕由一段段平片拼接改成一条连续的弧线，碰到地面时渐隐；地上的红色圆盘换成边缘渐隐的柔光。</p><p>爪光靠近地面的渐隐加长，底边不再是一条直线。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>真实对峙一次：爪光落在玩家身上。</li><li>在单独的测试场景里，玩家距离 60–300 格时，主爪光中心偏离玩家由约 12 格降到 0.3 格。</li><li>录像里，不按时攻击打到玩家身上；反击成功时攻击被打断，随后重新锁定并冲刺穿过。</li><li>版本 1239 实测，玩家离 51、58 格：玩家没有一帧出画；攻击时画面变化最多约 48%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.55–0.57。</li><li>三段录屏抽帧看过，出招阶段每 0.1 秒看一帧：特效从出现到消失都录到了，没有被柱子或岩石挡住，没有看到直边，体型前后一致。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>场内一座矮拱比 Boss 矮，Boss 站到那里会穿过去，对峙站位没有碰到。</li><li>这次重录没有同时记录护盾读数。</li></ul>
+	<ul class="checks"><li>真实对峙一次：爪光落在玩家身上。</li><li>在单独的测试场景里，玩家距离 60–300 格时，主爪光中心偏离玩家由约 12 格降到 0.3 格。</li><li><strong>重录（版本 1390，游戏没有改动）</strong>：玩家离 Boss 124 格真实触发，旧录像是 70 格，玩家缩在水晶和石柱旁边，几乎看不到。现在 Boss 冲近、挥爪和玩家都在画面里，侧面机位也是真正的侧面。</li><li>新录像里，不按时爪击打到玩家身上，护盾从 3 格变成 2 格；反击成功时攻击被打断，护盾没有减少。</li><li>版本 1239 实测，玩家离 51、58 格：玩家没有一帧出画；攻击时画面变化最多约 48%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.55–0.57。</li><li>两段不按的录像，爪击阶段每 0.05 秒看一帧：爪光从出现到消失都录到了，落在玩家身上，没有直边或断口，没有被柱子或水晶挡住。三段录像里最长一帧 30–39 毫秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>场内一座矮拱比 Boss 矮，Boss 站到那里会穿过去，对峙站位没有碰到。</li><li>反击成功那段录像停在反击之后不久：再往后，Boss 的身体挡住了镜头，这部分已剪掉。</li><li>侧面录像里 Boss 的颜色比主镜头偏黄，原因没有查。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/boss/ant-king-poster.jpg" src="media/2026-12-23/boss/ant-king.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>蚁王</strong> · 版本 1239：不反击、反击成功、侧面机位，三段完整对峙 <a class="dl" href="media/2026-12-23/boss/ant-king.mp4" download>下载 MP4(4.6 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>蚁王</strong> · 版本 1390，离 Boss 124 格触发：不反击、反击成功、侧面机位不反击；最后是同一段侧面录像的爪击部分，<strong>半速重放</strong> <a class="dl" href="media/2026-12-23/boss/ant-king.mp4" download>下载 MP4(10.0 MB)</a></figcaption>
 </figure>
 <figure class="shot wide">
-	<a href="media/2026-12-23/boss/ant-king-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/ant-king-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低。"></a>
-	<figcaption><span class="kind">前后对比</span>上排是<strong>素材</strong>，下排是<strong>游戏实录</strong>（侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低。</figcaption>
+	<a href="media/2026-12-23/boss/ant-king-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/ant-king-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（版本 1390，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低；从正侧面看，爪光显得更窄。"></a>
+	<figcaption><span class="kind">前后对比</span>上排是<strong>素材</strong>，下排是<strong>游戏实录</strong>（版本 1390，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低；从正侧面看，爪光显得更窄。</figcaption>
 </figure></div>
 </section>
 <section class="fix" id="boss-werewolf-packlord">
