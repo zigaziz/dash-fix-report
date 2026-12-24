@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>115</b><span>项修复与更新</span></li>
 		<li><b>170</b><span>张截图与参考图</span></li>
-		<li><b>204</b><span>段验证录屏</span></li>
+		<li><b>206</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -652,37 +652,45 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">19</span>
 		<div>
-			<h3>Chain Slash 和 Super Charge：紫黑斩线贯穿被斩到的怪</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1446</span><span class="tag">已发布 · 同版本 1473</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<h3>Chain Slash 和 Super Charge：停下后才出现紫黑斩线</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1498</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Shadow Sovereign 冲刺连锁时没有专门的特效；Super Charge 蓄力只有一圈旧光环，而且只有自己看得见。</p><p>Super Charge 蓄力时角色只是站着，因为原来的蓄力动作没有使用权限，加载不了。</p><p>技能打中的那一下，斩线和武器原有的命中特效叠在一起，斩线看不清。</p></div>
-		<div><h4>改动</h4><p><strong>技能那一下只有斩线（版本 1446）</strong>：Super Charge 经过的每只怪、Chain Slash 击败的怪，身上只有斩线，不再叠武器特效。打不死的怪、之后的普通点击和对峙反击，只有武器特效，没有斩线。伤害、判定、连锁数、速度和蓄力都没有改。</p><p><strong>Chain Slash</strong>：冲刺连到下一只怪时，一道紫黑锯齿斩线沿真实路线贯穿两只怪，另有三道交叉在被连到的怪身上，共约 0.45 秒。</p><p><strong>Super Charge 蓄力</strong>：暗焰沿身体上卷，三条紫黑气流绕身收紧，脚下一小圈暗影；强度跟随真实进度，移动取消后 0.2 秒散掉。其他玩家现在也能看见。</p><p><strong>Super Charge 放出</strong>：每只被斩到的怪身上都有斩线，1 只怪 3 道，8 只共 24 道，最后一只收尾最重。</p><p>旧蓄力光环和放出时的霓虹球已移除。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p><p><strong>蓄力动作（版本 1412）</strong>：换成重新做的动作，蓄力时双刀竖在脸两侧，身体前倾。特效、伤害和蓄力时间都没有改。</p></div>
+		<div><h4>问题</h4><p>Shadow Sovereign 冲刺连锁时没有专门的特效；Super Charge 蓄力只有一圈旧光环，而且只有自己看得见。</p><p>Super Charge 蓄力时角色只是站着，因为原来的蓄力动作没有使用权限，加载不了。</p><p>技能打中的那一下，斩线和武器原有的命中特效叠在一起，斩线看不清。</p><p>斩线在冲刺途中就画出来，被人和镜头带过去，看不清。</p></div>
+		<div><h4>改动</h4><p><strong>停下后才出斩线（版本 1498）</strong>：冲刺途中只有刀光一闪，停下的一刻斩线才出现，从起点盖到终点。被斩的怪先站在原地，出线时才飞走。Boss 不等。</p><p>每只怪有一条最粗最亮的主线，头和上身不被线横过，线也不越过停下的位置。</p><p>奖励、连击数字和血条的时刻没有改。</p><p><strong>技能那一下只有斩线（版本 1446）</strong>：Super Charge 经过的每只怪、Chain Slash 击败的怪，身上只有斩线，不再叠武器特效。打不死的怪、之后的普通点击和对峙反击，只有武器特效，没有斩线。伤害、判定、连锁数、速度和蓄力都没有改。</p><p><strong>Chain Slash</strong>：冲刺连到下一只怪时，一道紫黑锯齿斩线沿真实路线贯穿两只怪，另有三道交叉在被连到的怪身上，共约 0.45 秒。</p><p><strong>Super Charge 蓄力</strong>：暗焰沿身体上卷，三条紫黑气流绕身收紧，脚下一小圈暗影；强度跟随真实进度，移动取消后 0.2 秒散掉。其他玩家现在也能看见。</p><p><strong>Super Charge 放出</strong>：每只被斩到的怪身上都有斩线，1 只怪 3 道，8 只共 24 道，最后一只收尾最重。</p><p>旧蓄力光环和放出时的霓虹球已移除。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p><p><strong>蓄力动作（版本 1412）</strong>：换成重新做的动作，蓄力时双刀竖在脸两侧，身体前倾。特效、伤害和蓄力时间都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>Super Charge 只有斩线（版本 1446）</strong>：在 dash 里真实触发，经过的怪只有斩线；打不死的大兽人，每一下只有武器特效。真 Boss：普通冲刺和对峙反击打雷魔王只有武器特效，蓄力打霜熊只有斩线。客户端没有报错。</li><li><strong>普通 Chain Slash 只有斩线</strong>：在 dash 里没蓄力冲刺，击败第一只大兽人出 2 刀，连过去 1 刀，第二只 3 刀，击败和连击都没有叠武器特效。这一项是保存版本 1451 时补测的，代码和版本 1446 相同。</li><li>dash 里都由真实按键触发。Chain Slash：冲刺连到第二只怪时，斩线贯穿两只怪。Boss 体型的怪，斩线在胸口高度。</li><li>Super Charge：站着不动自动开始蓄力，走动就取消，停下后重新蓄。没蓄满时放出，打倒 4 只和 6 只；蓄满打倒 8 只，最后一只身上斩线最多。脚下的暗影贴着地面。</li><li>和 Starfall Volley 互不影响：Shadow Sovereign 不出箭雨，Starfall Archer 不出斩线。</li><li>dash 里技能播放时最长一帧 27 毫秒。原始录像里另有 54–57 毫秒的帧，都落在人物被追击者抓到、送回大厅的时候，和技能无关。</li><li>录屏按每秒 10 帧看过：斩线都在打中怪时出现，没有残留；走动后，蓄力的暗焰马上散掉。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>Chain Slash 自己放一次，帧数少 0.5%–0.8%，在 5% 的目标内。</li><li>Super Charge 蓄力加放出，帧数少 7.2%–7.7%，<strong>超过原目标 5%</strong>。试过省开销的写法，画面会有差别，所以保留完整画面。</li><li>自己连放 10 次（7 次 Chain Slash、3 次 Super Charge），同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 20.0 毫秒。</li><li><strong>蓄力动作（版本 1412）</strong>：在 dash 里真实操作。站着不动自动蓄力，动作播放并循环；走动取消后约 0.15 秒退回待机，站定后重新蓄力，再放出正常，共两次；放出后能接上普通冲刺，打完又能重新蓄力。双刀没有穿过头和身体，没有报错。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>“只有斩线”保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。这之前的内容已在当天 13:27 上线（内容同版本 1419）。发布后还没有在线上客户端逐项核对。</li><li>Chain Slash 只在大兽人身上录到这次的新画面。</li><li>霜熊的腿会挡住一部分斩线。霜熊被蓄力一击直接打倒是原有规则，这次没有改。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li><li>测试场景里八个技能全部装好后，Super Charge 出现过一帧 71 毫秒，原因没有查明；在 dash 里没有再出现。</li><li>蓄力动作是照参考重做的，不是逐帧还原原来的动作。第二个玩家看到的样子没有测。</li><li>要挨两下的怪（例如 Brute），第二下打倒后没有连到下一只，所以没有斩线。这次没有改触发条件，是游戏原有的行为，具体是哪条规则没有查。</li><li>没有测：只蓄 1–2 格就放出、斩击试炼的怪、窄路和室内。</li><li>按之前的要求，不做隐身、不让全场变暗、没有冲击波纹。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li></ul>
+	<ul class="checks"><li><strong>版本 1498</strong>：停下后线才出现，盖住整段，然后散完。Super Charge 蓄满放出，4 只全部打倒。在 dash 里实测，客户端和服务器都没有报错。</li><li>声音：切的时候最响约 -14.2 dB，线出现时约 -11.7 dB。</li><li><strong>Super Charge 只有斩线（版本 1446）</strong>：在 dash 里真实触发，经过的怪只有斩线；打不死的大兽人，每一下只有武器特效。真 Boss：普通冲刺和对峙反击打雷魔王只有武器特效，蓄力打霜熊只有斩线。客户端没有报错。</li><li><strong>普通 Chain Slash 只有斩线</strong>：在 dash 里没蓄力冲刺，击败第一只大兽人出 2 刀，连过去 1 刀，第二只 3 刀，击败和连击都没有叠武器特效。这一项是保存版本 1451 时补测的，代码和版本 1446 相同。</li><li>dash 里都由真实按键触发。Chain Slash：冲刺连到第二只怪时，斩线贯穿两只怪。Boss 体型的怪，斩线在胸口高度。</li><li>Super Charge：站着不动自动开始蓄力，走动就取消，停下后重新蓄。没蓄满时放出，打倒 4 只和 6 只；蓄满打倒 8 只，最后一只身上斩线最多。脚下的暗影贴着地面。</li><li>和 Starfall Volley 互不影响：Shadow Sovereign 不出箭雨，Starfall Archer 不出斩线。</li><li>dash 里技能播放时最长一帧 27 毫秒。原始录像里另有 54–57 毫秒的帧，都落在人物被追击者抓到、送回大厅的时候，和技能无关。</li><li>录屏按每秒 10 帧看过：斩线都在打中怪时出现，没有残留；走动后，蓄力的暗焰马上散掉。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>Chain Slash 自己放一次，帧数少 0.5%–0.8%，在 5% 的目标内。</li><li>Super Charge 蓄力加放出，帧数少 7.2%–7.7%，<strong>超过原目标 5%</strong>。试过省开销的写法，画面会有差别，所以保留完整画面。</li><li>自己连放 10 次（7 次 Chain Slash、3 次 Super Charge），同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 20.0 毫秒。</li><li><strong>蓄力动作（版本 1412）</strong>：在 dash 里真实操作。站着不动自动蓄力，动作播放并循环；走动取消后约 0.15 秒退回待机，站定后重新蓄力，再放出正常，共两次；放出后能接上普通冲刺，打完又能重新蓄力。双刀没有穿过头和身体，没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>这次的改动保存在版本 1498，<strong>还没有发布</strong>，线上现在是改动前的样子。</li><li>声音只量过大小，好不好听还没有人听过。</li><li>连点很快时，上一段斩线多半在镜头背后，只看到一闪。</li><li>版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。</li><li>“只有斩线”保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。这之前的内容已在当天 13:27 上线（内容同版本 1419）。发布后还没有在线上客户端逐项核对。</li><li>Chain Slash 只在大兽人身上录到这次的新画面。</li><li>霜熊的腿会挡住一部分斩线。霜熊被蓄力一击直接打倒是原有规则，这次没有改。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li><li>测试场景里八个技能全部装好后，Super Charge 出现过一帧 71 毫秒，原因没有查明；在 dash 里没有再出现。</li><li>蓄力动作是照参考重做的，不是逐帧还原原来的动作。第二个玩家看到的样子没有测。</li><li>要挨两下的怪（例如 Brute），第二下打倒后没有连到下一只，所以没有斩线。这次没有改触发条件，是游戏原有的行为，具体是哪条规则没有查。</li><li>没有测：只蓄 1–2 格就放出、斩击试炼的怪、窄路和室内。</li><li>按之前的要求，不做隐身、不让全场变暗、没有冲击波纹。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li></ul>
 
-	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/chain-slash-poster.jpg" src="media/2026-12-24/skills-1498/chain-slash.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Chain Slash</strong>：跟随镜头，再是侧面<strong>半速</strong>（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/chain-slash.mp4" download>下载 MP4(1.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/super-charge-poster.jpg" src="media/2026-12-24/skills-1498/super-charge.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Super Charge</strong>：蓄满后放出（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/super-charge.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/chain-slash-lines-only-poster.jpg" src="media/2026-12-24/class-skills/chain-slash-lines-only.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>普通 Chain Slash 只有斩线</strong>（版本 1446）：依次是跟随镜头、侧面各连斩两只大兽人；最后是打不死的大兽人，每一下只有武器特效，没有斩线 <a class="dl" href="media/2026-12-24/class-skills/chain-slash-lines-only.mp4" download>下载 MP4(2.4 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>普通 Chain Slash 只有斩线</strong>（版本 1446）：依次是跟随镜头、侧面各连斩两只大兽人；最后是打不死的大兽人，每一下只有武器特效，没有斩线 <a class="dl" href="media/2026-12-24/class-skills/chain-slash-lines-only.mp4" download>下载 MP4(2.4 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/super-charge-lines-only-poster.jpg" src="media/2026-12-24/class-skills/super-charge-lines-only.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Super Charge 只有斩线</strong>（版本 1446）：两次蓄力后放出，跟随镜头，经过的怪身上只有紫黑斩线，没有武器特效 <a class="dl" href="media/2026-12-24/class-skills/super-charge-lines-only.mp4" download>下载 MP4(5.2 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Super Charge 只有斩线</strong>（版本 1446）：两次蓄力后放出，跟随镜头，经过的怪身上只有紫黑斩线，没有武器特效 <a class="dl" href="media/2026-12-24/class-skills/super-charge-lines-only.mp4" download>下载 MP4(5.2 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/chain-slash-poster.jpg" src="media/2026-12-24/class-skills/chain-slash.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Chain Slash</strong>（Shadow Sovereign，版本 1446 改动前）：主镜头和侧面，都是连到第二只怪。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/chain-slash.mp4" download>下载 MP4(1.4 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Chain Slash</strong>（Shadow Sovereign，版本 1446 改动前）：主镜头和侧面，都是连到第二只怪。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/chain-slash.mp4" download>下载 MP4(1.4 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/super-charge-poster.jpg" src="media/2026-12-24/class-skills/super-charge.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Super Charge</strong>（版本 1412）：主镜头蓄力、放出，再接普通冲刺；正面蓄力；侧面走动取消、重新蓄力、放出；最后是取消和重新蓄力的<strong>半速重放</strong> <a class="dl" href="media/2026-12-24/class-skills/super-charge.mp4" download>下载 MP4(6.6 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Super Charge</strong>（版本 1412）：主镜头蓄力、放出，再接普通冲刺；正面蓄力；侧面走动取消、重新蓄力、放出；最后是取消和重新蓄力的<strong>半速重放</strong> <a class="dl" href="media/2026-12-24/class-skills/super-charge.mp4" download>下载 MP4(6.6 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/super-charge-release-poster.jpg" src="media/2026-12-24/class-skills/super-charge-release.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Super Charge 放出</strong>（版本 1298，换蓄力动作之前）：依次是蓄力近景（走动取消，再重新蓄）、蓄满放出 8 只的主镜头和收尾侧面、没蓄满放出 4 只。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/super-charge-release.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Super Charge 放出</strong>（版本 1298，换蓄力动作之前）：依次是蓄力近景（走动取消，再重新蓄）、蓄满放出 8 只的主镜头和收尾侧面、没蓄满放出 4 只。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/super-charge-release.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="skill-unstoppable-lighter">
