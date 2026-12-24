@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>104</b><span>项修复与更新</span></li>
 		<li><b>164</b><span>张截图与参考图</span></li>
-		<li><b>161</b><span>段验证录屏</span></li>
+		<li><b>162</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -1240,20 +1240,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">21</span>
 		<div>
 			<h3>第 12 关 狼人头领：统一咆哮开场，只保留一种攻击</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1241</span><span class="tag">已发布 · 同版本 1419</span><span class="tag">Boss 对峙</span><span class="tag">Boss 技能</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1432</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">Boss 技能</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>对峙开场的准备动作和出招不统一，特效没有对准玩家，或在镜头里看不完整。</p></div>
-		<div><h4>改动</h4><p>开场换成咆哮，攻击保留扑爪。</p><p>每一下抓痕都落到玩家身上，脚下留下爪痕和尘土。</p><p>抓痕接成连续的弧线，不再断成一截一截；地面亮圆盘换成边缘渐隐的柔光。</p><p>调整身体比例，和其他 Boss 更接近：手臂短约 15%、粗约 13%，腿短约 8%、粗约 10%，躯干宽约 11%，头大约 10%；总高、造型和贴图都没有变。</p><p>动作跟着新比例重算，新录像里抓痕从前爪处出来，咆哮抬头时脖子没有空隙。</p><p>落地的尘土、白光和小烟团接近地面时逐渐变淡，不再被地面切成一条直线；数量、位置、大小、时刻和颜色都没有变。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p></div>
+		<div><h4>问题</h4><p>对峙开场的准备动作和出招不统一，特效没有对准玩家，或在镜头里看不完整。</p><p>判定条还在走时，Boss 就已经放慢着开始冲刺，看起来又慢又拖。</p></div>
+		<div><h4>改动</h4><p>开场换成咆哮，攻击保留扑爪。</p><p>每一下抓痕都落到玩家身上，脚下留下爪痕和尘土。</p><p>抓痕接成连续的弧线，不再断成一截一截；地面亮圆盘换成边缘渐隐的柔光。</p><p>调整身体比例，和其他 Boss 更接近：手臂短约 15%、粗约 13%，腿短约 8%、粗约 10%，躯干宽约 11%，头大约 10%；总高、造型和贴图都没有变。</p><p>动作跟着新比例重算，新录像里抓痕从前爪处出来，咆哮抬头时脖子没有空隙。</p><p>落地的尘土、白光和小烟团接近地面时逐渐变淡，不再被地面切成一条直线；数量、位置、大小、时刻和颜色都没有变。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p><p><strong>判定条期间原地蓄力，结束后全速冲（版本 1432）</strong>：放出攻击后的动作加快到 1.37 倍，三次挥爪仍然分得清。判定条、绿区、伤害、咆哮和停步位置都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>真实对峙中近 45、中 80、远 118 格各打一次，抽帧看到每下抓痕都扫到玩家。（改体型之前测的）</li><li>装好补丁后再打一次：爪痕连续，没有亮圆盘。（改体型之前测的）</li><li>反击并重新锁定成功。（改体型之前测的）</li><li>录像里，不按时攻击打到玩家身上；反击成功时攻击被打断，随后重新锁定并冲刺穿过。</li><li>版本 1239 实测，玩家离 54、80 格：玩家没有一帧出画；攻击时画面变化最多约 45%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.60–0.63。</li><li>三段录屏抽帧看过，出招阶段每 0.1 秒看一帧：特效从出现到消失都录到了，没有被柱子或岩石挡住，没有看到直边，体型前后一致。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。发布后还没有在线上客户端里核对画面。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>抓痕的走向和素材不同，是特意调整成落到玩家身上。</li><li>普通战斗没有重测。</li><li>直边的检查是用真脚本和真贴图离线逐帧计算的，按平地算；斜坡和台阶没有测。</li><li>主镜头画面偏暗，玩家站在阴影里，不容易看清。</li><li>这次重录没有同时记录护盾读数。</li></ul>
+	<ul class="checks"><li>真实对峙中近 45、中 80、远 118 格各打一次，抽帧看到每下抓痕都扫到玩家。（改体型之前测的）</li><li>装好补丁后再打一次：爪痕连续，没有亮圆盘。（改体型之前测的）</li><li>反击并重新锁定成功。（改体型之前测的）</li><li>录像里，不按时攻击打到玩家身上；反击成功时攻击被打断，随后重新锁定并冲刺穿过。</li><li>版本 1239 实测，玩家离 54、80 格：玩家没有一帧出画；攻击时画面变化最多约 45%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.60–0.63。</li><li>三段录屏抽帧看过，出招阶段每 0.1 秒看一帧：特效从出现到消失都录到了，没有被柱子或岩石挡住，没有看到直边，体型前后一致。</li><li><strong>冲刺（版本 1432）真实触发</strong>：主镜头和侧面各一次不反击，都离狼人头领 119 格，各掉 1 格护盾；反击成功 4 次，都没有掉护盾。普通战斗里还手 1 次，护盾 3 变 2。判定条期间 Boss 留在原地，Boss 和玩家都在主镜头画面里，反击后动作衔接正常。控制台没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>冲刺的改动保存在版本 1432，还没有发布。这之前的内容已随 2026-12-24 13:27 的发布上线（内容同版本 1419），发布后还没有在线上客户端里核对画面。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>抓痕的走向和素材不同，是特意调整成落到玩家身上。</li><li>普通战斗没有重测。</li><li>直边的检查是用真脚本和真贴图离线逐帧计算的，按平地算；斜坡和台阶没有测。</li><li>主镜头画面偏暗，玩家站在阴影里，不容易看清。</li><li>这次重录没有同时记录护盾读数。</li><li>有一次对峙在咆哮途中自己结束，没有出判定条，原因没有找到；这次改的代码只在判定条结束后才执行。之后连续 4 次都正常。</li><li>冲刺改过之后，没有在手机和低画质下测。冲刺中途被打断只在测试窗口里测过。加快的数字是测试窗口里量的，在 dash 里只看了画面和阶段时间。</li></ul>
 	<div class="tablewrap"><table><caption>狼人各部位尺寸（格，模板比例，宽 × 高 × 厚）</caption><thead><tr><th scope="col">部位</th><th scope="col">改前</th><th scope="col">改后</th></tr></thead><tbody><tr><td>头</td><td>2.85 × 3.01 × 3.42</td><td>3.14 × 3.31 × 3.76</td></tr><tr><td>躯干</td><td>3.76 × 4.86 × 3.12</td><td>4.18 × 4.94 × 3.28</td></tr><tr><td>右臂</td><td>1.94 × 5.02 × 1.90</td><td>2.20 × 4.25 × 2.15</td></tr><tr><td>左臂</td><td>1.93 × 5.02 × 1.95</td><td>2.19 × 4.25 × 2.20</td></tr><tr><td>双腿</td><td>1.82 × 4.46 × 2.01</td><td>2.00 × 4.11 × 2.06</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-23/boss/werewolf-packlord-dash-poster.jpg" src="media/2026-12-23/boss/werewolf-packlord-dash.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>狼人头领</strong> · 版本 1432：主镜头不反击、主镜头反击成功、侧面机位不反击；最后是侧面录像的攻击部分，<strong>半速重放</strong> <a class="dl" href="media/2026-12-23/boss/werewolf-packlord-dash.mp4" download>下载 MP4(9.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/boss/werewolf-packlord-poster.jpg" src="media/2026-12-23/boss/werewolf-packlord.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>狼人头领</strong> · 版本 1241：不反击、反击成功、侧面机位，三段完整对峙 <a class="dl" href="media/2026-12-23/boss/werewolf-packlord.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>狼人头领 · 冲刺改动前</strong> · 版本 1241：不反击、反击成功、侧面机位，三段完整对峙 <a class="dl" href="media/2026-12-23/boss/werewolf-packlord.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
 </figure>
 <figure class="shot wide">
 	<a href="media/2026-12-23/boss/werewolf-packlord-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/werewolf-packlord-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（侧面机位），同一姿势 6 个时刻。抓痕走向不同，是特意调整成落到玩家身上。"></a>
