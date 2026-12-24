@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪、技能大改（版本 1498）",
-      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪、技能大改（版本 1498、1507）",
+      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。 **之后又保存了版本 1507，同样尚未发布**：Stealth Step 和 Lance Charge 打 Boss 时停在 Boss 身前，不再落到身后被挡住。",
       "fixes": [
         {
           "id": "small-monsters-first",
@@ -129,7 +129,7 @@
           "short": "16 个职业武器合集",
           "title": "全部 16 个职业武器合集：普通攻击和每个战斗技能，一段看完",
           "tags": [
-            "已保存 · 版本 1498",
+            "已保存 · 版本 1507",
             "未发布",
             "合集视频",
             "职业武器",
@@ -143,10 +143,10 @@
             "职业武器和技能的改动分散在很多条目里，想从头到尾看一遍 16 个职业，得逐条去找。"
           ],
           "fix": [
-            "一段 3 分 03 秒的合集，按稀有度从低到高排，每个职业一节。每节开头有片头卡：职业名、等级和技能名。",
+            "一段 3 分 07 秒的合集，按稀有度从低到高排，每个职业一节。每节开头有片头卡：职业名、等级和技能名。",
             "每节依次是普通攻击、每个战斗技能的原速片段，再给最快的技能接一段 0.5 倍慢放。左上角写明正在放的是什么。",
             "远程技能分两种情况：能击败的怪，和一下打不死的怪。现在都是先原地放，怪飞起后人再冲过去。",
-            "**12 月 24 日晚换了 35 段**：技能改过以后（版本 1498，未发布）重新录的，名称也跟着换了。各项改动见对应的条目。"
+            "**12 月 24 日晚换了 35 段，又加了 2 段打 Boss 的**：技能改过以后重新录的，名称也跟着换了。各项改动见对应的条目。"
           ],
           "table": {
             "caption": "每个职业从第几秒开始",
@@ -191,80 +191,80 @@
                 "Gate Lancer",
                 "C-Rank",
                 "Lance Charge",
-                "—"
+                "有"
               ],
               [
-                "0:44",
+                "0:47",
                 "Stealth Assassin",
                 "B-Rank",
                 "Stealth Step",
-                "重录中"
+                "有"
               ],
               [
-                "0:52",
+                "0:57",
                 "Iron Wall Tanker",
                 "B-Rank",
                 "Unstoppable",
                 "—"
               ],
               [
-                "1:01",
+                "1:06",
                 "Ricochet Ranger",
                 "B-Rank",
                 "Double Jump、Ricochet Arrow",
                 "—"
               ],
               [
-                "1:12",
+                "1:17",
                 "Hound Tamer",
                 "A-Rank",
                 "High Jump、Feeding Frenzy",
                 "有"
               ],
               [
-                "1:24",
+                "1:29",
                 "Berserker",
                 "A-Rank",
                 "Charge、Rampage",
                 "—"
               ],
               [
-                "1:35",
+                "1:40",
                 "Saint",
                 "A-Rank",
                 "Double Jump、Chain Blessing",
                 "—"
               ],
               [
-                "1:49",
+                "1:53",
                 "Starfall Archer",
                 "S-Rank",
                 "Sky Step、Starfall Volley",
                 "有"
               ],
               [
-                "2:04",
+                "2:08",
                 "Blood Knight",
                 "S-Rank★",
                 "Double Jump、Momentum、Crimson Harvest",
                 "—"
               ],
               [
-                "2:16",
+                "2:21",
                 "Ruler's Vessel",
                 "National★",
                 "Sky Step、Charge、Twin Judgement、Wings of Light",
                 "有"
               ],
               [
-                "2:36",
+                "2:41",
                 "Frost Monarch's Heir",
                 "National",
                 "Sky Step、Glacier Chain、Frozen Revival",
                 "—"
               ],
               [
-                "2:48",
+                "2:53",
                 "Shadow Sovereign",
                 "National★",
                 "Double Jump、Chain Slash、Super Charge",
@@ -274,14 +274,14 @@
           },
           "verified": [
             "16 个职业的全部战斗技能都在片子里，名字和等级与游戏里一致。",
-            "35 段是在版本 1498 上重录的；其余沿用之前的录屏，对应的画面没有再改。Berserker 和 Ruler's Vessel 的 Charge 只是改了名字，用的是原来的录像。",
+            "35 段是在版本 1498 上重录的，Stealth Step 和 Lance Charge 打 Boss 的两段是在版本 1507 上录的；其余沿用之前的录屏，对应的画面没有再改。Berserker 和 Ruler's Vessel 的 Charge 只是改了名字，用的是原来的录像。",
             "整片按每秒 4 帧抽查过，顺序和标签都对，没有玩家名。",
             "每个接头的声音都做了淡入淡出，并逐个测过接头前后的波形，没有突跳。最响处也压低了一点，避免破音。"
           ],
           "gaps": [
-            "片子里是版本 1498 的样子，**还没有发布**，和线上现在的不一样。",
+            "片子里是版本 1507 的样子，**还没有发布**，和线上现在的不一样。",
             "Apprentice Mage、Hound Tamer、Starfall Archer 和 Ruler's Vessel 没有单独的普通攻击片段，因为它们每次攻击都会放出技能。",
-            "只有 5 个职业有 Boss 片段。Stealth Assassin 打 Boss 的那段先拿掉了：Stealth Step 对大 Boss 出手后，人会落在 Boss 身后被挡住，正在改，改好后重录补上。",
+            "只有 7 个职业有 Boss 片段。",
             "Gate Lancer 和 Saint 的普通攻击片段里，会有追赶玩家的怪从旁边经过。",
             "声音只用测量检查过，没有人从头听一遍。",
             "全部在 Roblox Studio 里录制，没有在手机或正式服务器上录。"
@@ -291,7 +291,7 @@
               "type": "video",
               "src": "media/2026-12-24/class-weapons/all-class-weapons.mp4",
               "poster": "media/2026-12-24/class-weapons/all-class-weapons-poster.jpg",
-              "caption": "**全部 16 个职业武器合集**，3 分 03 秒，有声音（版本 1498）。每个职业的开始时间见上面的表。",
+              "caption": "**全部 16 个职业武器合集**，3 分 07 秒，有声音（版本 1507）。每个职业的开始时间见上面的表。",
               "wide": true,
               "audible": true
             }
