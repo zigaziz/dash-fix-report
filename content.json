@@ -529,6 +529,14 @@
               "caption": "**Super Charge**（版本 1412）：主镜头蓄力、放出，再接普通冲刺；正面蓄力；侧面走动取消、重新蓄力、放出；最后是取消和重新蓄力的**半速重放**",
               "wide": true,
               "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/super-charge-release.mp4",
+              "poster": "media/2026-12-24/class-skills/super-charge-release-poster.jpg",
+              "caption": "**Super Charge 放出**（版本 1298，换蓄力动作之前）：依次是蓄力近景（走动取消，再重新蓄）、蓄满放出 8 只的主镜头和收尾侧面、没蓄满放出 4 只。每段先放原速，再放 0.25 倍慢放（角上有标注）",
+              "wide": true,
+              "audible": true
             }
           ]
         },
