@@ -9,9 +9,69 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示。",
       "fixes": [
+        {
+          "id": "rebirth-ready-notice",
+          "short": "可以转生的提示",
+          "title": "“You can rebirth now!” 只在真的变成可以转生时才响",
+          "tags": [
+            "已保存 · 版本 1446",
+            "未发布",
+            "音效",
+            "缺陷修复"
+          ],
+          "labels": {
+            "fix": "改动"
+          },
+          "problem": [
+            "进游戏时如果已经够级，加载界面一消失就会响一声转生提示音，新存档的片头开头也可能听到。"
+          ],
+          "fix": [
+            "进游戏时已经能转生：进大厅后只出现一次 “You can rebirth now!”，不响声。",
+            "加载界面、片头和教程期间不出字、不响声，之后也不补。",
+            "玩的过程中从不够级升到够级：照常出字并响一声；转生后再次够级也一样。",
+            "原因：脚本进游戏时先假定还不能转生，加载界面一消失就检查，已经够级的存档会被当成刚刚够级。只改了 `RebirthNotifyController`。"
+          ],
+          "verified": [
+            "**在 dash 里实测**，结果见下表。客户端没有报错。",
+            "另外用真的提示脚本离线核对了 9 种情况（等级和状态是模拟的），包括教程里够级、转生后再次够级、重玩教程，都符合上面的规则。",
+            "同一批测试里，服务器有一轮出现 1 条 Roblox 存档服务的临时错误（InternalServerError），和改动无关，之后几轮没有再出现。"
+          ],
+          "gaps": [
+            "保存在版本 1446，还没有发布。",
+            "没有附录像：录到的两段里有大厅排行榜和头顶名牌，会露出玩家名，所以不公开。",
+            "片头之后的教程画面没有在 dash 里看，只有离线核对。",
+            "没有测：死亡和换角色之后的情况（只读过代码），以及手机。"
+          ],
+          "table": {
+            "caption": "dash 里的实测结果",
+            "head": [
+              "情况",
+              "文字",
+              "声音"
+            ],
+            "rows": [
+              [
+                "新存档，加载和片头全程",
+                "不出现",
+                "不响"
+              ],
+              [
+                "已能转生的老存档，进大厅后",
+                "出现一次",
+                "不响"
+              ],
+              [
+                "玩的过程中从不够级升到够级",
+                "出现一次",
+                "响一次"
+              ]
+            ]
+          },
+          "media": []
+        },
         {
           "id": "loading-sound",
           "short": "加载界面的声音",
@@ -43,7 +103,7 @@
           "gaps": [
             "改动保存在版本 1439，还没有发布。",
             "没有测：正式服务器、手机、手柄，以及从别的服务器传送进来。",
-            "新存档进片头时，会响一声“可以重生了”的提示音。这是原来就有的，全新玩家不该听到，还没有修。",
+            "新存档进片头时会响一声转生提示音，这是原来就有的，已在版本 1446 修好，见“可以转生的提示”。",
             "音乐滑块在 0 时，正好按在滑条最左端会拖不动，稍微往右一点就行。这也是原来就有的，没有改。",
             "没有附改动前的录像。"
           ],
