@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>103</b><span>项修复与更新</span></li>
 		<li><b>159</b><span>张截图与参考图</span></li>
-		<li><b>145</b><span>段验证录屏</span></li>
+		<li><b>147</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -145,7 +145,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收<span class="cnt">19 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1365），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。</p>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1382），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。</p>
 
 	</header>
 <section class="fix" id="fx-texture-memory">
@@ -556,17 +556,17 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">19</span>
 		<div>
-			<h3>无尽模式实跑三局：发怒、大招和结算都正常，找到的 3 个问题已修好</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1365</span><span class="tag">未发布</span><span class="tag">无尽模式</span><span class="tag">缺陷修复</span><span class="tag">验收测试</span></p>
+			<h3>无尽模式实跑三局：发怒、大招和结算都正常，找到的问题已修好</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1382</span><span class="tag">未发布</span><span class="tag">无尽模式</span><span class="tag">缺陷修复</span><span class="tag">验收测试</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>最近改了很多技能和 Boss 特效，也修了镜头，但一直没有在无尽模式里完整跑过。</p><p><strong>实跑找到 3 个问题</strong>：没够到下一个平台时，人会陷进一块平台里走不动，然后被抓；Loot Storm 提示和距离数字叠在一起，两个都看不清；Welcome back 窗口可能藏在“继续上一局”后面，进了无尽还挡在屏幕中间，点不到，人会被抓。</p></div>
-		<div><h4>测了什么、改了什么</h4><p><strong>验收（版本 1343）</strong>：用测试存档从传送门进无尽模式，真实按键和点击，Boss 真打，完整跑了 3 局。另外在关卡里被追击者抓到、免费复活后，再各放一次 Unstoppable 和 Frozen Revival。</p><p><strong>平台</strong>：陷住是因为会消失的平台重新变实心时，人正好在平台里面。现在头高出板面就被抬到板上站好；头低于板面时，平台先让人通过，等人离开再变实心。正常关卡里会消失、会塌的平台也一起修了。</p><p><strong>横幅</strong>：无尽模式里，Red Gate、Loot Storm、Server Boost 的提示改排在怒气（Anger）下面，不再压住距离数字。手机上只占一行，约每 4 秒轮换一条。</p><p><strong>开场窗口</strong>：一次只出一个；进关卡或进无尽时自动收起，奖励保留，回大厅后再弹出。</p></div>
+		<div><h4>问题</h4><p>最近改了很多技能和 Boss 特效，也修了镜头，但一直没有在无尽模式里完整跑过。</p><p><strong>实跑找到 3 个问题</strong>：没够到下一个平台时，人会陷进一块平台里走不动，然后被抓；Loot Storm 提示和距离数字叠在一起，两个都看不清；Welcome back 窗口可能藏在“继续上一局”后面，进了无尽还挡在屏幕中间，点不到，人会被抓。</p><p>后来又发现两处：Daily Rewards、Update Logs 和 Season results 自动弹出后，进无尽也会一直盖住画面；Red Gate 开着时，无尽模式里有几秒地面接近全黑。</p></div>
+		<div><h4>测了什么、改了什么</h4><p><strong>验收（版本 1343）</strong>：用测试存档从传送门进无尽模式，真实按键和点击，Boss 真打，完整跑了 3 局。另外在关卡里被追击者抓到、免费复活后，再各放一次 Unstoppable 和 Frozen Revival。</p><p><strong>平台</strong>：陷住是因为会消失的平台重新变实心时，人正好在平台里面。现在头高出板面就被抬到板上站好；头低于板面时，平台先让人通过，等人离开再变实心。正常关卡里会消失、会塌的平台也一起修了。</p><p><strong>横幅</strong>：无尽模式里，Red Gate、Loot Storm、Server Boost 的提示改排在怒气（Anger）下面，不再压住距离数字。手机上只占一行，约每 4 秒轮换一条。</p><p><strong>开场窗口</strong>：一次只出一个；进关卡或进无尽时自动收起，奖励保留，回大厅后再弹出。</p><p><strong>大厅自动弹窗（版本 1382）</strong>：Daily Rewards、Update Logs、Season results 也改成进关卡或进无尽时自动收起，回大厅后再弹出，奖励保留。有存档时按 E 进无尽，它们先让开，只显示“继续上一局”的询问。</p><p><strong>Red Gate 过暗（版本 1382）</strong>：已修，见“Red Gate 不再过暗”。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>大招</strong>：27 次都正常起手和落地，镜头每次都回到玩家身上。</li><li><strong>发怒</strong>：1–4 级都是打赢 Boss 后正常触发，边缘闪光、提速字样和宝箱都在，画面没有被压暗，录像见“Red Gate 不再过暗”。修补后又跑了一局 5,022 米，5 级也正常触发。</li><li><strong>流畅度</strong>：平均每帧 16.7–17.1 毫秒，约 60 帧（电脑，一个人）。</li><li><strong>音乐</strong>：大厅、无尽、大厅之间切换约 1 秒，回来后只剩大厅音乐。</li><li><strong>结算</strong>：分数、5 个宝箱一键打开、回大厅都正常，没有报错。</li><li><strong>没有写入线上排行榜</strong>：测试最高 51,649 分，榜上这个测试账号的记录没有变，线上存档也没有变。</li><li><strong>复活以后</strong>：Unstoppable 和 Frozen Revival 都正常，放完收得干净。</li><li><strong>平台（版本 1365）</strong>：第 26 关让平台在多段对峙中消失，再打完松开，有效的 5 次全部站到板上，能走能跳。第 16 关把人放进板里，头高出板面的 3 次都被抬上来，头低于板面的 2 次都没有被夹住。冲刺和大招落到正在恢复的平台上也站得住。</li><li><strong>横幅（版本 1365）</strong>：电脑上三条同时出现，跑到 5,022 米；怒气满级后多出奖励箱条，三条一起下移，也没有重叠。手机模拟横屏跑到 1,308 米，两条轮流显示，不挡画面中间。大厅和普通关卡里位置正常。</li><li><strong>开场窗口（版本 1365）</strong>：Welcome back 开着进第 5 关、进无尽，0.6 秒内自动收起，点击和冲刺正常。回大厅后再弹出，领一次到账一次，之后不再弹。“继续上一局”被自动收起不算拒绝，下次进游戏还会问。</li><li>修补后控制台没有新的错误或警告，榜单和真实存档没有变。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>陷进平台的问题，修补后是在第 26 关和第 16 关验证的，没有在无尽模式里原样重现。第 26 关另有一次松开时被追击者抓到，作废不算。第 16 关是用测试代码把人放进板里，塌陷和恢复由游戏触发。</li><li>第 16 关有一个平台中间穿过结界，在那里不会被抬起，只会让人通过；平台还没恢复时冲过去，会被送回起点（游戏原有规则）。</li><li>三条横幅同时在，又刚打完多段怪时，放大的“0”会蹭到第三条，不到 0.2 秒。飘起的“+20”有时从横幅上飘过，以前就有，没改。</li><li>横幅由测试代码只在测试服务器里打开，Server Boost 只改了显示的数值，没有购买。</li><li>点“继续上一局”的 Continue 后，Welcome back 会在黑幕后面短暂打开约 0.4 秒，录像里看不到。Cores saved 窗口没有触发，没测。</li><li><strong>正在修</strong>：Red Gate 事件期间触发发怒 5 级时，有几秒画面过暗，地面接近全黑。平时的 5 级亮度没有单独测过。</li><li><strong>无尽模式里的复活没有测</strong>：它要花 Robux，没有点。</li><li>和真人玩有差别：卡住，或下一只怪太远、太高时，测试脚本会把人移到怪前面。三局分别移了 18、15、2 次。</li><li>跑动中最慢的一帧是 48 毫秒。另有一次 171 毫秒，正好在切换录像的时候。</li><li>第 2 局有 2 次大招结束后，镜头约 0.5 秒没人接管，由兜底归还。应该是测试工具读数时碰到的，第 3 局不读数就没有出现；这是推断。</li><li>手机只在 Studio 里模拟，冲刺由测试代码触发，不是真的点屏幕；没测三条横幅，也没测怒气满级。没有用真手机测过，也没有测两名玩家。</li></ul>
+	<ul class="checks"><li><strong>大招</strong>：27 次都正常起手和落地，镜头每次都回到玩家身上。</li><li><strong>发怒</strong>：1–4 级都是打赢 Boss 后正常触发，边缘闪光、提速字样和宝箱都在，画面没有被压暗，录像见“Red Gate 不再过暗”。修补后又跑了一局 5,022 米，5 级也正常触发。</li><li><strong>流畅度</strong>：平均每帧 16.7–17.1 毫秒，约 60 帧（电脑，一个人）。</li><li><strong>音乐</strong>：大厅、无尽、大厅之间切换约 1 秒，回来后只剩大厅音乐。</li><li><strong>结算</strong>：分数、5 个宝箱一键打开、回大厅都正常，没有报错。</li><li><strong>没有写入线上排行榜</strong>：测试最高 51,649 分，榜上这个测试账号的记录没有变，线上存档也没有变。</li><li><strong>复活以后</strong>：Unstoppable 和 Frozen Revival 都正常，放完收得干净。</li><li><strong>平台（版本 1365）</strong>：第 26 关让平台在多段对峙中消失，再打完松开，有效的 5 次全部站到板上，能走能跳。第 16 关把人放进板里，头高出板面的 3 次都被抬上来，头低于板面的 2 次都没有被夹住。冲刺和大招落到正在恢复的平台上也站得住。</li><li><strong>横幅（版本 1365）</strong>：电脑上三条同时出现，跑到 5,022 米；怒气满级后多出奖励箱条，三条一起下移，也没有重叠。手机模拟横屏跑到 1,308 米，两条轮流显示，不挡画面中间。大厅和普通关卡里位置正常。</li><li><strong>开场窗口（版本 1365）</strong>：Welcome back 开着进第 5 关、进无尽，0.6 秒内自动收起，点击和冲刺正常。回大厅后再弹出，领一次到账一次，之后不再弹。“继续上一局”被自动收起不算拒绝，下次进游戏还会问。</li><li>修补后控制台没有新的错误或警告，榜单和真实存档没有变。</li><li><strong>Daily Rewards（版本 1382）</strong>：开着进无尽、进第 5 关都会自动收起，能正常冲刺，不会误领。回大厅后再弹出，领一次到账一次（5 个 Job Shards、1 瓶 2x Mana Potion），之后不再弹。询问时选 Not now，Daily 会再出来。</li><li><strong>Update Logs 和 Season results（版本 1382）</strong>：同样自动收起，回大厅后再弹出。Update Logs 关掉后不再弹；Season results 排在询问之后，奖励只领到一次。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>陷进平台的问题，修补后是在第 26 关和第 16 关验证的，没有在无尽模式里原样重现。第 26 关另有一次松开时被追击者抓到，作废不算。第 16 关是用测试代码把人放进板里，塌陷和恢复由游戏触发。</li><li>第 16 关有一个平台中间穿过结界，在那里不会被抬起，只会让人通过；平台还没恢复时冲过去，会被送回起点（游戏原有规则）。</li><li>三条横幅同时在，又刚打完多段怪时，放大的“0”会蹭到第三条，不到 0.2 秒。飘起的“+20”有时从横幅上飘过，以前就有，没改。</li><li>横幅由测试代码只在测试服务器里打开，Server Boost 只改了显示的数值，没有购买。</li><li>点“继续上一局”的 Continue 后，Welcome back 会在黑幕后面短暂打开约 0.4 秒，录像里看不到。Cores saved 窗口没有触发，没测。</li><li>询问窗口刚出现时，会和正在收起的 Daily 或 Season results 重叠约 0.1 到 0.2 秒。</li><li><strong>还没处理</strong>：领到新职业后的展示如果没点 Nice 就进无尽，展示会一直盖着画面。</li><li>自动弹窗用独立的测试存档测：Season results 用游戏自带的测试入口触发，Daily 的天数用管理员功能设置，Update Logs 改了测试存档的已读记录和首次加入日期。没在手机上测，第 7 天 Daily 的职业抽取也没测。</li><li><strong>无尽模式里的复活没有测</strong>：它要花 Robux，没有点。</li><li>和真人玩有差别：卡住，或下一只怪太远、太高时，测试脚本会把人移到怪前面。三局分别移了 18、15、2 次。</li><li>跑动中最慢的一帧是 48 毫秒。另有一次 171 毫秒，正好在切换录像的时候。</li><li>第 2 局有 2 次大招结束后，镜头约 0.5 秒没人接管，由兜底归还。应该是测试工具读数时碰到的，第 3 局不读数就没有出现；这是推断。</li><li>手机只在 Studio 里模拟，冲刺由测试代码触发，不是真的点屏幕；没测三条横幅，也没测怒气满级。没有用真手机测过，也没有测两名玩家。</li></ul>
 	<div class="tablewrap"><table><caption>修补前验收的三局（版本 1343）</caption><thead><tr><th scope="col">局</th><th scope="col">距离</th><th scope="col">追击者发怒</th><th scope="col">大招</th><th scope="col">怎么结束</th></tr></thead><tbody><tr><td>第 1 局</td><td>3578 米</td><td>1–4 级</td><td>9 次</td><td>护盾用完，被怪反击倒下</td></tr><tr><td>第 2 局</td><td>3973 米</td><td>1–4 级</td><td>10 次</td><td>被追击者抓到</td></tr><tr><td>第 3 局</td><td>3153 米</td><td>1–3 级</td><td>8 次</td><td>测试时间到，站着让追击者抓</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/endless-platform-poster.jpg" src="media/2026-12-24/class-skills/endless-platform.mp4"></video>
@@ -579,6 +579,14 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/endless-windows-poster.jpg" src="media/2026-12-24/class-skills/endless-windows.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>开场窗口</strong>：进关卡自动收起、回大厅后再弹出、进无尽自动收起（原速） <a class="dl" href="media/2026-12-24/class-skills/endless-windows.mp4" download>下载 MP4(2.5 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/endless-daily-poster.jpg" src="media/2026-12-24/class-skills/endless-daily.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Daily Rewards</strong>：先是改前进无尽后一直盖住画面，再是改后进无尽收起、先问再弹、进关卡收起、回大厅领取（原速，左上角有标注） <a class="dl" href="media/2026-12-24/class-skills/endless-daily.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/endless-logs-season-poster.jpg" src="media/2026-12-24/class-skills/endless-logs-season.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Update Logs 和 Season results</strong>：Update Logs 进关卡收起、回大厅再弹出、进无尽收起；Season results 先让给询问，进无尽收起（原速，左上角有标注） <a class="dl" href="media/2026-12-24/class-skills/endless-logs-season.mp4" download>下载 MP4(2.5 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/endless-acceptance-poster.jpg" src="media/2026-12-24/class-skills/endless-acceptance.mp4"></video>
