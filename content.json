@@ -9,9 +9,88 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音。",
       "fixes": [
+        {
+          "id": "loading-sound",
+          "short": "加载界面的声音",
+          "title": "加载界面只有大厅音乐和 Skip 的点击声，不再突然大声",
+          "tags": [
+            "已保存 · 版本 1439",
+            "未发布",
+            "音效",
+            "音乐",
+            "缺陷修复"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 有声，点击播放"
+          },
+          "problem": [
+            "刚进游戏时声音会先很大，再突然变小：玩家自己设的音量要等存档载入才生效，在那之前按满音量播放。",
+            "加载界面还在时，后面游戏里的其他声音也会响出来。"
+          ],
+          "fix": [
+            "加载界面显示时只有大厅音乐，等存档载入后按玩家自己的音量慢慢淡入；其他声音都不响。",
+            "点 **Skip** 只响一声点击。进大厅后，按钮、弹窗和打怪的声音照常。",
+            "新玩家：大厅音乐先淡出，再进片头。片头期间没有背景音乐，这是有意的；片头结束后换成关卡音乐。",
+            "改了 `ReplicatedFirst.LoadingScreen`、`SettingController` 和 `Music`。"
+          ],
+          "verified": [
+            "在 dash 里用测试存档实测，每 0.1 秒记录一次每个声音的实际音量，结果见下表。控制台没有报错。"
+          ],
+          "gaps": [
+            "改动保存在版本 1439，还没有发布。",
+            "没有测：正式服务器、手机、手柄，以及从别的服务器传送进来。",
+            "新存档进片头时，会响一声“可以重生了”的提示音。这是原来就有的，全新玩家不该听到，还没有修。",
+            "音乐滑块在 0 时，正好按在滑条最左端会拖不动，稍微往右一点就行。这也是原来就有的，没有改。",
+            "没有附改动前的录像。"
+          ],
+          "table": {
+            "caption": "实测结果",
+            "head": [
+              "情况",
+              "结果"
+            ],
+            "rows": [
+              [
+                "正常进游戏",
+                "存档载入后，大厅音乐从 0 平滑升到约 0.44，没有突变；其他声音全是 0。界面 9.9 秒消失，音乐接着放"
+              ],
+              [
+                "点 Skip",
+                "只有 1 声点击，没有重复；界面约 6 秒消失"
+              ],
+              [
+                "音乐设为 0",
+                "大厅音乐全程为 0；点 Skip 仍有 1 声点击（跟音效音量走）；界面消失后弹窗的声音照常"
+              ],
+              [
+                "新存档接片头",
+                "大厅音乐约 0.6 秒淡出，片头声音随后淡入；片头约 21 秒里没有背景音乐；跳过片头后关卡音乐淡入"
+              ],
+              [
+                "在设置里拖音乐滑块",
+                "拖到 0 马上静音，并存进存档；拖回原来的位置，音量恢复"
+              ],
+              [
+                "进关卡打怪",
+                "和改动前的录像音量一样（平均 −24.3 dB）"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/loading-sound/loading.mp4",
+              "poster": "media/2026-12-24/loading-sound/loading-poster.jpg",
+              "caption": "**加载界面的声音**（版本 1439，**有声**）：依次是正常进入、点 Skip、新存档接片头。前两段剪到界面消失为止；两段末尾左上角的大厅排行榜已打码",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
         {
           "id": "fx-texture-memory",
           "short": "特效贴图省内存",
