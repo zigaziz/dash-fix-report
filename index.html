@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>108</b><span>项修复与更新</span></li>
 		<li><b>164</b><span>张截图与参考图</span></li>
-		<li><b>174</b><span>段验证录屏</span></li>
+		<li><b>175</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -771,18 +771,22 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">01</span>
 		<div>
 			<h3>Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1137</span><span class="tag">已发布 · 同版本 1419</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1451</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>这几个职业技能触发时画面很平：Lance Charge 和 Supply Run 只有一圈通用光环，Twin Bolt 只有施法动作，Ricochet Arrow 弹向第二个敌人时没有专门的特效，很难看出技能已经生效。</p></div>
-		<div><h4>改动</h4><p><strong>Lance Charge</strong>（Gate Lancer、Berserker、Ruler's Vessel）：连续跑动 1.5 秒触发加速时，身后出现破风气环、一串扬尘和白色风痕；拿长枪的 Gate Lancer 和 Ruler's Vessel 枪尖还会爆出金光。Berserker 拿的是大刀，所以没有枪尖金光。</p><p><strong>Supply Run</strong>（Raid Porter）：加速跑动时拖出白色风痕，并循环播放奔跑动作；站着不动时不显示。</p><p><strong>Twin Bolt</strong>（Apprentice Mage）：触发时左右手交替射出 5 发火弹，落点爆燃。火弹只是画面效果，朝角色前方飞约 19 格，不瞄准敌人。</p><p><strong>Ricochet Arrow</strong>（Ricochet Ranger）：第 5 次冲刺弹向第二个敌人时，一支金色光箭从第一个敌人处飞出，射进真正被弹到的敌人。随后又把箭身和光尾加粗到 2.4 倍、箭头放大到 2 倍并加亮。</p><p>速度、伤害、冷却、触发条件、名称、图标和音效都没有改。特效模块放在 <code>ServerStorage.JobSkillFx</code>，有人使用对应职业时才下发；参数在 <code>ReplicatedStorage.Configs.JobSkillFxConfig</code>。</p></div>
+		<div><h4>问题</h4><p>这几个职业技能触发时画面很平：Lance Charge 和 Supply Run 只有一圈通用光环，Twin Bolt 只有施法动作，Ricochet Arrow 弹向第二个敌人时没有专门的特效，很难看出技能已经生效。</p><p>Twin Bolt 的火弹只朝前方飞，不对准怪，也不随冲刺一起出现。</p></div>
+		<div><h4>改动</h4><p><strong>Twin Bolt 随冲刺打向怪（版本 1451）</strong>：触发时边冲边放两发火球，打中怪后合成一次爆炸。打不死的怪，站在原地每点一次放一颗，最后一下冲过去。技能那一下不叠武器特效。打不死时停在原地的规则见“远程技能原地战斗”。</p><p><strong>Lance Charge</strong>（Gate Lancer、Berserker、Ruler's Vessel）：连续跑动 1.5 秒触发加速时，身后出现破风气环、一串扬尘和白色风痕；拿长枪的 Gate Lancer 和 Ruler's Vessel 枪尖还会爆出金光。Berserker 拿的是大刀，所以没有枪尖金光。</p><p><strong>Supply Run</strong>（Raid Porter）：加速跑动时拖出白色风痕，并循环播放奔跑动作；站着不动时不显示。</p><p><strong>Twin Bolt</strong>（Apprentice Mage，版本 1137，已被上面的新版替换）：触发时左右手交替射出 5 发火弹，落点爆燃。火弹只是画面效果，朝角色前方飞约 19 格，不瞄准敌人。</p><p><strong>Ricochet Arrow</strong>（Ricochet Ranger）：第 5 次冲刺弹向第二个敌人时，一支金色光箭从第一个敌人处飞出，射进真正被弹到的敌人。随后又把箭身和光尾加粗到 2.4 倍、箭头放大到 2 倍并加亮。</p><p>速度、伤害、冷却、触发条件、名称、图标和音效都没有改。特效模块放在 <code>ServerStorage.JobSkillFx</code>，有人使用对应职业时才下发；参数在 <code>ReplicatedStorage.Configs.JobSkillFxConfig</code>。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>Lance Charge：三个职业都用按键跑动、在正常速度下触发，连续跑 1.71–1.78 秒后加速，移动速度从 72 升到 94；旧光环 0 个，结束后残留 0 个。</li><li>Supply Run：按键跑动触发，移动速度 101；旧光环 0 个，停下后残留 0 个。</li><li>Twin Bolt：鼠标点击冲刺击杀一只哥布林后由服务器触发。飞行 6 格外有墙时，火弹会在墙前爆开。</li><li>Ricochet Arrow：5、10、15、17、20、40 格各测 2 次，12 次都出箭，敌人倒下时箭尖偏差 0.00 格；附近没有第二个敌人时不出箭。收尾时修好了两种不出箭的情况：两个敌人靠得很近，以及第二个敌人要打多下才倒。</li><li>换职业、死亡、重生和低画质下检查过 Ricochet Arrow，特效都能正常清理。</li><li>成品录屏每 0.25 秒抽一帧看过，效果从出现到消失完整，没有玩家名。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>Ricochet Arrow 的最终外观在版本 1132 保存，Ruler's Vessel 的枪上金光在版本 1137 保存</strong>，已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。</li><li>没有在手机真机上测过。Ricochet Arrow 在 dash 里没有测两名玩家互看，也没有测低帧率。</li><li>Lance Charge 的盾牌边缘在动作中仍会碰到头部，要完全避开得改左臂动作。</li><li>Rampage 和 Blood Knight 的 Momentum 当时仍是旧光环，Berserker 的 Lance Charge 与 Rampage 同时生效的画面当时也没有测；都已在版本 1305 补上，见 2026-12-24 的“Rampage 和 Momentum”。</li><li>Twin Bolt 的特效在有人第一次选用该职业时才下发，下发完成前触发只有动作。</li></ul>
+	<ul class="checks"><li><strong>Twin Bolt（版本 1451）</strong>：在 dash 里真实点击，冲刺和原地都看过，两发火球打中后合成一次爆炸；真 Boss 打过霜熊。客户端和服务器第一轮没有报错；最后一轮各有 1 条，是 Roblox 自带的待机动作下载失败，和改动无关。</li><li>Lance Charge：三个职业都用按键跑动、在正常速度下触发，连续跑 1.71–1.78 秒后加速，移动速度从 72 升到 94；旧光环 0 个，结束后残留 0 个。</li><li>Supply Run：按键跑动触发，移动速度 101；旧光环 0 个，停下后残留 0 个。</li><li>Twin Bolt：鼠标点击冲刺击杀一只哥布林后由服务器触发。飞行 6 格外有墙时，火弹会在墙前爆开。</li><li>Ricochet Arrow：5、10、15、17、20、40 格各测 2 次，12 次都出箭，敌人倒下时箭尖偏差 0.00 格；附近没有第二个敌人时不出箭。收尾时修好了两种不出箭的情况：两个敌人靠得很近，以及第二个敌人要打多下才倒。</li><li>换职业、死亡、重生和低画质下检查过 Ricochet Arrow，特效都能正常清理。</li><li>成品录屏每 0.25 秒抽一帧看过，效果从出现到消失完整，没有玩家名。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>Twin Bolt 的新版保存在版本 1451，还没有发布</strong>；线上仍是 5 发火弹的旧版。</li><li>Twin Bolt 触发概率仍是一半。原地战斗的最后一下没触发时，放的是武器特效，这是设计如此。</li><li>Twin Bolt 新版没有测：手机、低画质、两名真实玩家互看、移动平台和手柄。</li><li><strong>Ricochet Arrow 的最终外观在版本 1132 保存，Ruler's Vessel 的枪上金光在版本 1137 保存</strong>，已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。</li><li>没有在手机真机上测过。Ricochet Arrow 在 dash 里没有测两名玩家互看，也没有测低帧率。</li><li>Lance Charge 的盾牌边缘在动作中仍会碰到头部，要完全避开得改左臂动作。</li><li>Rampage 和 Blood Knight 的 Momentum 当时仍是旧光环，Berserker 的 Lance Charge 与 Rampage 同时生效的画面当时也没有测；都已在版本 1305 补上，见 2026-12-24 的“Rampage 和 Momentum”。</li><li>Twin Bolt 的特效在有人第一次选用该职业时才下发，下发完成前触发只有动作。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/twin-bolt-dash-poster.jpg" src="media/2026-12-24/class-skills/twin-bolt-dash.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Twin Bolt</strong>（版本 1451）：先是边冲边放，两发火球合成一次爆炸；再是站在原地打大兽人，最后一下没有触发技能，放的是武器特效 <a class="dl" href="media/2026-12-24/class-skills/twin-bolt-dash.mp4" download>下载 MP4(2.0 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/lance-charge-gate-lancer-poster.jpg" src="media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>Lance Charge · Gate Lancer</strong>：远景、近景各一次触发，最后是近景的半速重放 <a class="dl" href="media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4" download>下载 MP4(1.2 MB)</a></figcaption>
 </figure>
@@ -800,7 +804,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/twin-bolt-poster.jpg" src="media/2026-12-23/class-skills/twin-bolt.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Twin Bolt</strong>：点击冲刺击杀哥布林后触发，接同一次的半速重放 <a class="dl" href="media/2026-12-23/class-skills/twin-bolt.mp4" download>下载 MP4(1.4 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前的 Twin Bolt</strong>（版本 1137）：点击冲刺击杀哥布林后触发，接同一次的半速重放 <a class="dl" href="media/2026-12-23/class-skills/twin-bolt.mp4" download>下载 MP4(1.4 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/class-skills/ricochet-arrow-poster.jpg" src="media/2026-12-23/class-skills/ricochet-arrow.mp4"></video>
