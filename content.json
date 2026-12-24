@@ -1969,7 +1969,7 @@
           "fix": [
             "**Rampage**：打倒怪后加速的 2 秒里，肩拳发出橙红热光，弧光从身体两侧向后张开，脚下踏出火花，约每 0.67 秒有一对金色冲击环掠过。连续打倒怪时一直延续，不从头播。",
             "**Momentum**：同一套特效，换成红色；Blood Knight 加速时也换成同一个跑姿。",
-            "和 Lance Charge 同时生效时只显示 Rampage，它结束后风痕直接接回。旧光环已移除。",
+            "和 Lance Charge 同时生效时只显示 Rampage，它结束后风痕直接接回。旧光环已移除。版本 1498 起，Berserker 的 Lance Charge 改名为 Charge，画面没有变。",
             "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
             "伤害、触发条件、冷却和音效都没有改。"
           ],
@@ -2898,7 +2898,7 @@
         {
           "id": "class-skill-fx-1223",
           "short": "四个职业技能的新特效",
-          "title": "Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效",
+          "title": "Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 的新特效；Lance Charge 会突刺",
           "tags": [
             "已保存 · 版本 1498",
             "未发布",
@@ -2918,6 +2918,8 @@
           "fix": [
             "**先原地放，怪飞起后再冲（版本 1498）**：Twin Bolt 和 Ricochet Arrow 触发时，人站在原地放；打中后怪当场飞起，人再冲到原来会到的位置。能打死和打不死的怪用同一段画面。",
             "打不死的怪，仍是站在原地每点一次放一次，最后一下打倒后冲过去。连锁时每只怪都先飞起，人随后到。",
+            "**Lance Charge 会突刺（版本 1498，只属于 Gate Lancer）**：连续跑动 1.5 秒加速时，锁定前方最近的敌人，刺中并穿过，伤害是两下普通冲刺。前方没有怪，或中间有墙、有断开的地面时，只加速。原来那段僵直的姿势去掉了。",
+            "**Berserker 和 Ruler's Vessel 的技能改名为 Charge**：只加速，不突刺，画面和以前一样。",
             "**Twin Bolt 原地打远处小怪看得清（版本 1466）**：25 格以内大小不变；更远时火球在路上逐渐变大，爆炸也一起变大，35 格约 1.2 倍，60 格约 1.7 倍，最多 3 倍，并在怪朝镜头的那一侧炸开。命中时刻、节奏和伤害没有改；边冲边放和打 Boss 时大小不变。",
             "**Twin Bolt 随冲刺打向怪（版本 1451）**：触发时边冲边放两发火球，打中怪后合成一次爆炸。打不死的怪，站在原地每点一次放一颗，最后一下冲过去。技能那一下不叠武器特效。打不死时停在原地的规则见“远程技能原地战斗”。",
             "**Ricochet Arrow 随冲刺放箭（版本 1451）**：触发的那次冲刺边冲边射箭，连锁时接着射下一只。打不死的怪，触发的那场战斗站在原地，每点一次射一箭，最后一下带箭冲过去；没触发的那场照旧贴近打。打 Boss 时箭是平时的 1.4 倍。",
@@ -2930,6 +2932,7 @@
           "verified": [
             "**版本 1498**：原地放、怪飞起、再冲过去，能打死和打不死的怪都对。在 dash 里实测，客户端和服务器都没有报错。",
             "追击者贴到 10.5 格时出手，没有被抓。清完小怪触发对峙时，这两个职业各少了 1 格护盾。",
+            "**Lance Charge（版本 1498）**：要打 6 下的怪剩 4 下，一次加速只突刺一次，停下再跑又能突刺一次。Berserker 的 Charge 不突刺。Gate Lancer 打倒了第 3 关的 Goblin Chieftain。",
             "**Twin Bolt（版本 1466）**：在 dash 里的真实关卡、真实小怪上触发，35 格和 60 格原地放、60 格快速连点、边冲边放、对雷魔王原地放都看过。客户端和服务器都没有报错，也没有警告。爆炸露在怪身前，看得清。",
             "Ricochet Arrow 在测试窗口的暗场景里打 35 格和 60 格都看得清，所以没有改。",
             "**Twin Bolt（版本 1451）**：在 dash 里真实点击，冲刺和原地都看过，两发火球打中后合成一次爆炸；真 Boss 打过霜熊。客户端和服务器第一轮没有报错；最后一轮各有 1 条，是 Roblox 自带的待机动作下载失败，和改动无关。",
@@ -2973,6 +2976,13 @@
             },
             {
               "type": "video",
+              "src": "media/2026-12-24/skills-1498/lance-charge.mp4",
+              "poster": "media/2026-12-24/skills-1498/lance-charge-poster.jpg",
+              "caption": "**Lance Charge · Gate Lancer**：跑动加速后突刺，再放突刺那一刻的**半速**（版本 1498，**有声**）",
+              "audible": true
+            },
+            {
+              "type": "video",
               "src": "media/2026-12-24/class-skills/twin-bolt-far.mp4",
               "poster": "media/2026-12-24/class-skills/twin-bolt-far-poster.jpg",
               "caption": "**改动前** · **Twin Bolt 原地打远处**（版本 1466，**有声**）：依次是原地打 35 格、60 格外的大兽人，60 格处快速连点，边冲边放，最后是雷魔王。连点那段中途画面变灰约 0.4 秒，是游戏原有的闪避效果",
@@ -3005,7 +3015,7 @@
               "type": "video",
               "src": "media/2026-12-23/class-skills/lance-charge-gate-lancer.mp4",
               "poster": "media/2026-12-23/class-skills/lance-charge-gate-lancer-poster.jpg",
-              "caption": "**Lance Charge · Gate Lancer**：远景、近景各一次触发，最后是近景的半速重放",
+              "caption": "**改动前** · **Lance Charge · Gate Lancer**：远景、近景各一次触发，最后是近景的半速重放",
               "wide": true,
               "audible": true
             },
@@ -3013,7 +3023,7 @@
               "type": "video",
               "src": "media/2026-12-23/class-skills/lance-charge-rulers-vessel.mp4",
               "poster": "media/2026-12-23/class-skills/lance-charge-rulers-vessel-poster.jpg",
-              "caption": "**Lance Charge · Ruler's Vessel**：远景、近景各一次触发，最后是近景的半速重放",
+              "caption": "**Lance Charge · Ruler's Vessel**：远景、近景各一次触发，最后是近景的半速重放。版本 1498 起改名为 Charge，画面没有变",
               "wide": true,
               "audible": true
             },
@@ -3021,7 +3031,7 @@
               "type": "video",
               "src": "media/2026-12-23/class-skills/lance-charge-berserker.mp4",
               "poster": "media/2026-12-23/class-skills/lance-charge-berserker-poster.jpg",
-              "caption": "**Lance Charge · Berserker**：一次触发，接同一次的半速重放（大刀，没有枪尖金光）",
+              "caption": "**Lance Charge · Berserker**：一次触发，接同一次的半速重放（大刀，没有枪尖金光）。版本 1498 起改名为 Charge，画面没有变",
               "wide": true,
               "audible": true
             },
@@ -3125,7 +3135,7 @@
             "**已保存为 dash 版本 1115**，已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。",
             "**没有测出内存下降**：两次试玩之间读数会波动，只能确认对象变少。",
             "除 Lance Charge 外，这一项的技能检查由测试代码触发，只用来核对功能；没有打真实的 Boss 对峙。",
-            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 当时仍用旧光环，已在版本 1305 换成新特效，见 2026-12-24 的“Rampage 和 Momentum”。",
+            "四个职业（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）的二段跳当时还没有新特效，已在版本 1289 补上，见 2026-12-24 的“Leap Smash 落地特效”。Rampage 和 Momentum 当时仍用旧光环，已在版本 1305 换成新特效，见 2026-12-24 的“Rampage 和 Momentum”。版本 1498 起，这四个职业改为 Double Jump，落地不再有特效，见“Leap Smash”。",
             "没有在手机真机上测，也没有多人同场测试。这一项没有单独录屏，职业技能的画面见上一条。"
           ]
         },
