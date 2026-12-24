@@ -94,8 +94,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>103</b><span>项修复与更新</span></li>
-		<li><b>161</b><span>张截图与参考图</span></li>
-		<li><b>150</b><span>段验证录屏</span></li>
+		<li><b>162</b><span>张截图与参考图</span></li>
+		<li><b>151</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -145,7 +145,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收<span class="cnt">19 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1389），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。</p>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1407），尚未发布</strong>，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。</p>
 
 	</header>
 <section class="fix" id="fx-texture-memory">
@@ -528,18 +528,26 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">18</span>
 		<div>
 			<h3>25 个光环全部换成新特效，刚戴上时的色块也修好了</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1342</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">体验改进</span><span class="tag">缺陷修复</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1407</span><span class="tag">未发布</span><span class="tag">饰品特效</span><span class="tag">体验改进</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。</p><p>新特效里有 6 个，刚戴上时会先出现约 0.25–0.5 秒的实心色块：E-Rank、C-Rank、B-Rank Mana Aura，Clockwork Aura，Rune of Transcendent 和 Rune of Ruler's Blessing。</p><p>另外有两对看起来几乎一样：Demon Flame Aura 和 National Hunter Aura，Rune of Boundless Shadow 和 Monarch Power Aura。</p></div>
-		<div><h4>改动</h4><p>25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。</p><p>名称、价格、解锁条件和玩家已拥有的光环都不变。</p><p><strong>色块（版本 1342）</strong>：色块是光束的贴图还没读好时，引擎画出来的。现在光束等贴图读好才显示。改动在 <code>WornVfxController</code>。</p><p><strong>换掉两个（版本 1342）</strong>：Demon Flame Aura 换成黑红色火焰，Rune of Boundless Shadow 换成绕身的黑紫色暗球，不再和另外两个撞样子。</p></div>
+		<div><h4>问题</h4><p>19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。</p><p>新特效里有 6 个，刚戴上时会先出现约 0.25–0.5 秒的实心色块：E-Rank、C-Rank、B-Rank Mana Aura，Clockwork Aura，Rune of Transcendent 和 Rune of Ruler's Blessing。</p><p>另外有两对看起来几乎一样：Demon Flame Aura 和 National Hunter Aura，Rune of Boundless Shadow 和 Monarch Power Aura。</p><p>E 到 A 五个等级的 Mana Aura 各是一种样子，看不出是同一套。</p></div>
+		<div><h4>改动</h4><p>25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。</p><p>名称、价格、解锁条件和玩家已拥有的光环都不变。</p><p><strong>色块（版本 1342）</strong>：色块是光束的贴图还没读好时，引擎画出来的。现在光束等贴图读好才显示。改动在 <code>WornVfxController</code>。</p><p><strong>换掉两个（版本 1342）</strong>：Demon Flame Aura 换成黑红色火焰，Rune of Boundless Shadow 换成绕身的黑紫色暗球，不再和另外两个撞样子。</p><p><strong>E 到 A 统一样式（版本 1407）</strong>：E、D、C、B-Rank Mana Aura 都换成 A-Rank 的尖焰样式，只有颜色不同：E 银白、D 绿、C 蓝、B 紫，A 金色没改。名称、价格、加成、解锁和存档都不变，没有改脚本。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>25 个都在 dash 的大厅里逐个戴上录像，每个约 4 秒，固定机位：都正常出现，换下后没有残留。17 个在版本 1329 录，8 个在版本 1342 录。</li><li>19 个可装备的光环走游戏自己的装备流程；6 个符文用管理面板换上。</li><li>色块：正常试玩录了两遍，6 个都没有。快速连换三个、跑动中戴上、重生、别人身上戴、卸下也都没有。</li><li>录像时最慢的一帧是 22–27 毫秒（电脑，一个人）。</li><li>换掉的两个在电脑上模拟手机横屏、低画质测过，和换之前相比，每帧相差不到 0.4 毫秒。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>那 6 个带光束的光环，刚戴上时光束会晚约 0.1–0.7 秒出现。</li><li>Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。</li><li>录像只有站着不动的画面，没有跑动的。</li><li>除了换掉的两个，没有和旧光环比过帧数。没有用真手机测过，也没有用两台客户端互相看过。</li><li>商店和背包里的图标还是旧样子。</li></ul>
-	<div class="tablewrap"><table><caption>25 个光环现在的样子</caption><thead><tr><th scope="col">光环</th><th scope="col">现在的样子</th></tr></thead><tbody><tr><td>E-Rank Mana Aura</td><td>淡白色气旋</td></tr><tr><td>D-Rank Mana Aura</td><td>绿色光点</td></tr><tr><td>C-Rank Mana Aura</td><td>青蓝色光束向上</td></tr><tr><td>B-Rank Mana Aura</td><td>紫红色高焰</td></tr><tr><td>A-Rank Mana Aura</td><td>黄绿色尖焰</td></tr><tr><td>Demon Flame Aura</td><td>黑红色火焰裹身，头顶一团红火（新换）</td></tr><tr><td>Shadow Soldier Aura</td><td>蓝色焰环绕身</td></tr><tr><td>Lightning King Aura</td><td>青色闪电缠身</td></tr><tr><td>Blood Knight Aura</td><td>红色尖焰，外面绕着白色旋线</td></tr><tr><td>Monarch's Domain Aura</td><td>紫色光环</td></tr><tr><td>Frost Elf Aura</td><td>冰蓝色高焰</td></tr><tr><td>Ruler's Light Aura</td><td>金色大光球</td></tr><tr><td>National Hunter Aura</td><td>红色尖焰，身上有黄色爆焰</td></tr><tr><td>Shadow Sovereign Aura</td><td>蓝紫色大焰，带青色光点</td></tr><tr><td>Clockwork Aura</td><td>青色钟盘，脚下也有一圈</td></tr><tr><td>Monarch Power Aura</td><td>蓝紫色高焰</td></tr><tr><td>Ancient Gate Aura</td><td>青色光环</td></tr><tr><td>Monarch Ascension Aura</td><td>红蓝色巨焰</td></tr><tr><td>Red Gate Aura</td><td>红色月球包住全身</td></tr><tr><td>Rune of Lightning Monarch</td><td>淡黄色雷环</td></tr><tr><td>Rune of Transcendent</td><td>粉白色旋光</td></tr><tr><td>Rune of Ruler's Blessing</td><td>白色星光，身上有绿光</td></tr><tr><td>Rune of Eternal Monarch</td><td>白色光球，向外放射光线</td></tr><tr><td>Rune of Boundless Shadow</td><td>黑紫色暗球绕身，头上一圈小球（新换）</td></tr><tr><td>Rune of Jackpot</td><td>彩色光点</td></tr></tbody></table></div>
-	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<ul class="checks"><li>25 个都在 dash 的大厅里逐个戴上录像，每个约 4 秒，固定机位：都正常出现，换下后没有残留。17 个在版本 1329 录，8 个在版本 1342 录。</li><li>19 个可装备的光环走游戏自己的装备流程；6 个符文用管理面板换上。</li><li>色块：正常试玩录了两遍，6 个都没有。快速连换三个、跑动中戴上、重生、别人身上戴、卸下也都没有。</li><li>录像时最慢的一帧是 22–27 毫秒（电脑，一个人）。</li><li>换掉的两个在电脑上模拟手机横屏、低画质测过，和换之前相比，每帧相差不到 0.4 毫秒。</li><li><strong>统一样式（版本 1407）</strong>：在大厅里真实装备，五个逐个看过，颜色各是自己的；卸下后没有残留；重生后仍在（只用 B-Rank 试过）；第 3 关里只试过 D-Rank，正常。低画质下五个减少得一样，切回高画质会恢复。没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>那 6 个带光束的光环，刚戴上时光束会晚约 0.1–0.7 秒出现。</li><li>Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。</li><li>录像只有站着不动的画面，没有跑动的。</li><li>除了换掉的两个，没有和旧光环比过帧数。没有用真手机测过，也没有用两台客户端互相看过。</li><li>商店和背包里的图标还是旧样子。</li><li>统一样式后，没有测过手机、第二个玩家看到的样子和红门里的样子。下面标着第一段到第三段的录像里，E 到 B 级还是旧样子，以最上面的图和录像为准。</li></ul>
+	<div class="tablewrap"><table><caption>25 个光环现在的样子</caption><thead><tr><th scope="col">光环</th><th scope="col">现在的样子</th></tr></thead><tbody><tr><td>E-Rank Mana Aura</td><td>银白色尖焰（1407 统一样式）</td></tr><tr><td>D-Rank Mana Aura</td><td>绿色尖焰（1407 统一样式）</td></tr><tr><td>C-Rank Mana Aura</td><td>蓝色尖焰（1407 统一样式）</td></tr><tr><td>B-Rank Mana Aura</td><td>紫色尖焰（1407 统一样式）</td></tr><tr><td>A-Rank Mana Aura</td><td>金色尖焰（没改）</td></tr><tr><td>Demon Flame Aura</td><td>黑红色火焰裹身，头顶一团红火（新换）</td></tr><tr><td>Shadow Soldier Aura</td><td>蓝色焰环绕身</td></tr><tr><td>Lightning King Aura</td><td>青色闪电缠身</td></tr><tr><td>Blood Knight Aura</td><td>红色尖焰，外面绕着白色旋线</td></tr><tr><td>Monarch's Domain Aura</td><td>紫色光环</td></tr><tr><td>Frost Elf Aura</td><td>冰蓝色高焰</td></tr><tr><td>Ruler's Light Aura</td><td>金色大光球</td></tr><tr><td>National Hunter Aura</td><td>红色尖焰，身上有黄色爆焰</td></tr><tr><td>Shadow Sovereign Aura</td><td>蓝紫色大焰，带青色光点</td></tr><tr><td>Clockwork Aura</td><td>青色钟盘，脚下也有一圈</td></tr><tr><td>Monarch Power Aura</td><td>蓝紫色高焰</td></tr><tr><td>Ancient Gate Aura</td><td>青色光环</td></tr><tr><td>Monarch Ascension Aura</td><td>红蓝色巨焰</td></tr><tr><td>Red Gate Aura</td><td>红色月球包住全身</td></tr><tr><td>Rune of Lightning Monarch</td><td>淡黄色雷环</td></tr><tr><td>Rune of Transcendent</td><td>粉白色旋光</td></tr><tr><td>Rune of Ruler's Blessing</td><td>白色星光，身上有绿光</td></tr><tr><td>Rune of Eternal Monarch</td><td>白色光球，向外放射光线</td></tr><tr><td>Rune of Boundless Shadow</td><td>黑紫色暗球绕身，头上一圈小球（新换）</td></tr><tr><td>Rune of Jackpot</td><td>彩色光点</td></tr></tbody></table></div>
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-24/class-skills/rank-auras-five.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/class-skills/rank-auras-five.jpg" alt="版本 1407，大厅实录：E、D、C、B、A 五个等级，同一样式，只有颜色不同"></a>
+	<figcaption><span class="kind">现在的样子</span>版本 1407，大厅实录：E、D、C、B、A 五个等级，同一样式，只有颜色不同</figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/rank-auras-poster.jpg" src="media/2026-12-24/class-skills/rank-auras.mp4"></video>
+	<figcaption><span class="kind">录屏</span>E 到 A 五个等级依次戴上（版本 1407，原速，固定镜头） <a class="dl" href="media/2026-12-24/class-skills/rank-auras.mp4" download>下载 MP4(5.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/auras-new-1-poster.jpg" src="media/2026-12-24/class-skills/auras-new-1.mp4"></video>
 	<figcaption><span class="kind">录屏</span>第一段：6 个光环和 2 个符文（原速），左上角是名称 <a class="dl" href="media/2026-12-24/class-skills/auras-new-1.mp4" download>下载 MP4(5.6 MB)</a></figcaption>
 </figure>

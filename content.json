@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1389），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1407），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -1131,7 +1131,7 @@
           "short": "光环换新",
           "title": "25 个光环全部换成新特效，刚戴上时的色块也修好了",
           "tags": [
-            "已保存 · 版本 1342",
+            "已保存 · 版本 1407",
             "未发布",
             "饰品特效",
             "体验改进",
@@ -1144,13 +1144,15 @@
           "problem": [
             "19 个可装备的光环，以及 6 个觉醒级符文（Rune）自带的光环，要整体换成一套新的特效。",
             "新特效里有 6 个，刚戴上时会先出现约 0.25–0.5 秒的实心色块：E-Rank、C-Rank、B-Rank Mana Aura，Clockwork Aura，Rune of Transcendent 和 Rune of Ruler's Blessing。",
-            "另外有两对看起来几乎一样：Demon Flame Aura 和 National Hunter Aura，Rune of Boundless Shadow 和 Monarch Power Aura。"
+            "另外有两对看起来几乎一样：Demon Flame Aura 和 National Hunter Aura，Rune of Boundless Shadow 和 Monarch Power Aura。",
+            "E 到 A 五个等级的 Mana Aura 各是一种样子，看不出是同一套。"
           ],
           "fix": [
             "25 个光环都换成了新特效，素材本身的颜色、大小、数量和速度没有改。",
             "名称、价格、解锁条件和玩家已拥有的光环都不变。",
             "**色块（版本 1342）**：色块是光束的贴图还没读好时，引擎画出来的。现在光束等贴图读好才显示。改动在 `WornVfxController`。",
-            "**换掉两个（版本 1342）**：Demon Flame Aura 换成黑红色火焰，Rune of Boundless Shadow 换成绕身的黑紫色暗球，不再和另外两个撞样子。"
+            "**换掉两个（版本 1342）**：Demon Flame Aura 换成黑红色火焰，Rune of Boundless Shadow 换成绕身的黑紫色暗球，不再和另外两个撞样子。",
+            "**E 到 A 统一样式（版本 1407）**：E、D、C、B-Rank Mana Aura 都换成 A-Rank 的尖焰样式，只有颜色不同：E 银白、D 绿、C 蓝、B 紫，A 金色没改。名称、价格、加成、解锁和存档都不变，没有改脚本。"
           ],
           "table": {
             "caption": "25 个光环现在的样子",
@@ -1161,23 +1163,23 @@
             "rows": [
               [
                 "E-Rank Mana Aura",
-                "淡白色气旋"
+                "银白色尖焰（1407 统一样式）"
               ],
               [
                 "D-Rank Mana Aura",
-                "绿色光点"
+                "绿色尖焰（1407 统一样式）"
               ],
               [
                 "C-Rank Mana Aura",
-                "青蓝色光束向上"
+                "蓝色尖焰（1407 统一样式）"
               ],
               [
                 "B-Rank Mana Aura",
-                "紫红色高焰"
+                "紫色尖焰（1407 统一样式）"
               ],
               [
                 "A-Rank Mana Aura",
-                "黄绿色尖焰"
+                "金色尖焰（没改）"
               ],
               [
                 "Demon Flame Aura",
@@ -1266,7 +1268,8 @@
             "19 个可装备的光环走游戏自己的装备流程；6 个符文用管理面板换上。",
             "色块：正常试玩录了两遍，6 个都没有。快速连换三个、跑动中戴上、重生、别人身上戴、卸下也都没有。",
             "录像时最慢的一帧是 22–27 毫秒（电脑，一个人）。",
-            "换掉的两个在电脑上模拟手机横屏、低画质测过，和换之前相比，每帧相差不到 0.4 毫秒。"
+            "换掉的两个在电脑上模拟手机横屏、低画质测过，和换之前相比，每帧相差不到 0.4 毫秒。",
+            "**统一样式（版本 1407）**：在大厅里真实装备，五个逐个看过，颜色各是自己的；卸下后没有残留；重生后仍在（只用 B-Rank 试过）；第 3 关里只试过 D-Rank，正常。低画质下五个减少得一样，切回高画质会恢复。没有报错。"
           ],
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
@@ -1274,9 +1277,24 @@
             "Frost Elf Aura 和 Monarch Ascension Aura 的火焰，有时会挡住人物的下半身。",
             "录像只有站着不动的画面，没有跑动的。",
             "除了换掉的两个，没有和旧光环比过帧数。没有用真手机测过，也没有用两台客户端互相看过。",
-            "商店和背包里的图标还是旧样子。"
+            "商店和背包里的图标还是旧样子。",
+            "统一样式后，没有测过手机、第二个玩家看到的样子和红门里的样子。下面标着第一段到第三段的录像里，E 到 B 级还是旧样子，以最上面的图和录像为准。"
           ],
           "media": [
+            {
+              "src": "media/2026-12-24/class-skills/rank-auras-five.jpg",
+              "kind": "现在的样子",
+              "caption": "版本 1407，大厅实录：E、D、C、B、A 五个等级，同一样式，只有颜色不同",
+              "wide": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/rank-auras.mp4",
+              "poster": "media/2026-12-24/class-skills/rank-auras-poster.jpg",
+              "caption": "E 到 A 五个等级依次戴上（版本 1407，原速，固定镜头）",
+              "wide": true,
+              "audible": true
+            },
             {
               "type": "video",
               "src": "media/2026-12-24/class-skills/auras-new-1.mp4",
