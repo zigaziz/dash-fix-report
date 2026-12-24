@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>109</b><span>项修复与更新</span></li>
 		<li><b>164</b><span>张截图与参考图</span></li>
-		<li><b>179</b><span>段验证录屏</span></li>
+		<li><b>180</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -428,21 +428,25 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">12</span>
 		<div>
-			<h3>Twin Judgement：金紫横斩接一记重劈</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1446</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<h3>Twin Judgement：冲刺一开始就横斩，再接一记重劈，两刀都看得清</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1457</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Ruler's Vessel 的双重打击没有专门的特效，看不出打了两下。</p><p>冲刺命中时，武器原有的金色翅膀和两刀叠在一起，重劈不显眼；怪一击就倒时会马上飞走，第二刀跟不上。</p></div>
-		<div><h4>改动</h4><p><strong>两刀都在命中前打完（版本 1446）</strong>：按下冲刺就举起武器，横斩在到怪之前扫过，重劈正好落在命中那一刻，之后很快散完。下面写的 0.45 秒和 1.4 秒是改动前的时长。</p><p><strong>双斩那一下没有金色翅膀（版本 1446）</strong>：两刀看得清；之后的普通点击照常有翅膀。伤害、判定、命中次数、冲刺速度和声音都没有改。</p><p>冲到怪身前时，一道金紫横斩扫过怪身，紧接着一记重劈从右上斜劈下来，约 0.45 秒结束。</p><p>怪要挨满两下才倒时（例如 Loot Goblin），两刀之间多四道交叉追斩，重劈后地面裂开最长 15 格的金色裂缝，全程约 1.4 秒。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+		<div><h4>问题</h4><p>Ruler's Vessel 的双重打击没有专门的特效，看不出打了两下。</p><p>冲刺命中时，武器原有的金色翅膀和两刀叠在一起，重劈不显眼；怪一击就倒时会马上飞走，第二刀跟不上。</p><p>版本 1446 的两刀太快，看不清横斩怎么接到重劈。</p></div>
+		<div><h4>改动</h4><p><strong>放慢，两刀看得清（版本 1457）</strong>：按下冲刺就开始横斩，扫过怪之后武器扬起，约 0.32 秒时重劈落下，约 0.6 秒散完。怪先被横斩打得一震、慢慢往前漂，重劈落下那一刻才被劈飞，所以两刀都打在怪身上。</p><p>要挨满两下的怪，两刀中间不再有四道交叉追斩，因为它们会挡住横斩接重劈。伤害、击杀和声音的时刻都没有改。</p><p>版本 1446 的时间安排（已被上面的新版替换）：横斩在到怪之前扫过，重劈正好落在命中那一刻，之后很快散完。下面写的 0.45 秒、1.4 秒和四道追斩是更早的版本 1295。</p><p><strong>双斩那一下没有金色翅膀（版本 1446）</strong>：两刀看得清；之后的普通点击照常有翅膀。伤害、判定、命中次数、冲刺速度和声音都没有改。</p><p>冲到怪身前时，一道金紫横斩扫过怪身，紧接着一记重劈从右上斜劈下来，约 0.45 秒结束。</p><p>怪要挨满两下才倒时（例如 Loot Goblin），两刀之间多四道交叉追斩，重劈后地面裂开最长 15 格的金色裂缝，全程约 1.4 秒。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>版本 1446 在 dash 里真实触发</strong>：普通兽人、大兽人、哥布林 Boss 和雷魔王反击都看过。正常速度下看得出先横后竖，双斩那一下没有翅膀，后面的普通点击才有；提示用的红框没有被挡。客户端没有报错。</li><li>dash 里用真实冲刺触发：一击打倒的怪出短版，要挨两下的 Loot Goblin 出完整版，多四道追斩和一条金色地裂。</li><li>裂缝和光圈都贴着路面。Boss 体型的怪用读数确认也贴地，画面里被脚挡住，看不到。</li><li>dash 里连打三只和连打八只，都没有超过 26 毫秒的帧。完整版侧面的原始录像末尾有一帧 65 毫秒，在命中后 4.4 秒，特效 1.4 秒就已结束：那是人物被追击者抓到、送回大厅的传送，和技能无关。</li><li>录屏按每秒 10 帧看过：完整版在重劈那一刻地面裂开，裂缝约 0.6 秒后淡掉，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>完整版自己放一次，帧数少 8.2%（57.0 降到 52.3；上一版代码测得 7.3%），<strong>超过原目标 5%</strong>；短版少 3.7%。权衡后保留完整画面。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 27.3 毫秒。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>加快和去掉翅膀保存在版本 1446，还没有发布。这之前的内容已随 2026-12-24 13:27 的发布上线（内容同版本 1419），发布后还没有在线上客户端里核对画面。</li><li>测试场景里，刚进场后的第一轮有 1 帧 37.1 毫秒，原因没有查明；dash 里换职业后的第一次没有单独测。</li><li>和 Lance Charge、Wings of Light 同时生效的画面没有测，移动平台也没有测。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>哥布林 Boss 体型大、镜头远，两刀看着偏小。</li><li>版本 1446 的画面没有用 Loot Goblin 重新看过。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li></ul>
+	<ul class="checks"><li><strong>版本 1457 在 dash 里真实触发</strong>：普通兽人、每 0.3 秒一次的连续冲刺（击败 7 只）、打不死的兽人、石像和雷魔王都看过，横斩后接重劈，两下都看得清。客户端和服务器都没有报错。</li><li><strong>版本 1446 在 dash 里真实触发</strong>：普通兽人、大兽人、哥布林 Boss 和雷魔王反击都看过。正常速度下看得出先横后竖，双斩那一下没有翅膀，后面的普通点击才有；提示用的红框没有被挡。客户端没有报错。</li><li>dash 里用真实冲刺触发：一击打倒的怪出短版，要挨两下的 Loot Goblin 出完整版，多四道追斩和一条金色地裂。</li><li>裂缝和光圈都贴着路面。Boss 体型的怪用读数确认也贴地，画面里被脚挡住，看不到。</li><li>dash 里连打三只和连打八只，都没有超过 26 毫秒的帧。完整版侧面的原始录像末尾有一帧 65 毫秒，在命中后 4.4 秒，特效 1.4 秒就已结束：那是人物被追击者抓到、送回大厅的传送，和技能无关。</li><li>录屏按每秒 10 帧看过：完整版在重劈那一刻地面裂开，裂缝约 0.6 秒后淡掉，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>完整版自己放一次，帧数少 8.2%（57.0 降到 52.3；上一版代码测得 7.3%），<strong>超过原目标 5%</strong>；短版少 3.7%。权衡后保留完整画面。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 27.3 毫秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>放慢保存在版本 1457，去掉翅膀保存在版本 1446，都还没有发布。这之前的内容已随 2026-12-24 13:27 的发布上线（内容同版本 1419），发布后还没有在线上客户端里核对画面。</li><li>原地打不死的怪时，重劈最下面落地的一小截会被玩家自己挡住，主体没有被挡。</li><li>Wings of Light 飞行中，第一下能看到斩击；之后的击杀看到的是武器的金色翅膀，没有看到单独的重劈。</li><li>重劈落下时没有自己的声音，命中声在横斩那一刻。</li><li>测试场景里，刚进场后的第一轮有 1 帧 37.1 毫秒，原因没有查明；dash 里换职业后的第一次没有单独测。</li><li>和 Lance Charge、Wings of Light 同时生效的画面没有测，移动平台也没有测。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>哥布林 Boss 体型大、镜头远，两刀看着偏小。</li><li>版本 1446 的画面没有用 Loot Goblin 重新看过。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/twin-judgement-clear-poster.jpg" src="media/2026-12-24/class-skills/twin-judgement-clear.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Twin Judgement 放慢后</strong>（版本 1457）：依次是跟随镜头原速、<strong>半速</strong>，侧面原速、<strong>半速</strong>，打不死的怪，最后是 Wings of Light 飞行 <a class="dl" href="media/2026-12-24/class-skills/twin-judgement-clear.mp4" download>下载 MP4(4.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/twin-judgement-fast-poster.jpg" src="media/2026-12-24/class-skills/twin-judgement-fast.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Twin Judgement 先横后竖</strong>（版本 1446）：依次是跟随镜头连打三只兽人、侧面打大兽人（技能那一下没有翅膀，之后的点击有）、哥布林 Boss，最后是侧面近景 <a class="dl" href="media/2026-12-24/class-skills/twin-judgement-fast.mp4" download>下载 MP4(2.6 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>放慢之前</strong>（版本 1446）：依次是跟随镜头连打三只兽人、侧面打大兽人（技能那一下没有翅膀，之后的点击有）、哥布林 Boss，最后是侧面近景 <a class="dl" href="media/2026-12-24/class-skills/twin-judgement-fast.mp4" download>下载 MP4(2.6 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/twin-judgement-poster.jpg" src="media/2026-12-24/class-skills/twin-judgement.mp4"></video>
