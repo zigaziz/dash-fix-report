@@ -1154,24 +1154,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">20</span>
 		<div>
 			<h3>第 33 关 蚁王：统一咆哮开场，只保留一种攻击</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1239</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">Boss 技能</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1407</span><span class="tag">未发布</span><span class="tag">Boss 对峙</span><span class="tag">Boss 技能</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>对峙开场的准备动作和出招不统一，特效没有对准玩家，或在镜头里看不完整。</p></div>
-		<div><h4>改动</h4><p>开场换成咆哮，攻击保留爪击；爪光从玩家身上斜着穿过，以前从玩家右侧约 12 格处划过。</p><p>爪痕由一段段平片拼接改成一条连续的弧线，碰到地面时渐隐；地上的红色圆盘换成边缘渐隐的柔光。</p><p>爪光靠近地面的渐隐加长，底边不再是一条直线。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p></div>
+		<div><h4>问题</h4><p>对峙开场的准备动作和出招不统一，特效没有对准玩家，或在镜头里看不完整。</p><p>爪光的下半截埋在地面以下，从镜头里看又窄又不完整。</p></div>
+		<div><h4>改动</h4><p>开场换成咆哮，攻击保留爪击；爪光从玩家身上斜着穿过，以前从玩家右侧约 12 格处划过。</p><p>爪痕由一段段平片拼接改成一条连续的弧线，碰到地面时渐隐；地上的红色圆盘换成边缘渐隐的柔光。</p><p>爪光靠近地面的渐隐加长，底边不再是一条直线。</p><p>对峙镜头重新取景：先保证从判定到攻击结束玩家一直在画面里，再控制特效盖住画面的多少，最后才让 Boss 尽量大。</p><p>对峙里的 7 道爪光整体抬出地面，并绕着玩家转 49 度朝向镜头，玩家在爪光的中线上。没有拉伸、弯曲或裁剪，数量、颜色和时间不变；普通战斗里的落点和朝向不变。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>真实对峙一次：爪光落在玩家身上。</li><li>在单独的测试场景里，玩家距离 60–300 格时，主爪光中心偏离玩家由约 12 格降到 0.3 格。</li><li><strong>重录（版本 1390，游戏没有改动）</strong>：玩家离 Boss 124 格真实触发，旧录像是 70 格，玩家缩在水晶和石柱旁边，几乎看不到。现在 Boss 冲近、挥爪和玩家都在画面里，侧面机位也是真正的侧面。</li><li>新录像里，不按时爪击打到玩家身上，护盾从 3 格变成 2 格；反击成功时攻击被打断，护盾没有减少，玩家跳回到离 Boss 约 129 格处并重新锁定，整只 Boss 都在画面里。</li><li>版本 1239 实测，玩家离 51、58 格：玩家没有一帧出画；攻击时画面变化最多约 48%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.55–0.57。</li><li>两段不按的录像，爪击阶段每 0.05 秒看一帧：爪光从出现到消失都录到了，落在玩家身上，没有直边或断口，没有被柱子或水晶挡住。三段录像里最长一帧 30–39 毫秒。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>场内一座矮拱比 Boss 矮，Boss 站到那里会穿过去，对峙站位没有碰到。</li><li>反击成功并跳回之后，约 1.2 秒内镜头正常。接着玩家再次冲刺，从 Boss 身上穿过，这时 Boss 的身体会挡住镜头约 0.6 秒，游戏会把身体变成半透明。成片在这之前结束，没有放这一段。</li><li>侧面录像里 Boss 的颜色比主镜头偏黄，原因没有查。</li></ul>
+	<ul class="checks"><li>真实对峙一次：爪光落在玩家身上。</li><li>在单独的测试场景里，玩家距离 60–300 格时，主爪光中心偏离玩家由约 12 格降到 0.3 格。</li><li><strong>爪光完整露出（版本 1407）</strong>：真实触发，离 Boss 124 格，主镜头不反击 2 次、反击 1 次、侧面不反击 1 次；70 格 1 次，这次玩家在画面另一侧。爪光整道露出地面、落在玩家身上，两侧镜头都看得清。</li><li>普通战斗挨打一次：爪光正常出现，护盾从 3 格变成 2 格。</li><li>版本 1239 实测，玩家离 51、58 格：玩家没有一帧出画；攻击时画面变化最多约 48%（含场景被照亮，比特效真正盖住的偏高）；判定条阶段 Boss 占画面高度 0.55–0.57。</li><li>版本 1407 实测没有报错，没有残留的爪光，最长一帧 39 毫秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已保存到 dash，尚未发布，线上玩家暂时看不到。</li><li>低画质和手机模拟下各测过一场（版本 1261），见“低画质和手机检查”；真手机、多人、无尽和练习模式没有完整测过。</li><li>普通战斗里爪光的落点和改前相同，是在测试里逐点比较的结果，没有在游戏里重新量。慢动作和中途打断只在测试场景里用前一版测过。第二个玩家旁观和真手机没有测。</li><li>场内一座矮拱比 Boss 矮，Boss 站到那里会穿过去，对峙站位没有碰到。</li><li>反击成功并跳回之后，约 1.2 秒内镜头正常。接着玩家再次冲刺，从 Boss 身上穿过，这时 Boss 的身体会挡住镜头约 0.6 秒，游戏会把身体变成半透明。成片在这之前结束，没有放这一段。</li><li>侧面录像里 Boss 的颜色比主镜头偏黄，原因没有查。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/boss/ant-king-poster.jpg" src="media/2026-12-23/boss/ant-king.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>蚁王</strong> · 版本 1390，离 Boss 124 格触发：不反击、反击成功、侧面机位不反击；最后是同一段侧面录像的爪击部分，<strong>半速重放</strong> <a class="dl" href="media/2026-12-23/boss/ant-king.mp4" download>下载 MP4(10.0 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>蚁王</strong> · 版本 1407，离 Boss 124 格触发：不反击、反击成功、侧面机位不反击；最后是同一段侧面录像的爪击部分，<strong>半速重放</strong> <a class="dl" href="media/2026-12-23/boss/ant-king.mp4" download>下载 MP4(11.3 MB)</a></figcaption>
 </figure>
 <figure class="shot wide">
-	<a href="media/2026-12-23/boss/ant-king-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/ant-king-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（版本 1390，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低；从正侧面看，爪光显得更窄。"></a>
-	<figcaption><span class="kind">前后对比</span>上排是<strong>素材</strong>，下排是<strong>游戏实录</strong>（版本 1390，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光从玩家身上穿过，位置比素材低；从正侧面看，爪光显得更窄。</figcaption>
+	<a href="media/2026-12-23/boss/ant-king-vs-source.jpg" data-zoom><img loading="lazy" src="media/2026-12-23/boss/ant-king-vs-source.jpg" alt="上排是**素材**，下排是**游戏实录**（版本 1407，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光打在玩家身上，整道露出地面。"></a>
+	<figcaption><span class="kind">前后对比</span>上排是<strong>素材</strong>，下排是<strong>游戏实录</strong>（版本 1407，离 Boss 124 格，侧面机位），同一阶段 6 个时刻。游戏里爪光打在玩家身上，整道露出地面。</figcaption>
 </figure></div>
 </section>
 <section class="fix" id="boss-werewolf-packlord">
