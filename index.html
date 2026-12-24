@@ -94,8 +94,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>103</b><span>项修复与更新</span></li>
-		<li><b>158</b><span>张截图与参考图</span></li>
-		<li><b>143</b><span>段验证录屏</span></li>
+		<li><b>159</b><span>张截图与参考图</span></li>
+		<li><b>145</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -589,7 +589,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <section class="day-group" id="day-2026-12-23">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-23">2026-12-23</time> 四个职业技能换上新特效，旧版特效移除；音效替换定稿；盾牌、背包和冰冠调整；反击后落在安全距离；召唤台动画、Red Gate 变亮、试玩不影响线上；Boss 对峙更新（蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士）；关卡、镜头、特效修复与检查（第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查）；新增背景音乐<span class="cnt">27 项</span></h2>
-		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1285），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致；反击 Boss 后会跳回安全距离并重新锁定；召唤台有了动画，Red Gate 和无尽模式不再过暗，Studio 试玩不再影响线上排行榜。 Boss 对峙正在逐个更新，每个 Boss 统一用咆哮开场、只保留一种攻击，已附录屏：蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士。另有单项更新：第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查。 新增的职业技能和音乐：背景音乐。</p>
+		<p><strong>已保存为 dash 的新版本（各条标明版本号，最近为版本 1382），尚未发布</strong>，线上玩家暂时看不到。Lance Charge、Supply Run、Twin Bolt、Ricochet Arrow 换上新特效，已换新的技能不再保留旧版；普通命中、重击和反击突进换成选定的新声音；盾牌不再挡在身前，背包和冰冠大小与身体一致；反击 Boss 后会跳回安全距离并重新锁定；召唤台有了动画，Red Gate 和无尽模式不再过暗，Studio 试玩不再影响线上排行榜。 Boss 对峙正在逐个更新，每个 Boss 统一用咆哮开场、只保留一种攻击，已附录屏：蓝毒巨蛇、巨型蜘蛛、哥布林酋长、霜熊、兽人萨满王、蚁王、狼人头领、霜精灵酋长、雷魔王、三头守门者、猩红骑士。另有单项更新：第 18 关洞顶抬高、第 18 关冰台碰撞、第 24 关卡住修复、雷魔王黑色方块、咆哮特效、对峙镜头、低画质和手机检查。 新增的职业技能和音乐：背景音乐。</p>
 
 	</header>
 <section class="fix" id="class-skill-fx-1223">
@@ -768,18 +768,30 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">07</span>
 		<div>
 			<h3>Red Gate 和无尽模式不再暗到看不清路和怪物</h3>
-			<p class="tags"><span class="tag">已保存 · 含于版本 1195</span><span class="tag">未发布</span><span class="tag">场景光照</span><span class="tag">体验改进</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1195、1382</span><span class="tag">未发布</span><span class="tag">场景光照</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Red Gate 开启时，大厅、走廊和 Boss 房几乎全黑。无尽模式怒气满时，整个画面也会被压暗到平时的一半多。</p></div>
-		<div><h4>改动</h4><p>Red Gate：提高亮度、环境光和曝光，减弱对比，雾的颜色调亮，画面仍是红色血月。数值在 <code>BloodMoonConfig</code> 的 <code>Lighting</code> 里。</p><p>无尽模式：怒气升高时仍逐级变红，但不再压暗画面。</p><p>Loot Storm 等其他光照效果检查后达标，没有改。</p></div>
+		<div><h4>问题</h4><p>Red Gate 开启时，大厅、走廊和 Boss 房几乎全黑。无尽模式怒气满时，整个画面也会被压暗到平时的一半多。</p><p>后来在无尽模式里又发现：Red Gate 开着时，Boss 段和深色平台的地面接近全黑，怒气高时更明显。Red Gate 开始和结束时，画面还会黑一两秒。</p></div>
+		<div><h4>改动</h4><p>Red Gate：提高亮度、环境光和曝光，减弱对比，雾的颜色调亮，画面仍是红色血月。数值在 <code>BloodMoonConfig</code> 的 <code>Lighting</code> 里。</p><p>无尽模式：怒气升高时仍逐级变红，但不再压暗画面。</p><p>Loot Storm 等其他光照效果检查后达标，没有改。</p><p><strong>无尽模式里的 Red Gate（版本 1382）</strong>：地面、平台和 Boss 段调亮，天空仍是红色，怒气 1 到 5 级仍逐级变红。普通关卡里 Red Gate 开着时的亮度没有动。</p><p><strong>Red Gate 开始和结束（版本 1382）</strong>：无尽模式里不再黑一下；普通关卡里只暗一瞬。关卡里太阳改在最暗的一瞬切换，影子不再扫过地面。大厅没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>在 6 个固定机位截图测量，暗部占比都不超过平时加 10 个百分点。</li><li>Red Gate 开始、死亡重生、结束、第二次开启：开启时数值与配置一致，结束后恢复平时。</li><li>无尽模式满怒气时，大厅暗部占比从 81.7% 降到 17.8%；0–5 级怒气的变色逐级读数确认。</li><li>2026-12-24 在版本 1329 补了录屏：大厅、第 17 关、第 29 关。Red Gate 由游戏自己的开关打开。</li><li>2026-12-24 在版本 1343 的无尽模式里真实跑出发怒 1–4 级：边缘闪三下，颜色依次是黄、橙、红、深红，画面没有被压暗。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已包含在版本 1195，未发布</strong>；最早从哪一版起包含没有逐一核对。</li><li>Red Gate 开始时，画面会先变暗约 2 秒，再整个变红。这段时间关卡里很暗。</li><li>跑关录屏用的是游戏自己的镜头，跑过怪物时，怪物会有一瞬间挡住大半个画面。录屏里相邻两帧最长隔 53 毫秒。</li><li><strong>正在修</strong>：版本 1365 的无尽模式里跑到了发怒 5 级，当时正开着 Red Gate 事件，有几秒画面过暗，地面接近全黑。录像见“无尽模式验收”的横幅那段。平时的 5 级亮度没有单独测过。</li><li>无尽模式的亮度数据，是在普通关卡里套用同样的光照测的。代价是前几级怒气的变色很淡，压迫感比原来弱。</li><li>Red Gate 下青色危险线偏灰白，没有改。Boss 房是空场，没有在真实对峙里测。没有在真机上看过。</li></ul>
+	<ul class="checks"><li>在 6 个固定机位截图测量，暗部占比都不超过平时加 10 个百分点。</li><li>Red Gate 开始、死亡重生、结束、第二次开启：开启时数值与配置一致，结束后恢复平时。</li><li>无尽模式满怒气时，大厅暗部占比从 81.7% 降到 17.8%；0–5 级怒气的变色逐级读数确认。</li><li>2026-12-24 在版本 1329 补了录屏：大厅、第 17 关、第 29 关。Red Gate 由游戏自己的开关打开。</li><li>2026-12-24 在版本 1343 的无尽模式里真实跑出发怒 1–4 级：边缘闪三下，颜色依次是黄、橙、红、深红，画面没有被压暗。</li><li><strong>无尽模式（版本 1382）</strong>：5 个固定机位、怒气 0 到 5 级都量过，暗部占比、平均亮度、整幅饱和度和路面边缘全部达标。Red Gate 加怒气 5 级时，Boss 段暗部从 70.9% 降到 48.1%（平时 42.7%），深色平台从 90.4% 降到 13.7%（平时 23.3%）。</li><li>平时、只有怒气 5 级、开着 Red Gate 回大厅，这三种情况的灯光读数和改前相同。</li><li>真实跑一局，中途开门再关门，地面一直看得见，没有近全黑。改前开门黑约 1.2 秒，关门约 0.8 秒。</li><li><strong>普通关卡开始和结束时近全黑的时间</strong>：第 17 关开始、结束都是 0.15 秒，改前开始时断续约 1.1 秒。第 29 关开始时约 0.5 秒，其中真正全黑约 0.15 秒，改前断续约 2.25 秒；结束时 0.15 秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>已保存，未发布</strong>。第一次改动含在版本 1195（最早从哪一版起包含没有逐一核对），无尽模式和开关门的改动在版本 1382。</li><li>大厅里 Red Gate 开始时仍会黑约 0.8 秒，影子也仍会扫过，这次没有改。第一段录屏（大厅、第 17 关、第 29 关跑动）是改前录的，开始时还有约 2 秒变暗。</li><li>跑关录屏用的是游戏自己的镜头，跑过怪物时，怪物会有一瞬间挡住大半个画面。录屏里相邻两帧最长隔 53 毫秒。</li><li>无尽模式里 Red Gate 开着时，红色怪物在红色天空前不够突出：5 个机位里有 4 个没到标准，Boss 段比改前还低一些。看过画面后决定接受，不减弱红色。</li><li>现在这版灯光的怒气 5 级只在固定机位看过，真实一局只跑到 1 级；前一版灯光真实跑到过 4 级。</li><li>第 17 关结束那段，是最后把变红亮度稍微调高之前录的，之后没有重录。普通关卡只录了第 17 关和第 29 关。Red Gate 由测试代码只在测试服务器里开关。</li><li>第一次改动时，无尽模式的亮度是在普通关卡里套用同样的光照测的；这次改为在无尽模式里测。前几级怒气的变色很淡，压迫感比最早的版本弱。</li><li>Red Gate 下青色危险线偏灰白，没有改。Boss 房是空场，没有在真实对峙里测。没有在真机上看过。</li></ul>
 	<div class="tablewrap"><table><caption>Red Gate 画面里暗部的占比（%）</caption><thead><tr><th scope="col">位置</th><th scope="col">平时</th><th scope="col">改前</th><th scope="col">现在</th></tr></thead><tbody><tr><td>大厅</td><td>20.9</td><td>92.9</td><td>17.8</td></tr><tr><td>第 4 关</td><td>24.2</td><td>58.5</td><td>21.5</td></tr><tr><td>第 19 关</td><td>2.4</td><td>71.2</td><td>1.8</td></tr><tr><td>第 31 关</td><td>13.6</td><td>93.4</td><td>14.6</td></tr><tr><td>第 15 关 Boss 房</td><td>7.2</td><td>99.8</td><td>3.5</td></tr><tr><td>哥布林首领</td><td>26.2</td><td>83.3</td><td>26.4</td></tr></tbody></table></div>
-	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-24/red-gate/endless-redgate-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/red-gate/endless-redgate-before-after.jpg" alt="**无尽模式**。每列一个机位：第 13 关浅色地面、深色平台、塔前、Boss 段、回头看。从上到下：平时、Red Gate 改前、改后、Red Gate 加怒气 5 级改前、改后"></a>
+	<figcaption><span class="kind">前后对比</span><strong>无尽模式</strong>。每列一个机位：第 13 关浅色地面、深色平台、塔前、Boss 段、回头看。从上到下：平时、Red Gate 改前、改后、Red Gate 加怒气 5 级改前、改后</figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/red-gate/redgate-endless-poster.jpg" src="media/2026-12-24/red-gate/redgate-endless.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>无尽模式</strong>：先是改前（版本 1365），再是改后中途开门、发怒 1 级、中途关门（原速，左上角有标注） <a class="dl" href="media/2026-12-24/red-gate/redgate-endless.mp4" download>下载 MP4(5.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/red-gate/redgate-levels-poster.jpg" src="media/2026-12-24/red-gate/redgate-levels.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>普通关卡开始和结束</strong>：先是改前第 29 关开始，再是改后第 29 关、第 17 关的开始和结束（原速，左上角有标注） <a class="dl" href="media/2026-12-24/red-gate/redgate-levels.mp4" download>下载 MP4(3.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-23/red-gate/red-gate-run-poster.jpg" src="media/2026-12-23/red-gate/red-gate-run.mp4"></video>
 	<figcaption><span class="kind">录屏</span>依次是大厅里 Red Gate 开始、第 17 关跑动、第 29 关跑动（原速） <a class="dl" href="media/2026-12-23/red-gate/red-gate-run.mp4" download>下载 MP4(3.5 MB)</a></figcaption>
 </figure>
