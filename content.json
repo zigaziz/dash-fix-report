@@ -9,9 +9,65 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效。",
       "fixes": [
+        {
+          "id": "boss-skill-sounds",
+          "short": "Boss 技能音效",
+          "title": "11 个 Boss 的攻击都有了自己的音效，对准画面里的每一下",
+          "tags": [
+            "已保存 · 版本 1453",
+            "未发布",
+            "音效",
+            "Boss"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 有声，点击播放"
+          },
+          "problem": [
+            "Boss 对峙时，攻击动作和特效没有配套的技能音效，斩击、落地和爆炸看得见、听不出。"
+          ],
+          "fix": [
+            "11 个 Boss 的攻击一共配了 56 个声音点，例如骑士的剑风和落地、狼人的四爪、雷魔王的光束。声音都是逐个试听后选定的。",
+            "声音跟着技能自己的时间走：慢放、暂停和提速时，声音的时刻也跟着变。",
+            "反击成功或中途打断时，后面的声音不再响，正在响的约 0.1 秒内淡出。",
+            "普通战斗里 Boss 用同一招还手时也有声音。音量受玩家的音效设置控制，只有正在和 Boss 打的本人听得到。",
+            "有 5 个 Boss 的第一下在对峙里加响 3 dB，因为失败提示音正好盖在上面：骑士、雷魔王、狼人、霜精灵和哥布林。咆哮和失败提示音没有改。",
+            "声音在 Boss 特效送到时就在后台加载，不占出招时间；没加载好的不放，也不晚放。新增 `ReplicatedStorage.Modules.BossSkillSfx`，改了 `BossFxAdapter` 和 `BossFxLoader`。"
+          ],
+          "verified": [
+            "**在 dash 里实测**：11 个 Boss 各打一次真对峙（故意不按），56 个声音点全部响了；用到的 33 个声音编号都能加载。",
+            "反击成功：雷魔王、霜精灵和萨满在按下前已经起声，按中后约 0.1 秒内淡到没有，后面的声音不再响。骑士和狼人按中时技能声音还没开始，之后也没有响。",
+            "和画面对照：骑士最后一剑的斩痕和声音最响处在同一时刻；狼人四爪和着地相差在 2 帧以内。",
+            "客户端和服务器都没有报错。"
+          ],
+          "gaps": [
+            "保存在版本 1453，还没有发布。",
+            "**失败提示音会不会盖住第一下，需要用耳朵确认**，目前只有音量读数。提示音最响的约 0.2 秒里，骑士、雷魔王和哥布林的第一下和它叠在一起；狼人第一爪和霜精灵的刺中在提示音回落之后，读数上分得开。",
+            "慢放和普通战斗还手只在测试窗口里核对过，dash 里没有单独听。",
+            "没有测：手机、低画质、两名真实玩家。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/boss-skill-sounds/boss-skill-sounds.mp4",
+              "poster": "media/2026-12-24/boss-skill-sounds/boss-skill-sounds-poster.jpg",
+              "caption": "**11 个 Boss 的技能音效**（版本 1453，**有声**，37 秒）：依次是哥布林酋长、蓝毒巨蛇、巨型蜘蛛、狼人头领、猩红骑士、霜熊、霜精灵酋长、三头守门者、雷魔王、兽人萨满王、蚁王。都是故意不按，让 Boss 把招打完",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter.mp4",
+              "poster": "media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter-poster.jpg",
+              "caption": "**反击成功时声音停下**（版本 1453，**有声**）：先是雷魔王，再是兽人萨满王，按中后技能声音很快淡掉",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
         {
           "id": "ranged-spot-fight",
           "short": "远程技能原地战斗",
