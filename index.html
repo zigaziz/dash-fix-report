@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>115</b><span>项修复与更新</span></li>
 		<li><b>170</b><span>张截图与参考图</span></li>
-		<li><b>200</b><span>段验证录屏</span></li>
+		<li><b>202</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -464,7 +464,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	</div>
 	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>猎狗放慢（版本 1446）在 dash 里真实触发</strong>：三连冲、大兽人和真雷魔王都正常，猎狗追上被打飞的怪，在空中咬住再散开。在第 30 关关口的顶下（约 42 格高）试过，怪和猎狗都没有穿出去。客户端没有报错。</li><li><strong>猎狗（版本 1435）在 dash 里真实冲刺触发</strong>：连打三只兽人，各咬一次；大兽人连打；雷魔王普通冲刺和对峙反击各一次。打雷魔王时猎狗变大，嘴正对獠牙，咬完是边跑边散，没有突然缩小。控制台没有报错。</li><li>猎狗在单独的测试场景里还看过：连冲 5 只怪时始终只有一只；目标半路消失或冲刺被打断时跑过去散掉；换职业、进入对峙、死亡时立即收掉，没有残留。</li><li>dash 里真实冲刺触发，每打倒一只出现一次。连打三只、连打两只、二段跳落地后马上打怪，都正常；蓝色召唤阵贴着地面。</li><li>dash 里技能播放时，没有超过 26 毫秒的帧。原始录像末尾另有一帧 33–37 毫秒，在最后一次命中后 3–4 秒，特效早已消失：人物站着不动，被追击者抓到，游戏把人送回大厅。不出手、只站着也有同样的一帧（44 毫秒），所以和这个技能无关。</li><li>录屏按每秒 10 帧看过：每打倒一只，左前方都出现蓝色召唤阵，约 0.6 秒淡出，没有残留。红色的大嘴和爪痕是另外的命中效果，不属于这个特效。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 3.6%（57.4 降到 55.4），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>猎狗放慢保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。发布后还没有在线上客户端逐项核对。</li><li>贴着墙、悬崖边、窄路、台阶和空中只甩鞭、不画阵，约 7 格以上的平整地面才会画。dash 里遇到过一次：前方正好是两块平台之间的空隙，只甩鞭，没有悬空的阵。</li><li>dash 里没有测：窄路、移动平台、手机、两名玩家互看，以及和 Stealth Step 前后衔接时是否叠在一起。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>第一次冲刺命中时，玩家身后有一条红色光带，在主镜头里会铺满画面下半部约 0.1 秒。它看起来不属于这个特效，来源还没有查明。</li><li>反击雷魔王的那一下，镜头穿过 Boss 身体，Boss 的腿会短暂挡住一部分獠牙和爪痕，冲过去后就没有了。</li><li>要打两下的怪，猎狗只咬冲刺到达的那一下。</li><li>猎狗没有测过：手机、低画质（dash 里）、别人看到的画面，以及和 Stealth Step 同时出现。上面的帧时间是版本 1288 的，猎狗加进来之后在 dash 里没有重新测。</li><li>猎狗放慢后，没有专门测贴着侧墙时会不会穿墙。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>猎狗放慢保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。发布后还没有在线上客户端逐项核对。</li><li>贴着墙、悬崖边、窄路、台阶和空中只甩鞭、不画阵，约 7 格以上的平整地面才会画。dash 里遇到过一次：前方正好是两块平台之间的空隙，只甩鞭，没有悬空的阵。</li><li>dash 里没有测：窄路、移动平台、手机、两名玩家互看，以及和 Stealth Step 前后衔接时是否叠在一起。版本 1498 起，Hound Tamer 的 Stealth Step 已改为 High Jump，不再隐身。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>第一次冲刺命中时，玩家身后有一条红色光带，在主镜头里会铺满画面下半部约 0.1 秒。它看起来不属于这个特效，来源还没有查明。</li><li>反击雷魔王的那一下，镜头穿过 Boss 身体，Boss 的腿会短暂挡住一部分獠牙和爪痕，冲过去后就没有了。</li><li>要打两下的怪，猎狗只咬冲刺到达的那一下。</li><li>猎狗没有测过：手机、低画质（dash 里）、别人看到的画面，以及和 Stealth Step 同时出现。上面的帧时间是版本 1288 的，猎狗加进来之后在 dash 里没有重新测。</li><li>猎狗放慢后，没有专门测贴着侧墙时会不会穿墙。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/feeding-frenzy-hound-slow-poster.jpg" src="media/2026-12-24/class-skills/feeding-frenzy-hound-slow.mp4"></video>
@@ -586,21 +586,29 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">17</span>
 		<div>
-			<h3>Stealth Step：中途完全消失，冲刺命中时现身并打出交叉斩</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1446</span><span class="tag">已发布 · 同版本 1473</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<h3>Stealth Step：起跳消失，穿过前方的怪砍一刀；只属于 Stealth Assassin</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1498</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Stealth Step 之前为了不挡视线减少了亮度和层数，自己放时也比素材暗、比素材小。</p><p>隐身途中人只是变淡，没有完全消失；冲刺时也不隐身。</p></div>
-		<div><h4>改动</h4><p><strong>完全消失（版本 1446）</strong>：Stealth Assassin 和 Hound Tamer 跳起后完全消失，沿路只留碎光，落地前现身。身体、衣服、饰品、武器和名牌一起消失。</p><p><strong>冲刺也隐身（版本 1446，只有 Stealth Assassin）</strong>：起步时消失，命中那一刻在怪身边现身，两道交叉斩打在怪身上。这一下不再叠武器特效，之后的普通点击才放。速度、距离、判定、伤害和声音都没有改。</p><p>Stealth Assassin 和 Hound Tamer 自己放时，影子和交叉斩恢复原来的大小和亮度，影子聚拢时的暗影、手划过的光痕和前方星芒也恢复。</p><p>别人放的，以及低画质下，保持之前的减量版。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+		<div><h4>问题</h4><p>Stealth Step 之前为了不挡视线减少了亮度和层数，自己放时也比素材暗、比素材小。</p><p>隐身途中人只是变淡，没有完全消失；冲刺时也不隐身。</p><p>Stealth Step 跳起来只是隐身，不能打怪；Hound Tamer 也用同一个技能。</p></div>
+		<div><h4>改动</h4><p><strong>起跳时砍前方的怪（版本 1498）</strong>：Stealth Assassin 起跳时前方有怪，人和武器一起消失，穿过怪，两道刀弧交叉在怪身上，人在怪身后重新出现。伤害是两下普通冲刺。前方没有怪时，和以前一样是隐身跳。</p><p>装备的拖尾也会一起消失，现身时恢复。途中点冲刺不会打断，一结束就冲出去。</p><p><strong>Hound Tamer 改为 High Jump</strong>：跳得一样高、一样慢落，不再隐身。下面写的 Hound Tamer 隐身是之前的做法。</p><p><strong>完全消失（版本 1446）</strong>：Stealth Assassin 和 Hound Tamer 跳起后完全消失，沿路只留碎光，落地前现身。身体、衣服、饰品、武器和名牌一起消失。</p><p><strong>冲刺也隐身（版本 1446，只有 Stealth Assassin）</strong>：起步时消失，命中那一刻在怪身边现身，两道交叉斩打在怪身上。这一下不再叠武器特效，之后的普通点击才放。速度、距离、判定、伤害和声音都没有改。</p><p>Stealth Assassin 和 Hound Tamer 自己放时，影子和交叉斩恢复原来的大小和亮度，影子聚拢时的暗影、手划过的光痕和前方星芒也恢复。</p><p>别人放的，以及低画质下，保持之前的减量版。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>版本 1446 在 dash 里真实触发</strong>：两个职业的跳跃都是起跳后完全消失、落地前现身。Stealth Assassin 冲刺起步消失，命中时现身并打出交叉斩。打雷魔王时交叉斩看得见，提示用的红框没有被挡。客户端没有报错。</li><li>跳到一半被追击者抓回大厅：人恢复可见，在大厅继续跳也正常（版本 1446）。</li><li>dash 里 Stealth Assassin 和 Hound Tamer 都用真实跳跃触发：起跳处的影子和地面圈、空中的碎光、落地的影子加交叉斩，三段都在。落地后马上冲刺，影子和斩光立刻消失，没有残留。</li><li>dash 里播放时没有超过 26 毫秒的帧。原始录像末尾另有一帧 31–34 毫秒，是人物站着不动、被追击者抓到后送回大厅的那一刻，和技能无关。</li><li>录屏按每秒 10 帧看过：起跳、空中和落地三段都出现，落地约 0.3 秒后消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 5.6%（另一轮 5.3%），<strong>略超原目标 5%</strong>，最慢一帧 21 毫秒。权衡后保留完整画面。</li><li>自己放，同时有 3 个别人放：最慢一帧 26 毫秒。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>完全消失和冲刺隐身保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。这之前的内容已在当天 13:27 上线（内容同版本 1419）。发布后还没有在线上客户端逐项核对。</li><li>装备的拖尾在隐身时仍看得见，这次没有改。没有测戴光环时的样子。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li><li>素材里起跳前 0.5 秒的双手收光没有放，因为起跳是立刻的。</li><li>dash 里没有测：在空中就用冲刺打断，以及两名玩家互看。</li><li>没有用真手机测过。</li></ul>
+	<ul class="checks"><li><strong>版本 1498</strong>：要打 3 下的怪剩 1 下，要打 1 下的当场打倒；40 格内没有怪时照常跳，不伤怪。追击者贴到 10.5 格时出手，没有被抓。在 dash 里实测，客户端和服务器都没有报错。</li><li><strong>版本 1446 在 dash 里真实触发</strong>：两个职业的跳跃都是起跳后完全消失、落地前现身。Stealth Assassin 冲刺起步消失，命中时现身并打出交叉斩。打雷魔王时交叉斩看得见，提示用的红框没有被挡。客户端没有报错。</li><li>跳到一半被追击者抓回大厅：人恢复可见，在大厅继续跳也正常（版本 1446）。</li><li>dash 里 Stealth Assassin 和 Hound Tamer 都用真实跳跃触发：起跳处的影子和地面圈、空中的碎光、落地的影子加交叉斩，三段都在。落地后马上冲刺，影子和斩光立刻消失，没有残留。</li><li>dash 里播放时没有超过 26 毫秒的帧。原始录像末尾另有一帧 31–34 毫秒，是人物站着不动、被追击者抓到后送回大厅的那一刻，和技能无关。</li><li>录屏按每秒 10 帧看过：起跳、空中和落地三段都出现，落地约 0.3 秒后消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 5.6%（另一轮 5.3%），<strong>略超原目标 5%</strong>，最慢一帧 21 毫秒。权衡后保留完整画面。</li><li>自己放，同时有 3 个别人放：最慢一帧 26 毫秒。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>这次的改动保存在版本 1498，<strong>还没有发布</strong>，线上现在是改动前的样子。</li><li><strong>对第 27 关的大 Boss 用这个技能时，人会落在 Boss 身后，镜头被 Boss 挡住</strong>，录像里到 3.2 秒还是这样。普通怪没有这个问题。正在改，改好后补上打 Boss 的录像。</li><li>拖尾的消失和恢复，在 dash 里只从画面上看过。</li><li>版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。</li><li>完全消失和冲刺隐身保存在版本 1446，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。这之前的内容已在当天 13:27 上线（内容同版本 1419）。发布后还没有在线上客户端逐项核对。</li><li>装备的拖尾在隐身时仍看得见，这次没有改。没有测戴光环时的样子。</li><li>版本 1446 的画面没有测：手机、低画质、两名真实玩家互看、King Slime 和石墙。</li><li>素材里起跳前 0.5 秒的双手收光没有放，因为起跳是立刻的。</li><li>dash 里没有测：在空中就用冲刺打断，以及两名玩家互看。</li><li>没有用真手机测过。</li></ul>
 
-	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/stealth-step-poster.jpg" src="media/2026-12-24/skills-1498/stealth-step.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Stealth Step · Stealth Assassin</strong>：跟随镜头、侧面，最后是侧面<strong>半速</strong>（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/stealth-step.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/high-jump-poster.jpg" src="media/2026-12-24/skills-1498/high-jump.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>High Jump · Hound Tamer</strong>：侧面（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/high-jump.mp4" download>下载 MP4(0.3 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/stealth-step-vanish-poster.jpg" src="media/2026-12-24/class-skills/stealth-step-vanish.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Stealth Step 完全消失</strong>（版本 1446）：依次是 Stealth Assassin 跳跃、连续冲刺三只兽人（跟随镜头），Hound Tamer 跳跃（侧面），最后是冲刺打雷魔王 <a class="dl" href="media/2026-12-24/class-skills/stealth-step-vanish.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Stealth Step 完全消失</strong>（版本 1446）：依次是 Stealth Assassin 跳跃、连续冲刺三只兽人（跟随镜头），Hound Tamer 跳跃（侧面），最后是冲刺打雷魔王 <a class="dl" href="media/2026-12-24/class-skills/stealth-step-vanish.mp4" download>下载 MP4(3.0 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/stealth-step-full-poster.jpg" src="media/2026-12-24/class-skills/stealth-step-full.mp4"></video>
