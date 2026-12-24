@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>115</b><span>项修复与更新</span></li>
 		<li><b>170</b><span>张截图与参考图</span></li>
-		<li><b>206</b><span>段验证录屏</span></li>
+		<li><b>207</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -722,21 +722,25 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">21</span>
 		<div>
-			<h3>Frozen Revival：复活时冰封碎开，展开冰翼</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1301</span><span class="tag">已发布 · 同版本 1419</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<h3>Frozen Revival：复活时冰封碎开，展开冰翼；平时不再背着火焰翅膀</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1498</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Frost Monarch's Heir 每局第一次死亡会复活，但只有一次普通的命中光效，看不出是职业技能救了自己。</p></div>
-		<div><h4>改动</h4><p>角色回到平台的那一刻，脚下出现雪花阵，冰块在 0.12 秒内把角色包住，随后开裂碎开，背后展开冰翼、头顶一颗金星，然后淡出。站着不动时，全程约 1.4 秒。</p><p><strong>不影响操作</strong>：玩家一移动、跳跃或冲刺，冰块马上在原地碎开，冰翼跟着人走；站着不动时最晚约 0.7 秒碎开。</p><p>复活时原来那次命中光效已去掉；格挡和变异复活不变。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+		<div><h4>问题</h4><p>Frost Monarch's Heir 每局第一次死亡会复活，但只有一次普通的命中光效，看不出是职业技能救了自己。</p><p>Frost Monarch's Heir 平时背着一对火焰翅膀，和冰系职业不搭，也会挡住一部分技能画面。</p></div>
+		<div><h4>改动</h4><p><strong>去掉火焰翅膀（版本 1498）</strong>：它原来表示这一局的免费复活还没用。复活次数和复活时的冰块、冰翼都没有改。</p><p>角色回到平台的那一刻，脚下出现雪花阵，冰块在 0.12 秒内把角色包住，随后开裂碎开，背后展开冰翼、头顶一颗金星，然后淡出。站着不动时，全程约 1.4 秒。</p><p><strong>不影响操作</strong>：玩家一移动、跳跃或冲刺，冰块马上在原地碎开，冰翼跟着人走；站着不动时最晚约 0.7 秒碎开。</p><p>复活时原来那次命中光效已去掉；格挡和变异复活不变。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>dash 里真实触发：站着被追击者抓到，由游戏自己的复活把人放回平台。冰块包住人，约 0.6 秒后碎开，背后展开冰翼，头顶一颗金星，脚下雪花阵平贴地面，和素材对照一致。</li><li>复活后马上往前跑：冰块提前碎开并留在原地，冰翼跟着人走，不影响移动。</li><li>dash 里五段录像，复活那几秒都没有超过 26 毫秒的帧。原始录像里另有一帧 72 毫秒，在 4 秒以后，是人物再次被追击者抓到、送回大厅，和技能无关。</li><li>录屏按每秒 10 帧看过：复活那一刻火焰翅膀消失、冰块出现，两者没有重叠；特效从开始到消失约 1.4 秒，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，实测帧数少 8.4%，<strong>超过原目标 5%</strong>，最慢一帧 27 毫秒。</li><li>实测时“关掉特效”的一组仍在后台计算，所以真实影响更大，换算约 <strong>9.5%</strong>。这是<strong>推算值</strong>，没有直接测。</li><li>自己放，同时有 3 个别人放：最慢一帧 32 毫秒，没有超过 33 毫秒，但很接近。</li><li>试过省开销的写法，画面会有差别，所以保留完整画面。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。发布后还没有在线上客户端里核对画面。</li><li>在测试场景里，帧数影响超过原目标；加 3 个别人时最慢一帧离 33 毫秒很近。</li><li>没有测：掉下平台后的复活（试过的那一关，平台之间的缝走不下去，没有触发）、会移动或消失的平台、无尽模式的复活点，以及同一局第二次死亡。</li><li>站着不动时，自己最多约 0.7 秒被冰挡住、看不太清；一移动就碎开。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li></ul>
+	<ul class="checks"><li><strong>版本 1498</strong>：大厅、关卡、换职业再换回、复活之后，都没有火焰翅膀。一局复活 1 次，再被抓就回大厅，下一局又有 1 次。冰块、碎冰、冰翼和之前一样。在 dash 里实测，客户端和服务器都没有报错。</li><li>dash 里真实触发：站着被追击者抓到，由游戏自己的复活把人放回平台。冰块包住人，约 0.6 秒后碎开，背后展开冰翼，头顶一颗金星，脚下雪花阵平贴地面，和素材对照一致。</li><li>复活后马上往前跑：冰块提前碎开并留在原地，冰翼跟着人走，不影响移动。</li><li>dash 里五段录像，复活那几秒都没有超过 26 毫秒的帧。原始录像里另有一帧 72 毫秒，在 4 秒以后，是人物再次被追击者抓到、送回大厅，和技能无关。</li><li>录屏按每秒 10 帧看过：复活那一刻火焰翅膀消失、冰块出现，两者没有重叠；特效从开始到消失约 1.4 秒，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，实测帧数少 8.4%，<strong>超过原目标 5%</strong>，最慢一帧 27 毫秒。</li><li>实测时“关掉特效”的一组仍在后台计算，所以真实影响更大，换算约 <strong>9.5%</strong>。这是<strong>推算值</strong>，没有直接测。</li><li>自己放，同时有 3 个别人放：最慢一帧 32 毫秒，没有超过 33 毫秒，但很接近。</li><li>试过省开销的写法，画面会有差别，所以保留完整画面。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>这次的改动保存在版本 1498，<strong>还没有发布</strong>，线上现在是改动前的样子。</li><li><strong>去掉翅膀后，画面上看不出本局的免费复活用没用过</strong>，目前没有别的提示。</li><li>复活时穿着的光环只试了一种；变异符文自带的光环没有试。</li><li>版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。</li><li>已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。发布后还没有在线上客户端里核对画面。</li><li>在测试场景里，帧数影响超过原目标；加 3 个别人时最慢一帧离 33 毫秒很近。</li><li>没有测：掉下平台后的复活（试过的那一关，平台之间的缝走不下去，没有触发）、会移动或消失的平台、无尽模式的复活点，以及同一局第二次死亡。</li><li>站着不动时，自己最多约 0.7 秒被冰挡住、看不太清；一移动就碎开。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li></ul>
 
-	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/frozen-revival-poster.jpg" src="media/2026-12-24/skills-1498/frozen-revival.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Frozen Revival</strong>：被追上后复活，冰块碎开，展开冰翼（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/frozen-revival.mp4" download>下载 MP4(0.8 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/frozen-revival-poster.jpg" src="media/2026-12-24/class-skills/frozen-revival.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Frozen Revival</strong>（Frost Monarch's Heir）：依次是主镜头、近景、高机位（都站着不动），以及复活后马上往前跑。除高机位只放原速外，每段先放原速，再放 0.25 倍慢放（角上有标注）。复活前的火焰翅膀是游戏原有的“本局还能复活”标记，用掉后就消失 <a class="dl" href="media/2026-12-24/class-skills/frozen-revival.mp4" download>下载 MP4(3.5 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Frozen Revival</strong>（Frost Monarch's Heir）：依次是主镜头、近景、高机位（都站着不动），以及复活后马上往前跑。除高机位只放原速外，每段先放原速，再放 0.25 倍慢放（角上有标注）。复活前的火焰翅膀是游戏原有的“本局还能复活”标记，用掉后就消失。录像里背着的火焰翅膀现在已经去掉 <a class="dl" href="media/2026-12-24/class-skills/frozen-revival.mp4" download>下载 MP4(3.5 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="skill-crimson-harvest">
