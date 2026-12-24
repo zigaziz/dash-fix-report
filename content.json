@@ -9,9 +9,86 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子。",
       "fixes": [
+        {
+          "id": "reward-chest-particles",
+          "short": "奖励宝箱减粒子",
+          "title": "群组奖励宝箱：手机和低画质下光芒减到约三分之一",
+          "tags": [
+            "已保存 · 版本 1470",
+            "未发布",
+            "性能",
+            "手机"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "截图"
+          },
+          "problem": [
+            "大厅里的群组奖励宝箱一直往外放大片光芒，打开 Free rewards 窗口后也不停。它可能会拖慢手机，但没有证据说明手机掉帧就是它造成的。"
+          ],
+          "fix": [
+            "手机和低画质下，光芒从每秒约 100 个减到约 33 个，也小了一圈，同时存在的粒子从约 104 个减到约 35 个（按设置推算）。宝箱看起来仍在发光。",
+            "手机和低画质下，Free rewards 窗口打开时宝箱停止放光，关窗后恢复。",
+            "电脑高画质和原来一样。平板也按手机处理。",
+            "只改了 `FreeRewardsController`，宝箱模型和领取奖励的部分没有动。"
+          ],
+          "verified": [
+            "**在 dash 里实测**：电脑和手机模拟各试玩一次，读数见下表。走近时窗口正常打开，走远后正常关闭。客户端和服务器都没有报错。",
+            "在测试窗口里另外试过：电脑切到低画质会减少，切回来完全恢复；重生后也正常。"
+          ],
+          "gaps": [
+            "保存在版本 1470，还没有发布。",
+            "没有在真手机上测过，也没有量过帧率有没有变好。",
+            "在 dash 里没有测电脑切到低画质，也没有点领取奖励。"
+          ],
+          "table": {
+            "caption": "在游戏大厅里的读数",
+            "head": [
+              "场景",
+              "光芒",
+              "中心光"
+            ],
+            "rows": [
+              [
+                "电脑：远处、窗口打开、走远",
+                "每秒 100 个，最大 18.3 格，一直开着",
+                "每秒 1.5 个，一直开着"
+              ],
+              [
+                "手机模拟：远处",
+                "每秒 33.3 个，最大 14.7 格",
+                "每秒 0.5 个"
+              ],
+              [
+                "手机模拟：窗口打开",
+                "停",
+                "停"
+              ],
+              [
+                "手机模拟：走远后",
+                "恢复",
+                "恢复"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "src": "media/2026-12-24/reward-chest/reward-chest-phone-before-after.jpg",
+              "kind": "前后对比",
+              "caption": "**测试窗口里的手机模拟**：左边是原来的光芒，右边是减少之后。蓝色光罩是角色刚出生时的保护罩，不属于宝箱",
+              "wide": true
+            },
+            {
+              "src": "media/2026-12-24/reward-chest/reward-chest-pc-phone.jpg",
+              "kind": "dash 截图",
+              "caption": "dash 大厅里的宝箱，上面是电脑，下面是手机模拟。为了不露出玩家名，上方的光芒大半被裁掉了，只能看宝箱的外观",
+              "wide": true
+            }
+          ]
+        },
         {
           "id": "bow-grip",
           "short": "弓的握法",
