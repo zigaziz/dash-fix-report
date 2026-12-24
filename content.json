@@ -10,7 +10,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1407），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1412），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -456,7 +456,7 @@
           "short": "Chain Slash 和 Super Charge",
           "title": "Chain Slash 和 Super Charge：紫黑斩线贯穿被斩到的怪",
           "tags": [
-            "已保存 · 版本 1298",
+            "已保存 · 版本 1412",
             "未发布",
             "职业特效",
             "体验改进"
@@ -466,7 +466,8 @@
             "media": "实机录屏 · 点击播放"
           },
           "problem": [
-            "Shadow Sovereign 冲刺连锁时没有专门的特效；Super Charge 蓄力只有一圈旧光环，而且只有自己看得见。"
+            "Shadow Sovereign 冲刺连锁时没有专门的特效；Super Charge 蓄力只有一圈旧光环，而且只有自己看得见。",
+            "Super Charge 蓄力时角色只是站着，因为原来的蓄力动作没有使用权限，加载不了。"
           ],
           "fix": [
             "**Chain Slash**：冲刺连到下一只怪时，一道紫黑锯齿斩线沿真实路线贯穿两只怪，另有三道交叉在被连到的怪身上，共约 0.45 秒。",
@@ -474,7 +475,8 @@
             "**Super Charge 放出**：每只被斩到的怪身上都有斩线，1 只怪 3 道，8 只共 24 道，最后一只收尾最重。",
             "旧蓄力光环和放出时的霓虹球已移除。",
             "自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。",
-            "伤害、触发条件、冷却和音效都没有改。"
+            "伤害、触发条件、冷却和音效都没有改。",
+            "**蓄力动作（版本 1412）**：换成重新做的动作，蓄力时双刀竖在脸两侧，身体前倾。特效、伤害和蓄力时间都没有改。"
           ],
           "verified": [
             "dash 里都由真实按键触发。Chain Slash：冲刺连到第二只怪时，斩线贯穿两只怪。Boss 体型的怪，斩线在胸口高度。",
@@ -485,12 +487,13 @@
             "以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。",
             "Chain Slash 自己放一次，帧数少 0.5%–0.8%，在 5% 的目标内。",
             "Super Charge 蓄力加放出，帧数少 7.2%–7.7%，**超过原目标 5%**。试过省开销的写法，画面会有差别，所以保留完整画面。",
-            "自己连放 10 次（7 次 Chain Slash、3 次 Super Charge），同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 20.0 毫秒。"
+            "自己连放 10 次（7 次 Chain Slash、3 次 Super Charge），同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 20.0 毫秒。",
+            "**蓄力动作（版本 1412）**：在 dash 里真实操作。站着不动自动蓄力，动作播放并循环；走动取消后约 0.15 秒退回待机，站定后重新蓄力，再放出正常，共两次；放出后能接上普通冲刺，打完又能重新蓄力。双刀没有穿过头和身体，没有报错。"
           ],
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
             "测试场景里八个技能全部装好后，Super Charge 出现过一帧 71 毫秒，原因没有查明；在 dash 里没有再出现。",
-            "蓄力动作没有使用权限，加载失败，所以蓄力时只有特效，没有专门的动作；特效不受影响。",
+            "蓄力动作是照参考重做的，不是逐帧还原原来的动作。第二个玩家看到的样子没有测。",
             "要挨两下的怪（例如 Brute），第二下打倒后没有连到下一只，所以没有斩线。这次没有改触发条件，是游戏原有的行为，具体是哪条规则没有查。",
             "没有测：只蓄 1–2 格就放出、斩击试炼的怪、窄路和室内。",
             "按之前的要求，不做隐身、不让全场变暗、没有冲击波纹。",
@@ -510,7 +513,7 @@
               "type": "video",
               "src": "media/2026-12-24/class-skills/super-charge.mp4",
               "poster": "media/2026-12-24/class-skills/super-charge-poster.jpg",
-              "caption": "**Super Charge**：依次是蓄力近景（走动取消，再重新蓄）、蓄满放出 8 只的主镜头和收尾侧面、没蓄满放出 4 只。每段先放原速，再放 0.25 倍慢放（角上有标注）",
+              "caption": "**Super Charge**（版本 1412）：主镜头蓄力、放出，再接普通冲刺；正面蓄力；侧面走动取消、重新蓄力、放出；最后是取消和重新蓄力的**半速重放**",
               "wide": true,
               "audible": true
             }
