@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>109</b><span>项修复与更新</span></li>
 		<li><b>164</b><span>张截图与参考图</span></li>
-		<li><b>178</b><span>段验证录屏</span></li>
+		<li><b>179</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -187,7 +187,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	</div>
 	<h4>如何验证</h4>
 	<ul class="checks"><li><strong>在 dash 里真实点击</strong>：真怪（大兽人）和真 Boss（雷魔王、霜熊、哥布林）都看过，空中点击会停在空中放。</li><li>红框没闪开时照常受伤，战斗继续：霜熊、哥布林和雷魔王各掉了 1 格护盾。</li><li>GIVE UP 按钮会出现，点了立刻结束，能走开。站着不动被追击者抓住，正常回大厅，没有卡住。</li><li>Starfall Archer 对峙反击雷魔王成功后，能接着把它打倒。</li><li>客户端和服务器第一轮没有报错；最后一轮各有 1 条，是 Roblox 自带的待机动作下载失败，和改动无关。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1451，还没有发布。</li><li>Chain Blessing 原地打 45 格外的怪，星印只剩一小点，75 格外几乎看不出打中。下一个版本再改。</li><li>站在移动平台上时，人会停在世界里的固定位置，不跟平台走。</li><li>第 35 关有弱点的 Boss 没有测；按设计，最后一下进入弱点阶段时放原来的武器特效。</li><li>没有测：闪避成功后的反击、侧面镜头、手机、低画质、两名真实玩家互看和手柄。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1451，还没有发布。</li><li>版本 1451 里，Chain Blessing 原地打远处的怪时星印太小；已在版本 1453 改好，见“Chain Blessing”。</li><li>站在移动平台上时，人会停在世界里的固定位置，不跟平台走。</li><li>第 35 关有弱点的 Boss 没有测；按设计，最后一下进入弱点阶段时放原来的武器特效。</li><li>没有测：闪避成功后的反击、侧面镜头、手机、低画质、两名真实玩家互看和手柄。</li></ul>
 	<div class="tablewrap"><table><caption>哪些技能会停在原地</caption><thead><tr><th scope="col">技能</th><th scope="col">什么时候停在原地</th></tr></thead><tbody><tr><td>Twin Bolt（Apprentice Mage）、Starfall Volley（Starfall Archer）</td><td>每次打不死都是</td></tr><tr><td>Chain Blessing（Saint）、Ricochet Arrow（Ricochet Ranger）</td><td>只有触发了技能的那次冲刺开打的战斗，整场都是</td></tr></tbody></table></div>
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/ranged-spot-fight-poster.jpg" src="media/2026-12-24/class-skills/ranged-spot-fight.mp4"></video>
@@ -374,25 +374,29 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">10</span>
 		<div>
-			<h3>Chain Blessing：四枚星印依次落到被连到的怪身上</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1293</span><span class="tag">已发布 · 同版本 1419</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
+			<h3>Chain Blessing：冲刺时就放出星印，命中那一刻落到怪身上</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1453</span><span class="tag">未发布</span><span class="tag">职业特效</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Saint 每第 3 次冲刺会连到更多怪，但没有专门的特效，看不出连到了谁。</p></div>
-		<div><h4>改动</h4><p>触发时手上亮起一颗金星，起步处地面展开金羽阵；四枚星印从上方落到真正被连到的怪身上，金色弧线按顺序把它们连起来。</p><p>连到 1 只怪时四枚星印都围着它，连到 2 只时每只两枚；结束处再展开一个小一号的金羽阵，约 0.8 秒淡出。</p><p>星印按怪的体型往外放，不会埋进大怪的身体里。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
+		<div><h4>问题</h4><p>Saint 每第 3 次冲刺会连到更多怪，但没有专门的特效，看不出连到了谁。</p><p>第 3 次冲刺只打一只怪、又一下打不死时，人会冲过去贴身打。改成原地放之后，远处怪身上的星印又太小，看不出打中。</p></div>
+		<div><h4>改动</h4><p><strong>随冲刺释放（版本 1451）</strong>：第 3 次冲刺按下时，手里就亮起星、脚下展开金羽阵，星印飞出去，人到的那一刻落在怪身上；接着的怪按顺序落印、连金线。技能那一下不再叠武器特效。第 1、2 次冲刺只有武器特效。</p><p><strong>打不死的怪（版本 1451）</strong>：由第 3 次冲刺开打时，人停在原地，每点一次落一个星印，最后一下冲过去。规则见“远程技能原地战斗”。</p><p><strong>远处的星印看得清（版本 1453）</strong>：原地打远处的怪时，星印在飞过去的路上变大，离镜头越远越大，最多 3 倍，落下时加一下闪光。冲刺时的大小没有改。</p><p>下面是版本 1293 的做法，星印数量和落点以上面的新版为准。</p><p>触发时手上亮起一颗金星，起步处地面展开金羽阵；四枚星印从上方落到真正被连到的怪身上，金色弧线按顺序把它们连起来。</p><p>连到 1 只怪时四枚星印都围着它，连到 2 只时每只两枚；结束处再展开一个小一号的金羽阵，约 0.8 秒淡出。</p><p>星印按怪的体型往外放，不会埋进大怪的身体里。</p><p>自己放的技能使用素材的完整亮度和图层；别人放的，以及低画质下，用减量版，不挡视线。</p><p>伤害、触发条件、冷却和音效都没有改。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li>dash 里真实冲刺第 3 次触发，连到 1 只和 2 只各试过：怪之间有金色弧线相连，金色星印都在怪的身体外面，连两只时每只两枚。</li><li>版本 1286 刚装上时，终点的金羽阵悬在头顶高度；版本 1293 修好后，起点和终点的阵都贴着路面，打高大的怪和 Boss 体型的怪也一样。</li><li>dash 里最长一帧 20 毫秒（连两只）和 25 毫秒（连一只），在版本 1286 上测的。</li><li>录屏按每秒 10 帧看过：侧面高机位里，两个金羽阵都平贴在路面上，约 0.7 秒后消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 4.1%（57.1 降到 54.7），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>已随 2026-12-24 13:27 的发布上线（内容同版本 1419）。发布后还没有在线上客户端里核对画面。</li><li>金羽阵盖在危险提示或陷阱上时是否仍看得清，没有测；移动平台也没有测。</li><li>怪正好站在两块平台之间的空隙上时，那一头的金羽阵不画。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>每只怪身上的红色星芒和圆环，是 Saint 平时就有的命中效果，不属于这个特效，按决定保留；它会盖住一部分金色星印。</li></ul>
+	<ul class="checks"><li><strong>版本 1453 在 dash 里真实触发</strong>：站在原地打 45 格和 75 格外的大兽人，星印和闪光都看得清，提示用的红框没有被挡住。第 3 次冲刺连打三只，抬手和脚下的阵都正常。客户端和服务器都没有报错。</li><li>原地打真 Boss（雷魔王）在版本 1451 看过，红框没闪开时掉 1 格护盾，战斗继续。</li><li>dash 里真实冲刺第 3 次触发，连到 1 只和 2 只各试过：怪之间有金色弧线相连，金色星印都在怪的身体外面，连两只时每只两枚。</li><li>版本 1286 刚装上时，终点的金羽阵悬在头顶高度；版本 1293 修好后，起点和终点的阵都贴着路面，打高大的怪和 Boss 体型的怪也一样。</li><li>dash 里最长一帧 20 毫秒（连两只）和 25 毫秒（连一只），在版本 1286 上测的。</li><li>录屏按每秒 10 帧看过：侧面高机位里，两个金羽阵都平贴在路面上，约 0.7 秒后消失，没有残留。</li><li>以下帧时间都在单独的测试场景里测，每帧另加 16 毫秒负载，模拟接近满载的情况；不是 dash 里的实测。</li><li>自己放一次，帧数少 4.1%（57.1 降到 54.7），在 5% 的目标内。</li><li>自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>随冲刺释放、原地战斗和远处放大都还没有发布。这之前的内容已随 2026-12-24 13:27 的发布上线（内容同版本 1419），发布后还没有在线上客户端里核对画面。</li><li>远处放大装上后，没有再单独看真 Boss。</li><li>上面的帧时间是旧版的，新版在 dash 里没有重新测。</li><li>新版没有测：手机、低画质、两名真实玩家。</li><li>金羽阵盖在危险提示或陷阱上时是否仍看得清，没有测；移动平台也没有测。</li><li>怪正好站在两块平台之间的空隙上时，那一头的金羽阵不画。</li><li>两名玩家互看只在测试场景里用读数确认过：双方都能看到，结束后没有残留；没有截图。</li><li>没有用真手机测过。</li><li>旧版里，每只怪身上的红色星芒和圆环是 Saint 平时的命中效果，会盖住一部分星印；新版技能那一下不再出现，普通命中照旧。</li></ul>
 
 	<h4>实机录屏 · 点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/chain-blessing-dash-poster.jpg" src="media/2026-12-24/class-skills/chain-blessing-dash.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>Chain Blessing</strong>（版本 1453）：先是第 3 次冲刺连打三只，再是站在原地打 45 格外和 75 格外的大兽人，最后一下都冲过去 <a class="dl" href="media/2026-12-24/class-skills/chain-blessing-dash.mp4" download>下载 MP4(3.4 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/class-skills/chain-blessing-poster.jpg" src="media/2026-12-24/class-skills/chain-blessing.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Chain Blessing</strong>（Saint）：先是主镜头，再是侧面高机位的连到两只和连到一只。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/chain-blessing.mp4" download>下载 MP4(2.4 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前的 Chain Blessing</strong>（Saint，版本 1293）：先是主镜头，再是侧面高机位的连到两只和连到一只。每段先放原速，再放 0.25 倍慢放（角上有标注） <a class="dl" href="media/2026-12-24/class-skills/chain-blessing.mp4" download>下载 MP4(2.4 MB)</a></figcaption>
 </figure>
 <figure class="shot wide">
-	<a href="media/2026-12-24/class-skills/chain-blessing-hit-compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/class-skills/chain-blessing-hit-compare.jpg" alt="同一个技能连两只怪。左边是**游戏里的实际画面**，带平时的红色命中效果；右边**只是测试时临时关掉**命中效果，好看清金色星印和弧线，游戏里没有这样改"></a>
-	<figcaption><span class="kind">对比</span>同一个技能连两只怪。左边是<strong>游戏里的实际画面</strong>，带平时的红色命中效果；右边<strong>只是测试时临时关掉</strong>命中效果，好看清金色星印和弧线，游戏里没有这样改</figcaption>
+	<a href="media/2026-12-24/class-skills/chain-blessing-hit-compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/class-skills/chain-blessing-hit-compare.jpg" alt="**改动前（版本 1293）**：同一个技能连两只怪。左边是**游戏里的实际画面**，带平时的红色命中效果；右边**只是测试时临时关掉**命中效果，好看清金色星印和弧线，游戏里没有这样改"></a>
+	<figcaption><span class="kind">对比</span><strong>改动前（版本 1293）</strong>：同一个技能连两只怪。左边是<strong>游戏里的实际画面</strong>，带平时的红色命中效果；右边<strong>只是测试时临时关掉</strong>命中效果，好看清金色星印和弧线，游戏里没有这样改</figcaption>
 </figure></div>
 </section>
 <section class="fix" id="skill-stealth-step-full">
