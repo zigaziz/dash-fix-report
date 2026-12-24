@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -1632,6 +1632,53 @@
               "src": "media/2026-12-24/class-skills/endless-acceptance.mp4",
               "poster": "media/2026-12-24/class-skills/endless-acceptance-poster.jpg",
               "caption": "**修补前的验收（版本 1343）**。依次是大招打倒 Boss 并触发发怒 4 级、结算和开宝箱、关卡里复活后放 Unstoppable、复活后触发 Frozen Revival（原速，左上角有标注）。结算页的名次只是测试时的显示，没有写进榜单",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "class-hit-fx-size",
+          "short": "职业命中特效大小",
+          "title": "职业命中特效：普通怪身上大小统一，打 Boss 时不再埋进身体里",
+          "tags": [
+            "已保存 · 版本 1435",
+            "未发布",
+            "职业特效",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "同一个职业打高矮不同的怪，命中特效忽大忽小。",
+            "打 Boss 时特效落在 Boss 身体正中间，大半被身体挡住。"
+          ],
+          "fix": [
+            "普通怪不管高矮，命中特效都一样大，按现在打矮怪的大小（1.575 倍）。",
+            "打 Boss 时特效放大到 3.5 倍；Frost Monarch's Heir 和 Shadow Sovereign 的特效本来就大，用 3 倍。",
+            "特效落在 Boss 朝玩家的一面，不再埋在身体中间；高的普通怪和石墙也一样。",
+            "Berserker 的 Rampage，光带粗细和肩上、拳头上的光团改回素材原来的大小。",
+            "伤害、判定和音效都没有改。"
+          ],
+          "verified": [
+            "dash 里真实打过：哥布林酋长（Weakest Hunter、Shadow Sovereign）、霜熊（Weakest Hunter）、雷魔王（Hound Tamer）、大兽人（Weakest Hunter、Hound Tamer），以及 Berserker 的 Rampage。特效都在朝玩家的一面，Boss 的红框提示没有被挡，控制台没有报错。",
+            "单独的测试场景里比过改动前后：12 格高的史莱姆、13 格高的替身兽人和 22 格高的替身石墙，站着打和冲过去打倒都比改动前清楚。"
+          ],
+          "gaps": [
+            "改动保存在版本 1435，还没有发布。",
+            "Weakest Hunter 的剑光本来就是一条细线，打哥布林酋长这种大 Boss 时看着仍然小；打大兽人时比改动前略短，这是统一大小的结果。",
+            "打倒霜熊、哥布林酋长的最后一击会冲过 Boss，镜头穿过身体的一瞬间，腿会挡住一部分特效。",
+            "dash 里没有测：石墙、史莱姆王、手机、低画质、别人看到的画面，以及 Frost Monarch's Heir 打 Boss。",
+            "没有附 dash 里改动前的对比录像。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/class-hit-fx-size.mp4",
+              "poster": "media/2026-12-24/class-skills/class-hit-fx-size-poster.jpg",
+              "caption": "**职业命中特效大小**（版本 1435）：依次是哥布林酋长、哥布林酋长最后一击、霜熊最后一击、雷魔王，每段先原速再放命中那一刻的 0.25 倍慢放；最后是 Berserker 的 Rampage。角上写明职业和怪物",
               "wide": true,
               "audible": true
             }
