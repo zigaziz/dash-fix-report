@@ -9,8 +9,8 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收",
-      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1412），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、光环换新、无尽模式验收。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收",
+      "summary": "**已保存为 dash 的新版本（各条标明版本号，最近为版本 1414），尚未发布**，线上玩家暂时看不到。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收。",
       "fixes": [
         {
           "id": "fx-texture-memory",
@@ -1121,7 +1121,7 @@
           "gaps": [
             "已保存到 dash，尚未发布，线上玩家暂时看不到。",
             "**猩红骑士和兽人萨满王平时遇不到这种还手**：按现在的等级规则，能进到那一关时，它们一击就倒。这两个没有实测。",
-            "**霜熊正在修**：在版本 1401 实测过一次还手，照常扣护盾，但霜熊身体前倾，腿没进了地面。修好后再更新这里的结果。",
+            "霜熊还手时腿没进地面的问题，已在版本 1414 修好，见条目“普通战斗里 Boss 的脚不再陷进地面”。修好后只在扑击时重新实测过，霜熊用技能还手没有重新看。",
             "5 个 Boss 落地后仍会站着等 0.55–0.97 秒。这比按动作长度算出来的长 0.3–0.4 秒，原因没有查。",
             "三头守门者和雷魔王命中时，特效会盖满画面约 0.6 秒和 0.9 秒。这是素材原样，决定保留。",
             "巨型蜘蛛的毒球砸下来那一瞬间，约 0.2 秒，人物仍会被毒球和水花挡住。",
@@ -1135,6 +1135,99 @@
               "src": "media/2026-12-24/class-skills/boss-normal-counter.mp4",
               "poster": "media/2026-12-24/class-skills/boss-normal-counter-poster.jpg",
               "caption": "**普通战斗里的还手**：依次是巨型蜘蛛、狼人头领、三头守门者。每段先放原速，再放命中那一刻的 0.25 倍慢放（角上有标注）。普通战斗的镜头离得近，Boss 上半身会出画面",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
+        {
+          "id": "boss-feet-on-ground",
+          "short": "Boss 脚不陷地",
+          "title": "普通战斗里 Boss 的脚不再陷进地面",
+          "tags": [
+            "已保存 · 版本 1414",
+            "未发布",
+            "Boss",
+            "缺陷修复"
+          ],
+          "labels": {
+            "media": "实机录屏 · 点击播放"
+          },
+          "problem": [
+            "普通战斗里没躲开红框时，Boss 扑过来会沉进地里，腿看不见。",
+            "巨型蜘蛛等 Boss 用技能还手时，脚会插进地面。"
+          ],
+          "fix": [
+            "扑击和技能还手的整个过程，Boss 都站在地面上。",
+            "扑的距离和时间、伤害和特效都没有改。"
+          ],
+          "table": {
+            "caption": "腿部外框最低点的高度，在 dash 里逐帧读取。站着时本来就是负数，所以要和站着时比",
+            "head": [
+              "Boss",
+              "动作",
+              "站着",
+              "过程中最低"
+            ],
+            "rows": [
+              [
+                "哥布林酋长",
+                "扑击",
+                "-2.5",
+                "-2.8"
+              ],
+              [
+                "狼人头领",
+                "扑击",
+                "-2.6",
+                "-2.6"
+              ],
+              [
+                "霜熊",
+                "扑击",
+                "-3.2",
+                "-3.2"
+              ],
+              [
+                "三头守门者",
+                "扑击（两次）",
+                "-1.6",
+                "-1.6"
+              ],
+              [
+                "巨型蜘蛛",
+                "技能还手",
+                "-2.1",
+                "-2.1"
+              ],
+              [
+                "霜精灵酋长",
+                "技能还手",
+                "-1.4",
+                "-1.4"
+              ]
+            ]
+          },
+          "verified": [
+            "表里的 6 个 Boss 都在 dash 里用真实点击触发，护盾每次从 3 扣到 2，和以前一样。",
+            "哥布林酋长的扑击躲开过一次：不受伤，反击照常打倒它。",
+            "巨型蜘蛛的对峙放了一次，流程和以前一样。",
+            "三轮试玩都没有报错。"
+          ],
+          "gaps": [
+            "已保存到 dash，尚未发布，线上玩家暂时看不到。",
+            "蓝毒巨蛇、雷魔王、兽人萨满王和蚁王的扑击没有在 dash 里看，用的是同一条规则。",
+            "猩红骑士的技能还手没有实测，只有离线计算：按现在的等级规则，能进到那一关时，它一击就倒。",
+            "三头守门者第一次录像时卡顿过几帧，最长 470 毫秒，在扑击之前就开始了。重测两次最长 70 毫秒，没有再出现，原因没有查明。",
+            "躲开成功的那一次只有读数，没有录像。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "type": "video",
+              "src": "media/2026-12-24/class-skills/boss-feet-on-ground.mp4",
+              "poster": "media/2026-12-24/class-skills/boss-feet-on-ground-poster.jpg",
+              "caption": "侧面看脚和地面：哥布林酋长扑击、巨型蜘蛛吐毒还手、霜熊扑击，最后是霜熊扑击的**半速重放**",
               "wide": true,
               "audible": true
             }
