@@ -9,9 +9,113 @@
     {
       "date": "2026-12-24",
       "label": "2026-12-24",
-      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声",
-      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声。",
+      "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法",
+      "summary": "**已于 2026-12-24 13:27 发布，内容同版本 1419**（各条标明保存时的版本号）。发布后还没有在线上客户端里核对。版本 1419 之后的改动还没有发布。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法。",
       "fixes": [
+        {
+          "id": "bow-grip",
+          "short": "弓的握法",
+          "title": "两个弓箭职业：弓握在掌心，射箭时竖直朝前",
+          "tags": [
+            "已保存 · 版本 1463",
+            "未发布",
+            "职业武器",
+            "体验改进"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "对比图和实机录屏 · 有声，点击播放"
+          },
+          "problem": [
+            "Ricochet Ranger 和 Starfall Archer 的弓没有握在手里，握把和左手掌心之间有空隙。",
+            "射箭时弓会歪倒，甚至接近放平；跑动时弓跟着手臂左右乱甩。"
+          ],
+          "fix": [
+            "弓的握把移到左手掌心。玩家身上、职业界面和大厅雕像用的是同一个位置。",
+            "射箭时上身侧过来，左臂伸直指向怪，弓竖直朝前，右手在箭的同一条线上往后拉。Starfall Archer 的箭本来就往上抛，所以弓会跟着稍微后仰。",
+            "跑动和跳跃时弓不再跟着手臂甩。",
+            "命中时刻、伤害、速度和声音都没有改。",
+            "改了 `WeaponPose`、`WeaponPoseClient`、`DashArms`、`RicochetArrowFxClient`、`StarfallVolleyFxClient`，以及 `Assets.Classes` 里两个职业模型上弓的位置。"
+          ],
+          "verified": [
+            "**在 dash 里实测，两个职业都看了**：原地射箭、连点两下、边冲边放、跑动、跳跃、雷魔王对峙反击和职业界面。弓握在左手掌心，从举弓到放箭都竖直朝前。",
+            "职业界面里，两把弓都在左手外侧，竖直，没有穿进身体。",
+            "客户端和服务器都没有报错，也没有警告。",
+            "下表的角度和距离是在测试窗口里用替身怪逐帧量的。"
+          ],
+          "gaps": [
+            "保存在版本 1463，还没有发布。",
+            "冲刺时弓的下端有一两帧会碰到地面，没有明显插进地里。",
+            "从正背后看，射箭时弓大半被头和身体挡住。",
+            "弦不会真的被拉弯，和改动前一样；拉弓靠右手和特效来表现。",
+            "Apprentice Mage 的抬手和弓共用一部分代码，看过没有异常，但没有和改动前逐帧对比。",
+            "没有测：手机、低画质、第二个玩家看到的画面、大厅雕像。"
+          ],
+          "table": {
+            "caption": "测试窗口读数（两个数依次是 Ricochet Ranger / Starfall Archer）",
+            "head": [
+              "情况",
+              "改动前",
+              "改动后"
+            ],
+            "rows": [
+              [
+                "握把离左手掌心（格）",
+                "0.24 / 0.34",
+                "0"
+              ],
+              [
+                "普通攻击时，弓偏离竖直",
+                "最多 70 度",
+                "0 度"
+              ],
+              [
+                "普通攻击时，弓面偏离正前方",
+                "最多 73 度",
+                "最多 4.7 度"
+              ],
+              [
+                "原地放技能时，弓偏离竖直",
+                "最多 102 / 61 度",
+                "最多 1.2 / 8.0 度"
+              ],
+              [
+                "原地放技能时，弓面偏离怪",
+                "最多 150 / 79 度",
+                "最多 4.3 度"
+              ],
+              [
+                "跑动时弓的倾斜",
+                "0 到 62 度",
+                "前倾最多 38 度"
+              ]
+            ]
+          },
+          "media": [
+            {
+              "src": "media/2026-12-24/bow-grip/bow-side-before-after.jpg",
+              "kind": "前后对比",
+              "caption": "**普通攻击，侧面看**：每个职业上面一行是改动前，下面一行是改动后。在测试窗口里用替身角色拍的",
+              "wide": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/bow-grip/ricochet-bow.mp4",
+              "poster": "media/2026-12-24/bow-grip/ricochet-bow-poster.jpg",
+              "caption": "**Ricochet Ranger**（版本 1463，**有声**）：依次是背后、侧面、侧面**半速**，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
+              "src": "media/2026-12-24/bow-grip/starfall-bow.mp4",
+              "poster": "media/2026-12-24/bow-grip/starfall-bow-poster.jpg",
+              "caption": "**Starfall Archer**（版本 1463，**有声**）：依次是背后、侧面、侧面**半速**，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面",
+              "wide": true,
+              "audible": true
+            }
+          ]
+        },
         {
           "id": "footsteps-stone",
           "short": "脚步声",
