@@ -95,7 +95,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>110</b><span>项修复与更新</span></li>
 		<li><b>164</b><span>张截图与参考图</span></li>
-		<li><b>181</b><span>段验证录屏</span></li>
+		<li><b>183</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -174,24 +174,32 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">02</span>
 		<div>
 			<h3>11 个 Boss 的攻击都有了自己的音效，对准画面里的每一下</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1453</span><span class="tag">未发布</span><span class="tag">音效</span><span class="tag">Boss</span></p>
+			<p class="tags"><span class="tag">已保存 · 版本 1457</span><span class="tag">未发布</span><span class="tag">音效</span><span class="tag">Boss</span><span class="tag">缺陷修复</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Boss 对峙时，攻击动作和特效没有配套的技能音效，斩击、落地和爆炸看得见、听不出。</p></div>
-		<div><h4>改动</h4><p>11 个 Boss 的攻击一共配了 56 个声音点，例如骑士的剑风和落地、狼人的四爪、雷魔王的光束。声音都是逐个试听后选定的。</p><p>声音跟着技能自己的时间走：慢放、暂停和提速时，声音的时刻也跟着变。</p><p>反击成功或中途打断时，后面的声音不再响，正在响的约 0.1 秒内淡出。</p><p>普通战斗里 Boss 用同一招还手时也有声音。音量受玩家的音效设置控制，只有正在和 Boss 打的本人听得到。</p><p>有 5 个 Boss 的第一下在对峙里加响 3 dB，因为失败提示音正好盖在上面：骑士、雷魔王、狼人、霜精灵和哥布林。咆哮和失败提示音没有改。</p><p>声音在 Boss 特效送到时就在后台加载，不占出招时间；没加载好的不放，也不晚放。新增 <code>ReplicatedStorage.Modules.BossSkillSfx</code>，改了 <code>BossFxAdapter</code> 和 <code>BossFxLoader</code>。</p></div>
+		<div><h4>问题</h4><p>Boss 对峙时，攻击动作和特效没有配套的技能音效，斩击、落地和爆炸看得见、听不出。</p><p>对峙没按中时，失败提示音本身就太响，会破音；技能音效一起响时也一样。反击成功的提示音也有这个问题。</p></div>
+		<div><h4>改动</h4><p><strong>不再破音（版本 1457）</strong>：给全部音效加了峰值限制，太响的一瞬间会被压下来，普通命中和脚步声不受影响。在测试窗口里量，失败提示音因此轻了约 3 分贝。</p><p>11 个 Boss 的攻击一共配了 56 个声音点，例如骑士的剑风和落地、狼人的四爪、雷魔王的光束。声音都是逐个试听后选定的。</p><p>声音跟着技能自己的时间走：慢放、暂停和提速时，声音的时刻也跟着变。</p><p>反击成功或中途打断时，后面的声音不再响，正在响的约 0.1 秒内淡出。</p><p>普通战斗里 Boss 用同一招还手时也有声音。音量受玩家的音效设置控制，只有正在和 Boss 打的本人听得到。</p><p>版本 1453 曾把骑士、雷魔王、狼人、霜精灵和哥布林的第一下在对峙里加响 3 分贝；版本 1457 已取消。</p><p>声音在 Boss 特效送到时就在后台加载，不占出招时间；没加载好的不放，也不晚放。新增 <code>ReplicatedStorage.Modules.BossSkillSfx</code>，改了 <code>BossFxAdapter</code> 和 <code>BossFxLoader</code>。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>在 dash 里实测</strong>：11 个 Boss 各打一次真对峙（故意不按），56 个声音点全部响了；用到的 33 个声音编号都能加载。</li><li>反击成功：雷魔王、霜精灵和萨满在按下前已经起声，按中后约 0.1 秒内淡到没有，后面的声音不再响。骑士和狼人按中时技能声音还没开始，之后也没有响。</li><li>和画面对照：骑士最后一剑的斩痕和声音最响处在同一时刻；狼人四爪和着地相差在 2 帧以内。</li><li>客户端和服务器都没有报错。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1453，还没有发布。</li><li><strong>失败提示音会不会盖住第一下，需要用耳朵确认</strong>，目前只有音量读数。提示音最响的约 0.2 秒里，骑士、雷魔王和哥布林的第一下和它叠在一起；狼人第一爪和霜精灵的刺中在提示音回落之后，读数上分得开。</li><li>慢放和普通战斗还手只在测试窗口里核对过，dash 里没有单独听。</li><li>没有测：手机、低画质、两名真实玩家。</li></ul>
-
+	<ul class="checks"><li><strong>破音（版本 1457）</strong>：在 dash 里重录 11 个 Boss 的失败出招和两次反击成功，破音的采样都降到 0，对比见下表。客户端和服务器都没有报错。</li><li><strong>在 dash 里实测</strong>：11 个 Boss 各打一次真对峙（故意不按），56 个声音点全部响了；用到的 33 个声音编号都能加载。</li><li>反击成功：雷魔王、霜精灵和萨满在按下前已经起声，按中后约 0.1 秒内淡到没有，后面的声音不再响。骑士和狼人按中时技能声音还没开始，之后也没有响。</li><li>和画面对照：骑士最后一剑的斩痕和声音最响处在同一时刻；狼人四爪和着地相差在 2 帧以内。</li><li>客户端和服务器都没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>技能音效保存在版本 1453，不再破音保存在版本 1457，都还没有发布。</li><li><strong>失败提示音会不会盖住第一下，需要用耳朵确认</strong>，目前只有音量读数（在版本 1453 上量的）。提示音最响的约 0.2 秒里，骑士、雷魔王和哥布林的第一下和它叠在一起；狼人第一爪和霜精灵的刺中在提示音回落之后。版本 1457 取消加响后没有重新量。</li><li>上表都是没有音乐时录的。打开音乐后的总音量没有在 dash 里测；用录音推算，叠上战斗音乐时仍有约四分之一的情况会略微超限。</li><li>电脑严重卡顿时，特效和声音会被跳过。第 24 关第一次录时出现过一次，重录三次都完整。</li><li>第 6 关和第 9 关各有一次对峙没有走完，第 6 关的原因没有查到；重测后两关各有 3 次完整。这批改动之前的录制里也有同样的提示。</li><li>慢放和普通战斗还手只在测试窗口里核对过，dash 里没有单独听。</li><li>没有测：手机、低画质、两名真实玩家。</li></ul>
+	<div class="tablewrap"><table><caption>破音对比（没有音乐；峰值超过 0 分贝就会破音）</caption><thead><tr><th scope="col">情况</th><th scope="col">改动前 · 版本 1453</th><th scope="col">改动后 · 版本 1457</th></tr></thead><tbody><tr><td>11 个 Boss 失败出招</td><td>最高 +0.2 到 +0.6 分贝，每条有 19–56 个破音采样</td><td>最高 -2.5 到 -3.8 分贝，0 个</td></tr><tr><td>反击成功（雷魔王、兽人萨满王）</td><td>最高 +0.5 到 +0.8 分贝</td><td>最高 -2.2 到 -3.3 分贝，0 个</td></tr><tr><td>Wings of Light 飞行击杀</td><td>最高 +1.1 分贝，444 个破音采样</td><td>最高 -2.0 分贝，0 个</td></tr></tbody></table></div>
 	<h4>实机录屏 · 有声，点击播放</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-v2-poster.jpg" src="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-v2.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>11 个 Boss 的技能音效，不再破音</strong>（版本 1457，<strong>有声</strong>，38 秒）：依次是哥布林酋长、蓝毒巨蛇、巨型蜘蛛、狼人头领、猩红骑士、霜熊、霜精灵酋长、三头守门者、雷魔王、兽人萨满王、蚁王。都是故意不按，让 Boss 把招打完 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-v2.mp4" download>下载 MP4(16.7 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter-v2-poster.jpg" src="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter-v2.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>反击成功时声音停下</strong>（版本 1457，<strong>有声</strong>）：先是雷魔王，再是兽人萨满王 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter-v2.mp4" download>下载 MP4(3.9 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-poster.jpg" src="media/2026-12-24/boss-skill-sounds/boss-skill-sounds.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>11 个 Boss 的技能音效</strong>（版本 1453，<strong>有声</strong>，37 秒）：依次是哥布林酋长、蓝毒巨蛇、巨型蜘蛛、狼人头领、猩红骑士、霜熊、霜精灵酋长、三头守门者、雷魔王、兽人萨满王、蚁王。都是故意不按，让 Boss 把招打完 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds.mp4" download>下载 MP4(15.7 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前，有破音</strong> · <strong>11 个 Boss 的技能音效</strong>（版本 1453，<strong>有声</strong>，37 秒）：依次是哥布林酋长、蓝毒巨蛇、巨型蜘蛛、狼人头领、猩红骑士、霜熊、霜精灵酋长、三头守门者、雷魔王、兽人萨满王、蚁王。都是故意不按，让 Boss 把招打完 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds.mp4" download>下载 MP4(15.7 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter-poster.jpg" src="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>反击成功时声音停下</strong>（版本 1453，<strong>有声</strong>）：先是雷魔王，再是兽人萨满王，按中后技能声音很快淡掉 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter.mp4" download>下载 MP4(3.8 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前，有破音</strong> · <strong>反击成功时声音停下</strong>（版本 1453，<strong>有声</strong>）：先是雷魔王，再是兽人萨满王，按中后技能声音很快淡掉 <a class="dl" href="media/2026-12-24/boss-skill-sounds/boss-skill-sounds-counter.mp4" download>下载 MP4(3.8 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="ranged-spot-fight">
