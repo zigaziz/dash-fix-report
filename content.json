@@ -242,14 +242,14 @@
                 "有"
               ],
               [
-                "1:57",
+                "1:58",
                 "Blood Knight",
                 "S-Rank★",
                 "Leap Smash、Momentum、Crimson Harvest",
                 "—"
               ],
               [
-                "2:10",
+                "2:11",
                 "Ruler's Vessel",
                 "National★",
                 "Sky Step、Lance Charge、Twin Judgement、Wings of Light",
@@ -273,14 +273,15 @@
           },
           "verified": [
             "16 个职业的全部战斗技能都在片子里，名字和等级与游戏里一致。",
-            "37 段是新录的，录制内容等于已发布的版本 1473；其余用当天已有的录屏，剪辑前核对过对应的技能后来没有再改。",
+            "37 段新录像的内容等于已发布的版本 1473，其中 4 段 Leap Smash 后来又换成了重录的；其余用当天已有的录屏，剪辑前核对过对应的技能后来没有再改。",
+            "**4 段 Leap Smash 已重录并换进合集**（Ricochet Ranger、Saint、Blood Knight、Shadow Sovereign）：现在落点在画面正中，落地特效完整。重录时 dash 已是版本 1482，比已发布的版本多了自动锁定的改动，Leap Smash 本身没有改。",
             "整片按每秒 4 帧抽查过，顺序和标签都对，没有玩家名。",
             "每个接头的声音都做了淡入淡出，并逐个测过接头前后的波形，没有突跳。最响处也压低了一点，避免破音。"
           ],
           "gaps": [
             "Apprentice Mage、Hound Tamer、Starfall Archer 和 Ruler's Vessel 没有单独的普通攻击片段，因为它们每次攻击都会放出技能。",
             "只有 6 个职业有 Boss 片段，用的是已有的录屏，没有为合集补录。",
-            "Gate Lancer、Saint 和 Blood Knight 的片段里，会有追赶玩家的怪从旁边经过。",
+            "Gate Lancer 和 Saint 的普通攻击片段里，会有追赶玩家的怪从旁边经过。",
             "Frost Monarch's Heir 背后的火焰翅膀是游戏原有的状态提示，表示本局还能用一次 Frozen Revival，复活后就会消失。它在画面里比较亮，会挡住一部分 Glacier Chain，所以另放了侧面片段。",
             "声音只用测量检查过，没有人从头听一遍。",
             "全部在 Roblox Studio 里录制，没有在手机或正式服务器上录。"
