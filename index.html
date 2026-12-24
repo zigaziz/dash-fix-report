@@ -94,8 +94,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ul class="stats">
 		<li><b>9</b><span>天记录</span></li>
 		<li><b>115</b><span>项修复与更新</span></li>
-		<li><b>170</b><span>张截图与参考图</span></li>
-		<li><b>207</b><span>段验证录屏</span></li>
+		<li><b>171</b><span>张截图与参考图</span></li>
+		<li><b>208</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -237,29 +237,37 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<header>
 		<span class="num">05</span>
 		<div>
-			<h3>两个弓箭职业：弓握在掌心，射箭时竖直朝前</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 1463</span><span class="tag">已发布 · 同版本 1473</span><span class="tag">职业武器</span><span class="tag">体验改进</span></p>
+			<h3>两个弓箭职业：弓握在掌心，射箭时竖直朝前，站着时朝外</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1498</span><span class="tag">未发布</span><span class="tag">职业武器</span><span class="tag">体验改进</span></p>
 		</div>
 	</header>
 	<div class="cols">
-		<div><h4>问题</h4><p>Ricochet Ranger 和 Starfall Archer 的弓没有握在手里，握把和左手掌心之间有空隙。</p><p>射箭时弓会歪倒，甚至接近放平；跑动时弓跟着手臂左右乱甩。</p></div>
-		<div><h4>改动</h4><p>弓的握把移到左手掌心。玩家身上、职业界面和大厅雕像用的是同一个位置。</p><p>射箭时上身侧过来，左臂伸直指向怪，弓竖直朝前，右手在箭的同一条线上往后拉。Starfall Archer 的箭本来就往上抛，所以弓会跟着稍微后仰。</p><p>跑动和跳跃时弓不再跟着手臂甩。</p><p>命中时刻、伤害、速度和声音都没有改。</p><p>改了 <code>WeaponPose</code>、<code>WeaponPoseClient</code>、<code>DashArms</code>、<code>RicochetArrowFxClient</code>、<code>StarfallVolleyFxClient</code>，以及 <code>Assets.Classes</code> 里两个职业模型上弓的位置。</p></div>
+		<div><h4>问题</h4><p>Ricochet Ranger 和 Starfall Archer 的弓没有握在手里，握把和左手掌心之间有空隙。</p><p>射箭时弓会歪倒，甚至接近放平；跑动时弓跟着手臂左右乱甩。</p><p>站着不动时，弓面朝身体内侧歪着，贴着大腿。</p></div>
+		<div><h4>改动</h4><p><strong>站着和跑动时弓朝外（版本 1498）</strong>：弓面从朝内 15 度改成朝外 20 度，左臂稍微抬开，弓身离开大腿；跑动、冲刺和跳跃时朝外 10 度。举弓射箭的姿势没有改。</p><p>弓的握把移到左手掌心。玩家身上、职业界面和大厅雕像用的是同一个位置。</p><p>射箭时上身侧过来，左臂伸直指向怪，弓竖直朝前，右手在箭的同一条线上往后拉。Starfall Archer 的箭本来就往上抛，所以弓会跟着稍微后仰。</p><p>跑动和跳跃时弓不再跟着手臂甩。</p><p>命中时刻、伤害、速度和声音都没有改。</p><p>改了 <code>WeaponPose</code>、<code>WeaponPoseClient</code>、<code>DashArms</code>、<code>RicochetArrowFxClient</code>、<code>StarfallVolleyFxClient</code>，以及 <code>Assets.Classes</code> 里两个职业模型上弓的位置。</p></div>
 	</div>
 	<h4>如何验证</h4>
-	<ul class="checks"><li><strong>在 dash 里实测，两个职业都看了</strong>：原地射箭、连点两下、边冲边放、跑动、跳跃、雷魔王对峙反击和职业界面。弓握在左手掌心，从举弓到放箭都竖直朝前。</li><li>职业界面里，两把弓都在左手外侧，竖直，没有穿进身体。</li><li>客户端和服务器都没有报错，也没有警告。</li><li>下表的角度和距离是在测试窗口里用替身怪逐帧量的。</li></ul>
-	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1463，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。发布后还没有在线上客户端逐项核对。</li><li>冲刺时弓的下端有一两帧会碰到地面，没有明显插进地里。</li><li>从正背后看，射箭时弓大半被头和身体挡住。</li><li>弦不会真的被拉弯，和改动前一样；拉弓靠右手和特效来表现。</li><li>Apprentice Mage 的抬手和弓共用一部分代码，看过没有异常，但没有和改动前逐帧对比。</li><li>没有测：手机、低画质、第二个玩家看到的画面、大厅雕像。</li></ul>
+	<ul class="checks"><li><strong>版本 1498</strong>：站、跑、跳、打怪和职业界面都看过，正常。在 dash 里实测，客户端和服务器都没有报错。</li><li><strong>在 dash 里实测，两个职业都看了</strong>：原地射箭、连点两下、边冲边放、跑动、跳跃、雷魔王对峙反击和职业界面。弓握在左手掌心，从举弓到放箭都竖直朝前。</li><li>职业界面里，两把弓都在左手外侧，竖直，没有穿进身体。</li><li>客户端和服务器都没有报错，也没有警告。</li><li>下表的角度和距离是在测试窗口里用替身怪逐帧量的。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>这次的改动保存在版本 1498，<strong>还没有发布</strong>，线上现在是改动前的样子。</li><li>大厅雕像上的弓、对峙等待时的姿势没有单独看。</li><li>版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。</li><li>保存在版本 1463，已随 2026-12-24 的第二次发布上线（内容同版本 1473）。发布后还没有在线上客户端逐项核对。</li><li>冲刺时弓的下端有一两帧会碰到地面，没有明显插进地里。</li><li>从正背后看，射箭时弓大半被头和身体挡住。</li><li>弦不会真的被拉弯，和改动前一样；拉弓靠右手和特效来表现。</li><li>Apprentice Mage 的抬手和弓共用一部分代码，看过没有异常，但没有和改动前逐帧对比。</li><li>没有测：手机、低画质、第二个玩家看到的画面、大厅雕像。</li></ul>
 	<div class="tablewrap"><table><caption>测试窗口读数（两个数依次是 Ricochet Ranger / Starfall Archer）</caption><thead><tr><th scope="col">情况</th><th scope="col">改动前</th><th scope="col">改动后</th></tr></thead><tbody><tr><td>握把离左手掌心（格）</td><td>0.24 / 0.34</td><td>0</td></tr><tr><td>普通攻击时，弓偏离竖直</td><td>最多 70 度</td><td>0 度</td></tr><tr><td>普通攻击时，弓面偏离正前方</td><td>最多 73 度</td><td>最多 4.7 度</td></tr><tr><td>原地放技能时，弓偏离竖直</td><td>最多 102 / 61 度</td><td>最多 1.2 / 8.0 度</td></tr><tr><td>原地放技能时，弓面偏离怪</td><td>最多 150 / 79 度</td><td>最多 4.3 度</td></tr><tr><td>跑动时弓的倾斜</td><td>0 到 62 度</td><td>前倾最多 38 度</td></tr></tbody></table></div>
 	<h4>对比图和实机录屏 · 有声，点击播放</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-24/skills-1498/bow-idle-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/skills-1498/bow-idle-before-after.jpg" alt="**站着时的弓，改动前后**：依次是背后、正面、左侧、停下脚步后、放完箭。在测试窗口里用替身角色拍的"></a>
+	<figcaption><span class="kind">前后对比</span><strong>站着时的弓，改动前后</strong>：依次是背后、正面、左侧、停下脚步后、放完箭。在测试窗口里用替身角色拍的</figcaption>
+</figure>
+<figure class="shot video">
+	<video controls preload="metadata" playsinline poster="media/2026-12-24/skills-1498/bow-idle-poster.jpg" src="media/2026-12-24/skills-1498/bow-idle.mp4"></video>
+	<figcaption><span class="kind">录屏</span>先是 Ricochet Ranger 普通攻击（侧面），再是 Starfall Archer 连跳（背后）（版本 1498，<strong>有声</strong>） <a class="dl" href="media/2026-12-24/skills-1498/bow-idle.mp4" download>下载 MP4(1.3 MB)</a></figcaption>
+</figure>
+<figure class="shot wide">
 	<a href="media/2026-12-24/bow-grip/bow-side-before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-24/bow-grip/bow-side-before-after.jpg" alt="**普通攻击，侧面看**：每个职业上面一行是改动前，下面一行是改动后。在测试窗口里用替身角色拍的"></a>
 	<figcaption><span class="kind">前后对比</span><strong>普通攻击，侧面看</strong>：每个职业上面一行是改动前，下面一行是改动后。在测试窗口里用替身角色拍的</figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/bow-grip/ricochet-bow-poster.jpg" src="media/2026-12-24/bow-grip/ricochet-bow.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Ricochet Ranger</strong>（版本 1463，<strong>有声</strong>）：依次是背后、侧面、侧面<strong>半速</strong>，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面 <a class="dl" href="media/2026-12-24/bow-grip/ricochet-bow.mp4" download>下载 MP4(4.0 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Ricochet Ranger</strong>（版本 1463，<strong>有声</strong>）：依次是背后、侧面、侧面<strong>半速</strong>，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面 <a class="dl" href="media/2026-12-24/bow-grip/ricochet-bow.mp4" download>下载 MP4(4.0 MB)</a></figcaption>
 </figure>
 <figure class="shot video wide">
 	<video controls preload="metadata" playsinline poster="media/2026-12-24/bow-grip/starfall-bow-poster.jpg" src="media/2026-12-24/bow-grip/starfall-bow.mp4"></video>
-	<figcaption><span class="kind">录屏</span><strong>Starfall Archer</strong>（版本 1463，<strong>有声</strong>）：依次是背后、侧面、侧面<strong>半速</strong>，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面 <a class="dl" href="media/2026-12-24/bow-grip/starfall-bow.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
+	<figcaption><span class="kind">录屏</span><strong>改动前</strong> · <strong>Starfall Archer</strong>（版本 1463，<strong>有声</strong>）：依次是背后、侧面、侧面<strong>半速</strong>，跑动和跳跃（背后、侧面），雷魔王对峙反击，最后是职业界面 <a class="dl" href="media/2026-12-24/bow-grip/starfall-bow.mp4" download>下载 MP4(4.2 MB)</a></figcaption>
 </figure></div>
 </section>
 <section class="fix" id="footsteps-stone">
