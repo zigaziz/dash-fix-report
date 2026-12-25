@@ -10,7 +10,7 @@
       "date": "2026-12-25",
       "label": "2026-12-25",
       "title": "2026-12-25 · Frost Monarch's Heir 的免费复活有了提示图标（版本 1519）",
-      "summary": "**已保存为版本 1519，尚未发布**：Frost Monarch's Heir 每局有一次免费复活，现在护盾旁边会显示一个小雪花，告诉玩家这次复活还没用。 **命中时怪身上的白色高亮会让开，刀光和技能颜色更清楚；Stealth Step 连跳不再丢目标**（版本 1577，尚未发布）。 **无尽模式的付费复活面板打开时，不会再被判定死亡**（版本 1526，尚未发布）。",
+      "summary": "**已保存为版本 1519，尚未发布**：Frost Monarch's Heir 每局有一次免费复活，现在护盾旁边会显示一个小雪花，告诉玩家这次复活还没用。 **命中时怪身上的白色高亮会让开，刀光和技能颜色更清楚；Stealth Step 连跳不再丢目标**（版本 1577，尚未发布）。 **无尽模式的付费复活面板打开时，不会再被判定死亡**（版本 1526，尚未发布）。 **14 个普通光环和 6 个觉醒光环换成新的**（版本 1590，尚未发布）。",
       "fixes": [
         {
           "id": "phoenix-revive-icon",
@@ -149,6 +149,49 @@
               "caption": "**倒计时走完后**：正常进入结算。",
               "alt": "无尽模式的 Run over 结算面板",
               "wide": true
+            }
+          ]
+        },
+        {
+          "id": "auras-v3",
+          "short": "光环全部更换",
+          "title": "光环：14 个普通光环和 6 个觉醒光环换成新的",
+          "tags": [
+            "已保存 · 版本 1590",
+            "未发布",
+            "外观"
+          ],
+          "labels": {
+            "problem": "原来的问题",
+            "fix": "改动",
+            "media": "实机录像"
+          },
+          "problem": [
+            "旧光环层次少，等级高低看不出差别，和游戏的画风也不统一。"
+          ],
+          "fix": [
+            "**14 个普通光环和 6 个觉醒光环全部换新**，E 到 A 级的 5 个不动。名字、价格和加成都没有改。",
+            "**在真实关卡里调过亮度**：关卡的光比较强，有 9 个新光环原样装上会发白，`AscendantAura` 几乎把人和怪都盖住。现在它们的亮度不再跟着场景光走，并且调低了。形状和层次没有删减。"
+          ],
+          "verified": [
+            "**20 个都在 dash 里戴上看过**：站着、跑动和冲刺时光环跟得住人，不会甩在身后；人和前面的怪看得清。",
+            "普通和觉醒可以同时戴，脱掉一个，另一个还在；死亡重生后各只有一份。",
+            "0.8 倍和 1.75 倍体型、R15 角色、低画质都正常，地面圈完整。",
+            "戴着最亮的光环放 Chain Slash、Starfall Volley、Chain Blessing 和 Crimson Harvest，技能都看得清。",
+            "**流畅度**：每个光环戴上后每帧都是 16.4–16.9 毫秒，和旧光环一样。6 个人同时戴最重的光环时，每帧的处理时间多 1–3 毫秒，帧数没有下降。没有报错。"
+          ],
+          "gaps": [
+            "保存在版本 1590，还没有发布。",
+            "商店徽章和背包里的光环图还是旧样子，没有换。",
+            "没有测：两名玩家互看（用替身代替）、真手机、真实玩家的各种饰品外观。"
+          ],
+          "media": [
+            {
+              "src": "media/2026-12-25/auras/auras.mp4",
+              "poster": "media/2026-12-25/auras/auras-poster.jpg",
+              "wide": true,
+              "caption": "**20 个新光环**，每个约 2 秒，先站后跑。顺序：FireAura、SoulAura、ThunderAura、CrimsonAura、GalaxyAura、CherryBlossomAura、PrismAura、CelestialAura、ShogunAura、ClockworkAura、OverdriveAura、RunicAura、AscendantAura、BloodmoonAura；觉醒：ThunderGod、Transcendent、Celestial、Eternal、Infinity、Jackpot。",
+              "alt": "角色依次戴着 20 个新光环站立和跑动"
             }
           ]
         }
