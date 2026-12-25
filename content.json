@@ -76,7 +76,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪、技能大改（版本 1498、1507）",
-      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。 **之后又保存了版本 1507，同样尚未发布**：Stealth Step 和 Lance Charge 打 Boss 时停在 Boss 身前，不再落到身后被挡住。 **12 月 25 日 Stealth Step 又改了一版，保存为版本 1539，尚未发布**：在怪面前现身，双刀交叉砍。 **12 月 25 日 Crimson Harvest 的刀轮和 Blood Knight 的普通命中也换了新特效，保存为版本 1551，尚未发布**。",
+      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。 **之后又保存了版本 1507，同样尚未发布**：Stealth Step 和 Lance Charge 打 Boss 时停在 Boss 身前，不再落到身后被挡住。 **12 月 25 日 Stealth Step 又改了一版，保存为版本 1539，尚未发布**：在怪面前现身，双刀交叉砍。 **12 月 25 日 Crimson Harvest 的刀轮和 Blood Knight 的普通命中也换了新特效，保存为版本 1551，尚未发布**。 **12 月 25 日 Chain Slash 和 Super Charge 换成了一整簇刀光，保存为版本 1554，尚未发布**。",
       "fixes": [
         {
           "id": "small-monsters-first",
@@ -1802,9 +1802,9 @@
         {
           "id": "skill-chain-slash-super-charge",
           "short": "Chain Slash 和 Super Charge",
-          "title": "Chain Slash 和 Super Charge：停下后才出现紫黑斩线",
+          "title": "Chain Slash 和 Super Charge：停下的一刻，身边炸开一整簇紫黑刀光",
           "tags": [
-            "已保存 · 版本 1498",
+            "已保存 · 版本 1554",
             "未发布",
             "职业特效",
             "体验改进"
@@ -1817,9 +1817,12 @@
             "Shadow Sovereign 冲刺连锁时没有专门的特效；Super Charge 蓄力只有一圈旧光环，而且只有自己看得见。",
             "Super Charge 蓄力时角色只是站着，因为原来的蓄力动作没有使用权限，加载不了。",
             "技能打中的那一下，斩线和武器原有的命中特效叠在一起，斩线看不清。",
-            "斩线在冲刺途中就画出来，被人和镜头带过去，看不清。"
+            "斩线在冲刺途中就画出来，被人和镜头带过去，看不清。",
+            "斩线太细太少，看起来像几条线，不像一整簇刀光（版本 1498）。"
           ],
           "fix": [
+            "**一整簇刀光（版本 1554）**：每次停下时，玩家两侧和身后同时出现一簇带黑色锯齿的紫色刀光，脚下暗下来一片。以前是几条细线。",
+            "怪先定住，再和刀光一起击飞。下一次冲刺时，上一簇会加快散掉。伤害、连击、蓄力和音效都没有改。",
             "**停下后才出斩线（版本 1498）**：冲刺途中只有刀光一闪，停下的一刻斩线才出现，从起点盖到终点。被斩的怪先站在原地，出线时才飞走。Boss 不等。",
             "每只怪有一条最粗最亮的主线，头和上身不被线横过，线也不越过停下的位置。",
             "奖励、连击数字和血条的时刻没有改。",
@@ -1833,6 +1836,9 @@
             "**蓄力动作（版本 1412）**：换成重新做的动作，蓄力时双刀竖在脸两侧，身体前倾。特效、伤害和蓄力时间都没有改。"
           ],
           "verified": [
+            "**版本 1554 在 dash 里真实触发**：Chain Slash 连斩两只，Super Charge 放出 4 只和 8 只，都打中，每次停下只有一簇。打不死的怪和普通点击仍然是武器特效。第 3 关和第 24 关的 Boss 都打过，刀光没有糊住画面。",
+            "打掉最后一只小怪后正常进入对峙。冲刺后和蓄力中，死亡或换职业都收得干净，没有残留。共用同一个编号的 Starfall Volley 照常触发。",
+            "帧时间和旧版持平：连续冲刺 10 次平均每帧 16.7 毫秒，旧版 16.7–16.8；Super Charge 打 8 只都是 16.8 毫秒。偶尔有一帧 37–57 毫秒，旧版也有（最长 55 毫秒）。没有报错。",
             "**版本 1498**：停下后线才出现，盖住整段，然后散完。Super Charge 蓄满放出，4 只全部打倒。在 dash 里实测，客户端和服务器都没有报错。",
             "声音：切的时候最响约 -14.2 dB，线出现时约 -11.7 dB。",
             "**Super Charge 只有斩线（版本 1446）**：在 dash 里真实触发，经过的怪只有斩线；打不死的大兽人，每一下只有武器特效。真 Boss：普通冲刺和对峙反击打雷魔王只有武器特效，蓄力打霜熊只有斩线。客户端没有报错。",
@@ -1849,7 +1855,8 @@
             "**蓄力动作（版本 1412）**：在 dash 里真实操作。站着不动自动蓄力，动作播放并循环；走动取消后约 0.15 秒退回待机，站定后重新蓄力，再放出正常，共两次；放出后能接上普通冲刺，打完又能重新蓄力。双刀没有穿过头和身体，没有报错。"
           ],
           "gaps": [
-            "这次的改动保存在版本 1498，**还没有发布**，线上现在是改动前的样子。",
+            "版本 1498 和 1554 的改动**都还没有发布**，线上现在是改动前的样子。",
+            "版本 1554 没有测：两名玩家互看、真手机、手柄、反击、试炼、台阶斜坡和窄平台，红色危险提示会不会被脚下的暗影盖住也没有专门看。低画质只在电脑上切换看过。",
             "声音只量过大小，好不好听还没有人听过。",
             "连点很快时，上一段斩线多半在镜头背后，只看到一闪。",
             "版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。",
@@ -1868,16 +1875,24 @@
           "media": [
             {
               "type": "video",
+              "src": "media/2026-12-25/chain-slash/chain-slash-v3.mp4",
+              "poster": "media/2026-12-25/chain-slash/chain-slash-v3-poster.jpg",
+              "caption": "**Chain Slash 和 Super Charge** · 版本 1554：依次是 Chain Slash（跟随镜头）、同一招的侧面固定机位、Super Charge 蓄力放出、打第 24 关的 Boss（侧面固定机位）。**有声**",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
               "src": "media/2026-12-24/skills-1498/chain-slash.mp4",
               "poster": "media/2026-12-24/skills-1498/chain-slash-poster.jpg",
-              "caption": "**Chain Slash**：跟随镜头，再是侧面**半速**（版本 1498，**有声**）",
+              "caption": "**改动前** · **Chain Slash**：跟随镜头，再是侧面**半速**（版本 1498，**有声**）",
               "audible": true
             },
             {
               "type": "video",
               "src": "media/2026-12-24/skills-1498/super-charge.mp4",
               "poster": "media/2026-12-24/skills-1498/super-charge-poster.jpg",
-              "caption": "**Super Charge**：蓄满后放出（版本 1498，**有声**）",
+              "caption": "**改动前** · **Super Charge**：蓄满后放出（版本 1498，**有声**）",
               "audible": true
             },
             {
