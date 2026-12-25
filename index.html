@@ -92,9 +92,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>9</b><span>天记录</span></li>
-		<li><b>116</b><span>项修复与更新</span></li>
-		<li><b>174</b><span>张截图与参考图</span></li>
+		<li><b>10</b><span>天记录</span></li>
+		<li><b>117</b><span>项修复与更新</span></li>
+		<li><b>177</b><span>张截图与参考图</span></li>
 		<li><b>211</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-25">2026-12-25</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#phoenix-revive-icon"><span>01</span>免费复活提示图标</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-24">2026-12-24</a><span class="cnt">32 项</span></summary>
 	<ol><li><a href="#small-monsters-first"><span>01</span>自动锁定先小怪后 Boss</a></li><li><a href="#class-weapons-reel"><span>02</span>16 个职业武器合集</a></li><li><a href="#admin-test-tools"><span>03</span>管理员测试工具</a></li><li><a href="#reward-chest-particles"><span>04</span>奖励宝箱减粒子</a></li><li><a href="#bow-grip"><span>05</span>弓的握法</a></li><li><a href="#footsteps-stone"><span>06</span>脚步声</a></li><li><a href="#boss-skill-sounds"><span>07</span>Boss 技能音效</a></li><li><a href="#ranged-spot-fight"><span>08</span>远程技能原地战斗</a></li><li><a href="#rebirth-ready-notice"><span>09</span>可以转生的提示</a></li><li><a href="#loading-sound"><span>10</span>加载界面的声音</a></li><li><a href="#fx-texture-memory"><span>11</span>特效贴图省内存</a></li><li><a href="#skill-starfall-volley"><span>12</span>Starfall Volley</a></li><li><a href="#skill-feeding-frenzy"><span>13</span>Feeding Frenzy</a></li><li><a href="#loot-trail-fade"><span>14</span>拾取拖尾不再挡镜头</a></li><li><a href="#skill-leap-smash-landing"><span>15</span>Leap Smash 砸地伤害</a></li><li><a href="#skill-chain-blessing"><span>16</span>Chain Blessing</a></li><li><a href="#skill-stealth-step-full"><span>17</span>Stealth Step 完整版</a></li><li><a href="#skill-twin-judgement"><span>18</span>Twin Judgement</a></li><li><a href="#skill-chain-slash-super-charge"><span>19</span>Chain Slash 和 Super Charge</a></li><li><a href="#skill-unstoppable-lighter"><span>20</span>Unstoppable 省开销</a></li><li><a href="#skill-frozen-revival"><span>21</span>Frozen Revival</a></li><li><a href="#skill-crimson-harvest"><span>22</span>Crimson Harvest</a></li><li><a href="#skill-rampage"><span>23</span>Rampage 和 Momentum</a></li><li><a href="#camera-stuck-fix"><span>24</span>镜头卡住修复</a></li><li><a href="#skills-after-camera"><span>25</span>技能特效少错一帧</a></li><li><a href="#two-player-view"><span>26</span>双人互看测试</a></li><li><a href="#boss-normal-counter"><span>27</span>Boss 普通还手</a></li><li><a href="#boss-feet-on-ground"><span>28</span>Boss 脚不陷地</a></li><li><a href="#auras-replaced"><span>29</span>光环换新</a></li><li><a href="#endless-acceptance"><span>30</span>无尽模式验收</a></li><li><a href="#class-hit-fx-size"><span>31</span>职业命中特效大小</a></li><li><a href="#hammer-fighter-hit"><span>32</span>Hammer Fighter 命中特效</a></li></ol>
 </details>
@@ -142,6 +146,42 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-25">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-25">2026-12-25</time> Frost Monarch's Heir 的免费复活有了提示图标（版本 1519）<span class="cnt">1 项</span></h2>
+		<p><strong>已保存为版本 1519，尚未发布</strong>：Frost Monarch's Heir 每局有一次免费复活，现在护盾旁边会显示一个小雪花，告诉玩家这次复活还没用。</p>
+
+	</header>
+<section class="fix" id="phoenix-revive-icon">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>Frost Monarch's Heir：小雪花图标提示免费复活还没用</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1519</span><span class="tag">未发布</span><span class="tag">体验改进</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>Frost Monarch's Heir 每局可以免费复活一次，但界面上看不出这次复活还在不在。</p><p>以前背后的火焰翅膀有这个意思，翅膀去掉后就没有提示了。</p></div>
+		<div><h4>改动</h4><p>护盾右边多了一个小雪花，用同样的蓝色边框。<strong>看得到雪花，就表示这一局的免费复活还没用。</strong></p><p>用掉免费复活时，雪花在 0.2 秒内缩小消失；下一局开始时重新出现。</p><p>只有 Frost Monarch's Heir 有这个图标。大厅里不显示，和护盾一样，进关后才出现。</p><p>图标只显示服务器记录的真实次数，复活规则没有改：每局一次；掉下平台不会用掉它；换成别的职业再换回来，会重新得到一次。</p><p>图案用的是游戏里已有的雪花贴图，没有新增素材，也没有加声音。</p><p>改动在 <code>ClassAbilityService</code>、<code>GuardController</code>、<code>SystemUI.Assets</code>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li><strong>普通关（第 5 关）</strong>：被追击者抓到后免费复活一次，雪花消失；第二次被抓就回到大厅；再进关，雪花恢复。</li><li><strong>无尽模式</strong>：开局有雪花；被抓后复活一次，雪花消失；第二次被抓时没有再免费复活，只出现付费复活面板。</li><li><strong>换职业</strong>：换成 Weakest Hunter 和 Hound Tamer 时没有雪花，换回 Frost Monarch's Heir 后重新出现。</li><li><strong>手机横屏</strong>（Studio 模拟 iPhone 13）：图标清楚，没有压住按钮；复活后同样消失。</li><li>以上几轮试玩，客户端和服务器的报错都是 0。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1519，还没有发布。</li><li>手机只用 Studio 模拟过 iPhone 13 横屏，而且只看了普通关。没有测：真实手机、其他手机尺寸、平板、手柄。</li><li>其他职业只试了 Weakest Hunter 和 Hound Tamer。</li><li>没有测：多人同时在线、付费复活之后的图标。</li></ul>
+
+	<h4>实机截图</h4><div class="gallery"><figure class="shot">
+	<a href="media/2026-12-25/revive-icon/desktop-on.jpg" data-zoom><img loading="lazy" src="media/2026-12-25/revive-icon/desktop-on.jpg" alt="第 5 关，左上角护盾右边有一个雪花图标"></a>
+	<figcaption><span class="kind">截图</span><strong>免费复活还没用</strong>：护盾右边有雪花。</figcaption>
+</figure>
+<figure class="shot">
+	<a href="media/2026-12-25/revive-icon/desktop-off.jpg" data-zoom><img loading="lazy" src="media/2026-12-25/revive-icon/desktop-off.jpg" alt="复活之后，左上角只剩三个护盾"></a>
+	<figcaption><span class="kind">截图</span><strong>用掉以后</strong>：雪花消失，只剩护盾。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-25/revive-icon/phone-on.jpg" data-zoom><img loading="lazy" src="media/2026-12-25/revive-icon/phone-on.jpg" alt="手机横屏画面，护盾右边有雪花图标"></a>
+	<figcaption><span class="kind">截图</span><strong>手机横屏</strong>（Studio 模拟 iPhone 13）：位置相同，没有压住按钮。</figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-24">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-24">2026-12-24</time> 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪、技能大改（版本 1498、1507）<span class="cnt">32 项</span></h2>
@@ -3753,7 +3793,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>12 月 24 日两次发布的线上核对</strong>。在正式游戏里逐项看一遍当天上线的内容（内容同版本 1419 和版本 1473）。</li><li><strong>召唤台图片</strong>。发布后在线上客户端和真机上确认召唤台动画能正常显示。</li><li><strong>Boss 准备动作与镜头</strong>。检查没有专属准备动作的 Boss 为什么会选中狼人的攻击动作，并复核冰熊的镜头移动和骑士、蚁王场景的遮挡。</li><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-24。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-25。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
