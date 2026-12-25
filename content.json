@@ -76,7 +76,7 @@
       "date": "2026-12-24",
       "label": "2026-12-24",
       "title": "2026-12-24 · 特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、职业武器合集、自动锁定先小怪、技能大改（版本 1498、1507）",
-      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。 **之后又保存了版本 1507，同样尚未发布**：Stealth Step 和 Lance Charge 打 Boss 时停在 Boss 身前，不再落到身后被挡住。 **12 月 25 日 Stealth Step 又改了一版，保存为版本 1539，尚未发布**：在怪面前现身，双刀交叉砍。 **12 月 25 日 Crimson Harvest 的刀轮和 Blood Knight 的普通命中也换了新特效，保存为版本 1551，尚未发布**。 **12 月 25 日 Chain Slash 和 Super Charge 换成了一整簇刀光，保存为版本 1554，尚未发布**。 **12 月 25 日 Feeding Frenzy 换了新的火焰狼和鞭子，保存为版本 1560，尚未发布**。",
+      "summary": "**当天发布了两次：13:27 的内容同版本 1419，第二次的内容同版本 1473**（各条标明保存时的版本号）。两次发布后都还没有在线上客户端逐项核对。 当天更新：特效贴图省内存、Starfall Volley、Feeding Frenzy、拾取拖尾不再挡镜头、Leap Smash 落地特效、Chain Blessing、Stealth Step 完整版、Twin Judgement、Chain Slash 和 Super Charge、Unstoppable 省开销、Frozen Revival、Crimson Harvest、Rampage 和 Momentum、镜头卡住修复、技能特效少错一帧、双人互看测试、Boss 普通还手、Boss 脚不陷地、光环换新、无尽模式验收、职业命中特效大小、加载界面的声音、可以转生的提示、远程技能原地战斗、Boss 技能音效、脚步声、弓的握法、奖励宝箱减粒子、管理员测试工具、16 个职业武器合集视频。**另有一项已保存为版本 1482，尚未发布**：Boss 关自动锁定先小怪后 Boss。 **晚上又保存了版本 1498，尚未发布**：四个远程技能先原地放再冲；Leap Smash 砸地、Stealth Step 起跳和 Lance Charge 加速都能打怪，并且各只属于一个职业；Wings of Light 有了光翼；Chain Slash 停下后才出斩线；Hammer Fighter 换了命中特效；弓箭职业站着时弓朝外；Frost Monarch's Heir 不再背火焰翅膀。 **之后又保存了版本 1507，同样尚未发布**：Stealth Step 和 Lance Charge 打 Boss 时停在 Boss 身前，不再落到身后被挡住。 **12 月 25 日 Stealth Step 又改了一版，保存为版本 1539，尚未发布**：在怪面前现身，双刀交叉砍。 **12 月 25 日 Crimson Harvest 的刀轮和 Blood Knight 的普通命中也换了新特效，保存为版本 1551，尚未发布**。 **12 月 25 日 Chain Slash 和 Super Charge 换成了一整簇刀光，保存为版本 1554，尚未发布**。 **12 月 25 日 Feeding Frenzy 换了新的火焰狼和鞭子，保存为版本 1560，尚未发布**。 **12 月 25 日 Twin Judgement 改成两刀可以打两只怪，保存为版本 1565，尚未发布**。",
       "fixes": [
         {
           "id": "small-monsters-first",
@@ -1720,9 +1720,9 @@
         {
           "id": "skill-twin-judgement",
           "short": "Twin Judgement",
-          "title": "Twin Judgement：横斩接重劈，两刀都看得清；Wings of Light 背后有光翼",
+          "title": "Twin Judgement：横斩打第一只，重劈落在下一只身上，地面裂开",
           "tags": [
-            "已保存 · 版本 1498",
+            "已保存 · 版本 1565",
             "未发布",
             "职业特效",
             "体验改进"
@@ -1735,9 +1735,13 @@
             "Ruler's Vessel 的双重打击没有专门的特效，看不出打了两下。",
             "冲刺命中时，武器原有的金色翅膀和两刀叠在一起，重劈不显眼；怪一击就倒时会马上飞走，第二刀跟不上。",
             "版本 1446 的两刀太快，看不清横斩怎么接到重劈。",
-            "Wings of Light 飞行时背后没有翅膀，画面上只有红色瞄准线。"
+            "Wings of Light 飞行时背后没有翅膀，画面上只有红色瞄准线。",
+            "两刀的动作被压得很短，看着赶；横斩打死怪以后，重劈没有目标，只砍在空处（版本 1457）。"
           ],
           "fix": [
+            "**两刀各算各的伤害（版本 1565）**：横斩和重劈各造成 2 倍普攻伤害。横斩打死第一只后，人接着飞到下一只面前重劈；打不死时，两刀都落在同一只怪身上。",
+            "动作恢复原速，横斩后约 0.55 秒重劈落下，地面裂开。**所以每次冲刺比以前长**：连点时两次冲刺相隔约 1.2 秒，以前约 0.6 秒，但一次冲刺能打死两只。",
+            "奖励和连击按打死的怪各算一次；“每几次冲刺触发”的技能仍然把它算作一次冲刺。",
             "**Wings of Light 长出光翼（版本 1498）**：起飞时背后展开光翼，转弯时跟着身体转，落地时淡出。红线和红点没有了。",
             "**飞行中碰到的怪受到两倍伤害**：打得死的当场击败，继续飞；打不死的停在它面前自动连击，时间没用完就继续飞，用完就落地。",
             "击败时的斩击画在怪身上，不再围着玩家。Twin Judgement 的两刀本身没有改。",
@@ -1751,6 +1755,9 @@
             "伤害、触发条件、冷却和音效都没有改。"
           ],
           "verified": [
+            "**版本 1565 在 dash 里真实触发**：连着两只怪，一次冲刺都打死，经验、击杀和连击各加了两次。打不死的怪每刀的伤害数字都等于 2 倍普攻。剩 1 到 6 下的怪、80 格外的怪、相距 165 格的两只怪、连点 10 次都正常。",
+            "横斩触发高阶爆炸时，重劈会取消，没有卡住。冲刺中死亡或换职业，重劈不再算，也没有残留。打掉最后一只小怪后正常进入对峙；石墙和以前一样不触发这个技能；Wings of Light 正常起飞。第 3 关和第 24 关的 Boss 都打过，低画质也看过。",
+            "帧时间没有变差：连点 10 次平均每帧 16.7 毫秒，旧版 16.7–16.9。没有报错。",
             "**版本 1498**：自动连击 25 次全部正常，从第 2 下自动打到只剩最后一下。连撞 7 只要打 2 下的怪，全部打倒并落地。",
             "飞行途中点一次冲刺，落地后只冲一次。在 dash 里实测，客户端和服务器都没有报错。",
             "**版本 1457 在 dash 里真实触发**：普通兽人、每 0.3 秒一次的连续冲刺（击败 7 只）、打不死的兽人、石像和雷魔王都看过，横斩后接重劈，两下都看得清。客户端和服务器都没有报错。",
@@ -1764,7 +1771,8 @@
             "自己连放 10 次，同时有 3 个别人放：没有超过 33 毫秒的帧，最慢 27.3 毫秒。"
           ],
           "gaps": [
-            "这次的改动保存在版本 1498，**还没有发布**，线上现在是改动前的样子。",
+            "版本 1498 和 1565 的改动**都还没有发布**，线上现在是改动前的样子。",
+            "版本 1565 没有测：两名玩家互看、真手机、手柄、200 毫秒延迟、教程、无尽模式、木箱、没装备武器、连锁变异；也没有专门看地裂会不会盖住红色危险提示。",
             "自动连击的最后一下要玩家自己点，这是游戏原有的规则。",
             "飞到锁住的关卡门前没有单独测。",
             "版本 1498 没有测：真手机、手柄、低画质、两名真实玩家互看、真实网络延迟。",
@@ -1783,6 +1791,14 @@
           "media": [
             {
               "type": "video",
+              "src": "media/2026-12-25/twin-judgement/twin-judgement-v3.mp4",
+              "poster": "media/2026-12-25/twin-judgement/twin-judgement-v3-poster.jpg",
+              "caption": "**Twin Judgement** · 版本 1565：依次是一次冲刺打死两只、同一只怪吃两刀、侧面固定机位（看地裂）、连点冲刺、打第 24 关的 Boss。**有声**",
+              "wide": true,
+              "audible": true
+            },
+            {
+              "type": "video",
               "src": "media/2026-12-24/skills-1498/wings-of-light.mp4",
               "poster": "media/2026-12-24/skills-1498/wings-of-light-poster.jpg",
               "caption": "**Wings of Light · Ruler's Vessel**：起飞、连续击败、落地（版本 1498，**有声**）",
@@ -1792,7 +1808,7 @@
               "type": "video",
               "src": "media/2026-12-24/class-skills/twin-judgement-clear.mp4",
               "poster": "media/2026-12-24/class-skills/twin-judgement-clear-poster.jpg",
-              "caption": "**Twin Judgement 放慢后**（版本 1457）：依次是跟随镜头原速、**半速**，侧面原速、**半速**，打不死的怪，最后是 Wings of Light 飞行。最后那段飞行是**改动前**的 Wings of Light",
+              "caption": "**改动前** · **Twin Judgement 放慢后**（版本 1457）：依次是跟随镜头原速、**半速**，侧面原速、**半速**，打不死的怪，最后是 Wings of Light 飞行。最后那段飞行是**改动前**的 Wings of Light",
               "wide": true,
               "audible": true
             },
@@ -1800,7 +1816,7 @@
               "type": "video",
               "src": "media/2026-12-24/class-skills/twin-judgement-fast.mp4",
               "poster": "media/2026-12-24/class-skills/twin-judgement-fast-poster.jpg",
-              "caption": "**放慢之前**（版本 1446）：依次是跟随镜头连打三只兽人、侧面打大兽人（技能那一下没有翅膀，之后的点击有）、哥布林 Boss，最后是侧面近景",
+              "caption": "**改动前** · **放慢之前**（版本 1446）：依次是跟随镜头连打三只兽人、侧面打大兽人（技能那一下没有翅膀，之后的点击有）、哥布林 Boss，最后是侧面近景",
               "wide": true,
               "audible": true
             },
