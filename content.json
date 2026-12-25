@@ -10,7 +10,7 @@
       "date": "2026-12-25",
       "label": "2026-12-25",
       "title": "2026-12-25 · Frost Monarch's Heir 的免费复活有了提示图标（版本 1519）",
-      "summary": "**已保存为版本 1519，尚未发布**：Frost Monarch's Heir 每局有一次免费复活，现在护盾旁边会显示一个小雪花，告诉玩家这次复活还没用。 **命中时怪身上的白色高亮会让开，刀光和技能颜色更清楚；Stealth Step 连跳不再丢目标**（版本 1577，尚未发布）。 **无尽模式的付费复活面板打开时，不会再被判定死亡**（版本 1526，尚未发布）。 **14 个普通光环和 6 个觉醒光环换成新的**（版本 1590，尚未发布）。",
+      "summary": "**已保存为版本 1519，尚未发布**：Frost Monarch's Heir 每局有一次免费复活，现在护盾旁边会显示一个小雪花，告诉玩家这次复活还没用。 **命中时怪身上的白色高亮会让开，刀光和技能颜色更清楚；Stealth Step 连跳不再丢目标**（版本 1577，尚未发布）。 **无尽模式的付费复活面板打开时，不会再被判定死亡**（版本 1526，尚未发布）。 **14 个普通光环和 6 个觉醒光环换成新的**（版本 1590，尚未发布）。 **手机上的连击数不再被 Dash 按钮盖住，开场提示不再和通知叠在一起**（版本 1600，尚未发布）。",
       "fixes": [
         {
           "id": "phoenix-revive-icon",
@@ -192,6 +192,47 @@
               "wide": true,
               "caption": "**20 个新光环**，每个约 2 秒，先站后跑。顺序：FireAura、SoulAura、ThunderAura、CrimsonAura、GalaxyAura、CherryBlossomAura、PrismAura、CelestialAura、ShogunAura、ClockworkAura、OverdriveAura、RunicAura、AscendantAura、BloodmoonAura；觉醒：ThunderGod、Transcendent、Celestial、Eternal、Infinity、Jackpot。",
               "alt": "角色依次戴着 20 个新光环站立和跑动"
+            }
+          ]
+        },
+        {
+          "id": "ui-overlap",
+          "short": "手机上的界面遮挡",
+          "title": "手机和平板：连击数不再被 Dash 按钮盖住，开场提示不再和通知叠在一起",
+          "tags": [
+            "已保存 · 版本 1600",
+            "未发布",
+            "界面",
+            "问题修复"
+          ],
+          "labels": {
+            "fix": "改动",
+            "media": "改前改后对比"
+          },
+          "problem": [
+            "手机和平板上，连击数、进度条和下面的小字贴着 Dash 按钮，有的屏幕上会被盖住。",
+            "进入关卡时的大字提示（例如 Climb up）会和刚弹出的通知叠在一起，看不清。"
+          ],
+          "fix": [
+            "**连击数让开 Dash 按钮**：手机上往左移，平板上往上移。电脑上位置不变，字没有缩小。",
+            "**开场提示让开通知**：Choose wisely、Break the gate barrier、Climb up、Clear the dungeon 和 Gate boss 会出现在通知下面的空位；中途来了新通知，就再往下让。通知不会推迟，也不会丢。"
+          ],
+          "verified": [
+            "在 dash 里用手机和平板尺寸打出 8 连击和 25 连击：连击数离 Dash 按钮 77 到 111 像素，不碰右边任何东西。",
+            "五种开场提示都真实走进关卡看过，每次同时来两条通知，电脑和手机都没有叠住。没有报错。"
+          ],
+          "gaps": [
+            "保存在版本 1600，还没有发布。",
+            "Boss 的名字（例如 Goblin Chieftain）仍会被通知盖住约 3 秒，这次没有改。",
+            "小屏手机上清完一关时，Clear! 和下面那行 DASH to reach the exit! 挨得太近，有一点叠住，这次没有改。",
+            "没有用真手机测过。"
+          ],
+          "media": [
+            {
+              "src": "media/2026-12-25/ui/overlap.jpg",
+              "caption": "**改前和改后**：上面是连击数和 Dash 按钮，下面是 Climb up 和四种通知。",
+              "alt": "连击数和开场提示在手机、平板、电脑上的改前改后对比",
+              "wide": true
             }
           ]
         }
