@@ -93,8 +93,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>11</b><span>天记录</span></li>
-		<li><b>130</b><span>项修复与更新</span></li>
-		<li><b>189</b><span>张截图与参考图</span></li>
+		<li><b>139</b><span>项修复与更新</span></li>
+		<li><b>195</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">2 项</span></summary>
-	<ol><li><a href="#tutorial-camera"><span>01</span>教程对峙镜头</a></li><li><a href="#standoff-judgement"><span>02</span>对峙判定和反击数字</a></li></ol>
+	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">11 项</span></summary>
+	<ol><li><a href="#tutorial-camera"><span>01</span>教程对峙镜头</a></li><li><a href="#standoff-judgement"><span>02</span>对峙判定和反击数字</a></li><li><a href="#np-intro-bars"><span>03</span>开场黑边</a></li><li><a href="#np-guide-notice"><span>04</span>指引卡被挡</a></li><li><a href="#np-red-edge"><span>05</span>闪避暗边</a></li><li><a href="#np-crates"><span>06</span>宝箱倒计时</a></li><li><a href="#np-endless-kept"><span>07</span>无尽模式解锁</a></li><li><a href="#np-endless-chest"><span>08</span>首个宝箱说明</a></li><li><a href="#np-endless-screen"><span>09</span>无尽模式全屏效果</a></li><li><a href="#np-class-notice"><span>10</span>职业指引被挡</a></li><li><a href="#np-merge-left"><span>11</span>手机菜单残留</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-25">2026-12-25</a><span class="cnt">12 项</span></summary>
@@ -152,8 +152,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-26">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-26">2026-12-26</time> 新手教程的 Boss 对峙能看到正脸，对峙按中就算中<span class="cnt">2 项</span></h2>
-		<p><strong>新手教程的 Boss 对峙能看到正脸，落地后镜头对着传送台</strong>（版本 1678，尚未发布）。 <strong>Boss 对峙按中就算中，反击伤害数字不再占满屏幕</strong>（版本 1686，尚未发布）。</p>
+		<h2><time datetime="2026-12-26">2026-12-26</time> 新手教程的 Boss 对峙能看到正脸，对峙按中就算中；双人新玩家测试修了 9 处<span class="cnt">11 项</span></h2>
+		<p><strong>新手教程的 Boss 对峙能看到正脸，落地后镜头对着传送台</strong>（版本 1678，尚未发布）。 <strong>Boss 对峙按中就算中，反击伤害数字不再占满屏幕</strong>（版本 1686，尚未发布）。 <strong>两个新玩家一起玩了 30 分钟，边玩边修了 9 处</strong>：全屏效果没盖满、提示挡住指引、宝箱倒计时停在 00:00、无尽模式又显示锁着、手机进关卡后菜单残留等（版本 1691–1711，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="tutorial-camera">
@@ -200,6 +200,186 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>改前改后对比</h4><div class="gallery"><figure class="shot wide">
 	<a href="media/2026-12-26/standoff-judgement/compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/standoff-judgement/compare.jpg" alt="Boss 对峙反击伤害数字改前改后对比"></a>
 	<figcaption><span class="kind">截图</span>反击 Boss 时的伤害数字，左边改前，右边改后。从上到下是第 3 关手机、第 3 关电脑、第 33 关手机、第 33 关电脑。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-intro-bars">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>开场动画的黑边和闪光盖满整个屏幕</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1691</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>在偏方的屏幕上（例如平板、拉窄的电脑窗口），开场动画的黑边和闪光只盖住八成宽，右边露出一条。</p></div>
+		<div><h4>改动</h4><p>整屏的黑边、压暗和闪光不再跟着界面一起缩小。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在偏方的电脑窗口和手机画面上重看开场，都盖满整屏，没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1691，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-intro-bars/intro.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-intro-bars/intro.jpg" alt="开场动画改后的画面"></a>
+	<figcaption><span class="kind">截图</span>改后：上下黑边从左到右连成一整条。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-guide-notice">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>大厅的指引卡和 Skip 按钮不再被提示条盖住</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1694</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>新玩家看到 “Buy the Flint Knife!” 这类指引时，升级奖励和解锁提示正好盖在上面，字和 Skip 按钮都看不清。</p></div>
+		<div><h4>改动</h4><p>有指引卡时，提示条排到卡片和 Skip 按钮下面。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机都看到提示条在卡片下面，Skip 点得到。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1694，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-guide-notice/guide.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-guide-notice/guide.jpg" alt="指引卡被提示条盖住的改前改后对比"></a>
+	<figcaption><span class="kind">截图</span>左边改前（电脑），右边改后（手机）。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-red-edge">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>闪避提示出现时，四周的暗边盖满整个屏幕</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1702</span><span class="tag">未发布</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>怪物要还手、出现红圈时，屏幕四周会变暗。在偏方的屏幕上只暗了左上八成，右边和下面有一条明显的接缝。</p></div>
+		<div><h4>改动</h4><p>暗边按整个屏幕铺开。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>连续三次红圈，暗边都和屏幕一样大。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1702，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-red-edge/edge.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-red-edge/edge.jpg" alt="闪避暗边改前的接缝"></a>
+	<figcaption><span class="kind">截图</span>改前：右边和下面能看到变暗的范围到这里就断了。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-crates">
+	<header>
+		<span class="num">06</span>
+		<div>
+			<h3>去掉一直停在 00:00 的宝箱倒计时</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1703</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>关卡里已经没有宝箱了，左边还留着宝箱倒计时，而且一直停在 00:00。</p><p>升级时还会弹出 “NEW: Crates” 横幅，点哪里都找不到。</p></div>
+		<div><h4>改动</h4><p>场景里没有宝箱时，倒计时和横幅都不出现。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>两个玩家同时在线都看不到倒计时。</li><li>新存档升过 7 级，横幅没有再弹。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1703，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+
+</section>
+<section class="fix" id="np-endless-kept">
+	<header>
+		<span class="num">07</span>
+		<div>
+			<h3>重进游戏再转生后，无尽模式不会又显示锁着</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1699</span><span class="tag">未发布</span><span class="tag">无尽模式</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>开过无尽模式的玩家，退出重进再转生，传送门又写 “Locked”。</p></div>
+		<div><h4>改动</h4><p>重进游戏时把永久解锁的标记补回来。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>重进、转生、只有 15 级时，牌子写 “Start run”，也进得去。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1699，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+
+</section>
+<section class="fix" id="np-endless-chest">
+	<header>
+		<span class="num">08</span>
+		<div>
+			<h3>无尽模式说清楚第一个宝箱怎么拿</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1700</span><span class="tag">未发布</span><span class="tag">无尽模式</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>一局没拿到宝箱时，结算页没写怎么才能拿到。</p></div>
+		<div><h4>改动</h4><p>文案改成：打赢指定距离之后的 Boss，就能拿到第一个宝箱，并写出是多少米。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>两个玩家的结算页都看到了新说明。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1700，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+
+</section>
+<section class="fix" id="np-endless-screen">
+	<header>
+		<span class="num">09</span>
+		<div>
+			<h3>无尽模式的黑场和红色边缘盖满整个屏幕</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1703</span><span class="tag">未发布</span><span class="tag">无尽模式</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>在偏方的屏幕上，进出无尽模式的黑场、闪光和被追近时的红边只盖住八成宽。</p></div>
+		<div><h4>改动</h4><p>这三个全屏效果按整个屏幕铺开。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>截图里黑场和红边都到屏幕边缘。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1703，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-endless-screen/endless.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-endless-screen/endless.jpg" alt="无尽模式改后的红色边缘"></a>
+	<figcaption><span class="kind">截图</span>改后：追兵变强时，红色一直铺到屏幕两边。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-class-notice">
+	<header>
+		<span class="num">10</span>
+		<div>
+			<h3>抽第一个职业的指引不再被奖励提示盖住</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1708</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>窗口较小时，升级奖励提示盖住 “Roll your first hunter job” 卡片，Skip 按钮也被挡住。</p></div>
+		<div><h4>改动</h4><p>奖励提示排到卡片和 Skip 按钮下面。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机都看到提示在卡片下面。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1708，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-class-notice/notice.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-class-notice/notice.jpg" alt="职业指引卡改前改后对比"></a>
+	<figcaption><span class="kind">截图</span>左边改前，右边改后。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="np-merge-left">
+	<header>
+		<span class="num">11</span>
+		<div>
+			<h3>手机进关卡后，左边不再留着大厅的按钮</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1711</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>手机上进关卡后，左边有时还露着 Class、Merge、Gates 按钮，打怪时容易误点。</p><p>原因是 “NEW” 横幅会自动展开 More 菜单，在关卡里也会。</p></div>
+		<div><h4>改动</h4><p>在关卡里这些大厅按钮一律收起，回大厅再出现。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在关卡里展开 More，左边没有按钮露出来。</li><li>回到大厅，按钮都在。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1711，还没有发布。</li><li>没有用真手机测过。</li></ul>
+
+	<h4>画面</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-26/np-merge-left/merge.jpg" data-zoom><img loading="lazy" src="media/2026-12-26/np-merge-left/merge.jpg" alt="手机关卡里左边菜单改前改后对比"></a>
+	<figcaption><span class="kind">截图</span>左边改前，右边改后。</figcaption>
 </figure></div>
 </section>
 </section>
