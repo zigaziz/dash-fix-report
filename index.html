@@ -93,8 +93,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>13</b><span>天记录</span></li>
-		<li><b>152</b><span>项修复与更新</span></li>
-		<li><b>205</b><span>张截图与参考图</span></li>
+		<li><b>153</b><span>项修复与更新</span></li>
+		<li><b>211</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">2 项</span></summary>
-	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li></ol>
+	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">3 项</span></summary>
+	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
@@ -160,8 +160,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑<span class="cnt">2 项</span></h2>
-		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。</p>
+		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台<span class="cnt">3 项</span></h2>
+		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="far-effects-performance-mode">
@@ -210,6 +210,47 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1855，还没有发布，正式游戏里的效果没验证，也没有用真手机测过。</li><li>有几次过场结束后，人从十几格高的地方落到平台上，不会掉死。</li></ul>
 
 
+</section>
+<section class="fix" id="platform-edges">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>冲刺后不再滑下平台</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1861</span><span class="tag">未发布</span><span class="tag">玩家反馈</span><span class="tag">地图</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>冲刺打完怪落地后，如果还推着摇杆没松手，人会继续往前跑，掉进怪身后的小沟。</p><p>改之前测了最容易掉的 5 关共 24 只怪：晚松手 0.25 秒掉 14 次，晚 0.5 秒掉 10 次，晚 1 秒掉 8 次。</p></div>
+		<div><h4>改动</h4><p><strong>怪身后的平台接长</strong>，外观和边条一起接，沟收到约半格。关卡里改了 169 块，一般接长 6–7 格。</p><p><strong>外面没有落脚处的平台边加了看不见的护栏</strong>。走路和惯性会被挡住，冲刺和技能照样穿过去。</p><p>走路或跳去下一块平台的地方都留了口子。</p><p>无尽模式用同样的办法改了。</p><p>怪和 Boss 的位置没动。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>9 个关卡各冲几只怪，落地后继续往前推 0.5 秒和 1 秒，没有从不会动的平台边掉下去。</li><li>往左右推也试了。一开始有 9 块平台的侧边漏了护栏，已经补上，再推就挡住了。</li><li>护栏留的 22 个口子都走了一遍，21 个能走通。剩下 1 个在第 1 关，关掉护栏也一样走不到。</li><li>13 个职业的技能、32 次开魔核过场都能正常穿过护栏，没有人卡住，也没有人站到护栏上面。</li><li>第 3、18、33 关的 Boss 对峙都正常打赢。所有关卡的传送落点都正常。</li><li>无尽模式跑了 4 局，每局都超过 1800 米，中途没有停住。</li><li>每帧画面用的时间和改之前差不多。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>很多小沟变窄了，有些以前要跳，现在能直接走过去。</strong></li><li>主动起跳时，还是有机会跳过护栏。</li><li>会碎的平台（第 16 关）、会消失的平台（第 26 关）和会摇晃的平台（第 22 关）照旧会掉人，这是关卡的玩法。</li><li>第 3、12、33 关大场地的部分侧边，和第 7 关一块冰面平台的两侧，这次没有加护栏。</li><li>以上都在电脑上测，手机是模拟的，没有用真手机测过。</li><li>保存在版本 1861，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage5-before.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage5-before.jpg" alt="第 5 关改之前，两块平台之间有沟"></a>
+	<figcaption><span class="kind">截图</span>改之前：第 5 关，怪身后有一条沟。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage5-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage5-after.jpg" alt="第 5 关改之后，沟几乎合上"></a>
+	<figcaption><span class="kind">截图</span>改之后：平台接长约 20 格，黄黑边条跟着移到新的边缘。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage8-before.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage8-before.jpg" alt="第 8 关改之前"></a>
+	<figcaption><span class="kind">截图</span>改之前：第 8 关，石头平台之间有沟。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage8-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage8-after.jpg" alt="第 8 关改之后"></a>
+	<figcaption><span class="kind">截图</span>改之后：接长 9.5 格，沟只剩半格。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage7-before.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage7-before.jpg" alt="第 7 关改之前"></a>
+	<figcaption><span class="kind">截图</span>改之前：第 7 关的宽沟。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/platform-edges/stage7-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage7-after.jpg" alt="第 7 关改之后"></a>
+	<figcaption><span class="kind">截图</span>改之后：后一块平台往前接了 13.6 格。</figcaption>
+</figure></div>
 </section>
 </section>
 <section class="day-group" id="day-2026-12-27">
