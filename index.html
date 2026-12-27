@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>13</b><span>天记录</span></li>
-		<li><b>151</b><span>项修复与更新</span></li>
+		<li><b>152</b><span>项修复与更新</span></li>
 		<li><b>205</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">1 项</span></summary>
-	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li></ol>
+	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
@@ -160,8 +160,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关<span class="cnt">1 项</span></h2>
-		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。</p>
+		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑<span class="cnt">2 项</span></h2>
+		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="far-effects-performance-mode">
@@ -192,6 +192,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<a href="media/2026-12-28/performance/setting.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/performance/setting.jpg" alt="设置窗口里的性能模式开关"></a>
 	<figcaption><span class="kind">截图</span>设置里新加的 Performance mode（手机模拟画面）。</figcaption>
 </figure></div>
+</section>
+<section class="fix" id="core-film-solid-ground">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>开魔核后不再掉进坑</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1855</span><span class="tag">未发布</span><span class="tag">战斗</span><span class="tag">修复</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>开魔核的过场结束后，人有时会直接掉进坑里死掉。</p><p>过场会把人放在怪身体的正下方。怪站在平台边上时，那里正好是坑。</p></div>
+		<div><h4>改动</h4><p><strong>过场放人之前先看脚下有没有地面</strong>。没有就放到旁边最近的平台上，并离边远一点。</p><p><strong>镜头交还给玩家之前再看一次</strong>，因为平台可能已经移走了。</p><p>技能还带着人在飞的时候，不会插手。</p><p><strong>顺带修好一种漏算</strong>：网络慢时，在 Boss 房门外打出的一下，人先飞进房了，这一下现在也算数。房间的其他规则不变。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>让每只怪都开魔核，两个玩家在 8 个关卡共放了 85 次过场，没有一次因为过场掉进坑。其中有高塔、分叉路和会动的平台。</li><li>改之前同样的测试，38 次里有 1 次掉死。</li><li>逐帧看过过场结束前后的画面，人没有跳动。</li><li>网络往返 500 毫秒时，两个玩家各自从门外飞进第 3 关 Boss 房，对峙都正常开始并打赢。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1855，还没有发布，正式游戏里的效果没验证，也没有用真手机测过。</li><li>有几次过场结束后，人从十几格高的地方落到平台上，不会掉死。</li></ul>
+
+
 </section>
 </section>
 <section class="day-group" id="day-2026-12-27">
