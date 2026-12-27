@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>12</b><span>天记录</span></li>
-		<li><b>149</b><span>项修复与更新</span></li>
+		<li><b>150</b><span>项修复与更新</span></li>
 		<li><b>202</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">3 项</span></summary>
-	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li><li><a href="#map-bounds"><span>02</span>地图边缘走不出去</a></li><li><a href="#live-log-errors"><span>03</span>声音、动作和进度条</a></li></ol>
+	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
+	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li><li><a href="#map-bounds"><span>02</span>地图边缘走不出去</a></li><li><a href="#live-log-errors"><span>03</span>声音、动作和进度条</a></li><li><a href="#killed-stay-down"><span>04</span>打死的怪不再站起来</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">18 项</span></summary>
@@ -156,8 +156,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-27">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失，地图边缘走不出去，声音和动作有替代<span class="cnt">3 项</span></h2>
-		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。 <strong>地图边缘的口子补上了</strong>（版本 1842，尚未发布）。 <strong>声音和动作载入失败时有替代</strong>（版本 1842，尚未发布）。</p>
+		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失，地图边缘走不出去，声音和动作有替代，打死的怪不再站起来<span class="cnt">4 项</span></h2>
+		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。 <strong>地图边缘的口子补上了</strong>（版本 1842，尚未发布）。 <strong>声音和动作载入失败时有替代</strong>（版本 1842，尚未发布）。 <strong>打死的怪不再站起来，打完能正常跳</strong>（版本 1848，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="skip-intro-tutorial-ui">
@@ -214,6 +214,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>如何验证</h4>
 	<ul class="checks"><li>素材正常时一切照旧：5 个职业的站立和跑步都是原来的动作，175 条声音没有一条被换掉。</li><li>猎犬是完整的狼，鞭子显示正常。</li><li>进度条在两种手机宽度和电脑上，大厅和关卡里都没有压到按钮。</li><li>大厅里不再出现过期活动的倒计时和弹窗。</li><li>全程没有脚本报错。</li></ul>
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1842，还没有发布，正式游戏里的效果没验证。</li><li>替代动作和声音只在测试副本里模拟“载入失败”时验证过。</li><li>要让原来的声音和动作在正式游戏里都能播放，还需要给这些素材开放使用权限。代码只能提供替代。</li><li>没有用真手机测过。</li></ul>
+
+
+</section>
+<section class="fix" id="killed-stay-down">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>打死的怪不再站起来，打完能正常跳</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1848</span><span class="tag">未发布</span><span class="tag">玩家反馈</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>网络慢的时候连续冲刺，怪明明被打死了，过 3 秒又站起来。</p><p>原因是网络卡一下时，几次冲刺会同时到达服务器。服务器只算第一次，后面的都丢掉了，也不通知玩家这边。</p><p>打怪和开魔核的画面叠在一起时，结束后可能再也跳不起来。</p><p>怪物的站立动作载入失败时，怪会僵着站。</p></div>
+		<div><h4>改动</h4><p><strong>同时到达的冲刺都算数</strong>，一次最多 6 次。冲刺速度、冷却和平均频率都没有变。</p><p><strong>真的不能算的那一次，会马上告诉玩家这边</strong>，不用再等 3 秒。</p><p><strong>开魔核结束后，跳跃力会正确恢复</strong>。</p><p><strong>怪物的站立动作载入失败时</strong>，换成能播的动作。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>两个玩家同时狂点冲刺，网络往返 500 毫秒、忽快忽慢 100 毫秒：共 211 次，没有一只怪站起来。</li><li>旧版在往返 500 毫秒下同样狂点，138 次里有 27 只站起来。</li><li>网络往返 200 毫秒和平时的网络各 52 次，也都没有。</li><li>要打很多下的怪，都是打满次数就死。</li><li>开完魔核后，电脑和手机都能正常跳，高度和平时一样。</li><li>第 3 关 Boss 对峙一赢一输，都正常。全程没有脚本报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1848，还没有发布。没有用真手机测过，正式游戏里的效果也没验证。</li><li>网络卡得更久、一次积压超过 6 次冲刺时，多出来的仍然不算，怪约半秒到一秒后会站起来。</li><li>站立动作的替代，只在测试副本里模拟“载入失败”时验证过。</li></ul>
 
 
 </section>
