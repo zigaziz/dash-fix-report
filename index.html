@@ -92,9 +92,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>11</b><span>天记录</span></li>
-		<li><b>146</b><span>项修复与更新</span></li>
-		<li><b>201</b><span>张截图与参考图</span></li>
+		<li><b>12</b><span>天记录</span></li>
+		<li><b>147</b><span>项修复与更新</span></li>
+		<li><b>202</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">18 项</span></summary>
 	<ol><li><a href="#tutorial-camera"><span>01</span>教程对峙镜头</a></li><li><a href="#standoff-judgement"><span>02</span>对峙判定和反击数字</a></li><li><a href="#np-intro-bars"><span>03</span>开场黑边</a></li><li><a href="#np-guide-notice"><span>04</span>指引卡被挡</a></li><li><a href="#np-red-edge"><span>05</span>闪避暗边</a></li><li><a href="#np-crates"><span>06</span>宝箱倒计时</a></li><li><a href="#np-endless-kept"><span>07</span>无尽模式解锁</a></li><li><a href="#np-endless-chest"><span>08</span>首个宝箱说明</a></li><li><a href="#np-endless-screen"><span>09</span>无尽模式全屏效果</a></li><li><a href="#np-class-notice"><span>10</span>职业指引被挡</a></li><li><a href="#np-merge-left"><span>11</span>手机菜单残留</a></li><li><a href="#np-others-aura"><span>12</span>别人的光环</a></li><li><a href="#np-refresh-freeze"><span>13</span>半小时一卡</a></li><li><a href="#newbie-lobby-jobs"><span>14</span>新手大厅和职业</a></li><li><a href="#newbie-revive-endless"><span>15</span>复活、无尽和教程</a></li><li><a href="#newbie-banner-equip"><span>16</span>横幅、装职业和价格</a></li><li><a href="#newbie-boss-altar-loot"><span>17</span>Boss、觉醒台和掉落</a></li><li><a href="#lobby-buttons-no-gap"><span>18</span>大厅按钮不再空格</a></li></ol>
 </details>
@@ -150,6 +154,34 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-27">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失<span class="cnt">1 项</span></h2>
+		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。</p>
+
+	</header>
+<section class="fix" id="skip-intro-tutorial-ui">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>跳过加载和过场后，新手教程的提示不再丢失</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1831</span><span class="tag">未发布</span><span class="tag">新手体验</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>新玩家跳过加载界面和过场后，有时看不到教程提示：图片卡、按钮上的光圈和箭头都不见了。</p><p>有真机反馈说屏幕上只剩 Skip tutorial，连 Dash 按钮也没有。</p><p>加载界面的 Skip 会变灰，要等几秒才真的跳过。</p><p>连点 Skip 时，多出来的那几下会变成冲刺。教程第一步还没看清，人已经冲出去了。</p></div>
+		<div><h4>改动</h4><p><strong>提示按顺序显示</strong>。以前跳过时，后到的清屏消息会把刚摆好的提示擦掉。</p><p><strong>加载界面的 Skip 按下就走</strong>，约 0.3 秒离开。按钮只在能跳的时候出现，不再变灰。</p><p><strong>跳过后先盖着深色底</strong>，等人站上教程平台、提示摆好再淡入，不会闪过大厅。最多盖 2.5 秒。</p><p><strong>连点不会变成冲刺</strong>。画面揭开后的约 0.3 秒内，以及还在连点时，都不算冲刺。</p><p><strong>加了一层保险</strong>：教程进行中提示、光圈或 Dash 按钮丢了，2 到 4 秒内自动补回来。它不会推进教程，也不发奖励。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>最终版用全新存档进场 48 次：8 种跳法，网络往返 50、200、500 毫秒。没有一次缺提示，也没有露出大厅。</li><li>从加载界面的 Skip 开始连点，一直点到进场后几秒，共 24 次，没有一次缺提示。旧版同样连点 26 次，每次都马上变成冲刺。</li><li>故意清掉提示、藏起按钮、卡住冲刺等 9 种情况，都在 4 秒内恢复。</li><li>保护时间一过，正常的点击每次都有效。手机和电脑都实际打完教程战斗和第一次 Boss 对峙，保险没有误触发。</li><li>中途退出再进、停在后面几步重进、盖着时死亡、老玩家进场都正常。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1831，还没有发布。</li><li>都是手机模拟，没有用真手机测过。</li><li>真机上“只剩 Skip tutorial”的画面，正常操作下没有复现。人为让服务器晚几秒回话时，能得到一样的画面。</li><li>服务器卡住超过 2.5 秒时，深色底会先揭开，仍会短暂看到大厅，服务器恢复后提示才出现。</li></ul>
+
+	<h4>手机连续图</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-27/skip-intro-tutorial-ui/skip-series.jpg" data-zoom><img loading="lazy" src="media/2026-12-27/skip-intro-tutorial-ui/skip-series.jpg" alt="跳过加载界面后直接进入教程第一步的连续画面"></a>
+	<figcaption><span class="kind">截图</span>手机模拟画面：连点加载界面的 Skip，从按下到教程第一步出现。时间从按下前后那一帧算起。</figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-26">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-26">2026-12-26</time> 新手教程的 Boss 对峙能看到正脸，对峙按中就算中；双人新玩家测试修了 11 处<span class="cnt">18 项</span></h2>
