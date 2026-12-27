@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>13</b><span>天记录</span></li>
-		<li><b>154</b><span>项修复与更新</span></li>
+		<li><b>155</b><span>项修复与更新</span></li>
 		<li><b>216</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">4 项</span></summary>
-	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li></ol>
+	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">5 项</span></summary>
+	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li><li><a href="#lighter-join"><span>05</span>进游戏要下载的内容更少</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
@@ -160,8 +160,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明<span class="cnt">4 项</span></h2>
-		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。 <strong>付费按钮离开跳跃键，红门和匕首商店写清楚了</strong>（版本 1869，尚未发布）。</p>
+		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明，下载更少<span class="cnt">5 项</span></h2>
+		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。 <strong>付费按钮离开跳跃键，红门和匕首商店写清楚了</strong>（版本 1869，尚未发布）。 <strong>进游戏要下载的内容更少</strong>（版本 1869，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="far-effects-performance-mode">
@@ -288,6 +288,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<a href="media/2026-12-28/ui-feedback/sign-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/sign-after.jpg" alt="改之后牌子写 DAGGER SHOP"></a>
 	<figcaption><span class="kind">截图</span>改之后的牌子。</figcaption>
 </figure></div>
+</section>
+<section class="fix" id="lighter-join">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>进游戏要下载的内容更少</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1869</span><span class="tag">未发布</span><span class="tag">性能</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>Boss 的动作数据拆成了两万多个小零件，每个玩家一进游戏就要全部收下，哪怕还没见到 Boss。</p></div>
+		<div><h4>改动</h4><p>把 22 段 Boss 动作各打成一个包，玩家的设备用到时再拆开。动作和特效本身没有改。</p><p>去掉了 Boss 模型里只有编辑时才用的动作副本。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>进游戏时要收的零件从约 33500 个减到约 12400 个，内存少约 10 MB。</li><li>11 个 Boss 的对峙都看过，吼叫、起手、出招和特效都正常。</li><li>第 3、9、21、33 关的 Boss 又测了躲开的情况，也正常。</li><li>开局 20 秒后才进来的玩家，打 Boss 也正常。</li><li>没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>进游戏的时间没有可靠的差别</strong>：测试电脑上约 1.10 秒变成 1.04 秒，太接近，不能算变快。帧率也没有提高。</li><li>只在电脑上测过，没有用真手机和慢网络比较过进游戏的时间。</li><li>保存在版本 1869，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+
 </section>
 </section>
 <section class="day-group" id="day-2026-12-27">
