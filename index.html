@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>12</b><span>天记录</span></li>
-		<li><b>147</b><span>项修复与更新</span></li>
+		<li><b>148</b><span>项修复与更新</span></li>
 		<li><b>202</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">1 项</span></summary>
-	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li></ol>
+	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li><li><a href="#map-bounds"><span>02</span>地图边缘走不出去</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">18 项</span></summary>
@@ -156,8 +156,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-27">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失<span class="cnt">1 项</span></h2>
-		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。</p>
+		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失，地图边缘走不出去<span class="cnt">2 项</span></h2>
+		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。 <strong>地图边缘的口子补上了</strong>（版本 1842，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="skip-intro-tutorial-ui">
@@ -180,6 +180,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<a href="media/2026-12-27/skip-intro-tutorial-ui/skip-series.jpg" data-zoom><img loading="lazy" src="media/2026-12-27/skip-intro-tutorial-ui/skip-series.jpg" alt="跳过加载界面后直接进入教程第一步的连续画面"></a>
 	<figcaption><span class="kind">截图</span>手机模拟画面：连点加载界面的 Skip，从按下到教程第一步出现。时间从按下前后那一帧算起。</figcaption>
 </figure></div>
+</section>
+<section class="fix" id="map-bounds">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>地图边缘的口子补上了，不会再走出地图</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1842</span><span class="tag">未发布</span><span class="tag">玩家反馈</span><span class="tag">地图</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>有玩家反馈会走出地图，掉到外面死掉。</p><p>查到几处侧面没有墙：第 33 关入口和出口两旁、几处两关相接的地方，还有第 35 关入口。旧版正常走路就能走出去。</p><p>掉到地图外面算死亡，会被送回大厅。</p></div>
+		<div><h4>改动</h4><p><strong>补上隐形墙</strong>，一共 12 面。地图外观不变，也不挡正常的路。</p><p><strong>加了一层保险</strong>：万一还是到了地图外面，会马上送回刚才站的地方，不算死亡。</p><p><strong>站在坑底却没有判定掉落时</strong>，约 1 秒后按正常掉落处理，不会一直卡在坑里。</p><p>正常掉进坑里仍然算死亡，和以前一样。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>14 个位置往外走加跳，全部被挡住，包括第 33 关入口、出口两侧，以及三处两关相接的地方。</li><li>保险没有误触发：新手全程、大厅、无尽模式、终章传送门、4 个关卡的战斗区都试过。</li><li>会飞或跳得高的 4 个技能，在 4 个关卡里共放了 24 轮，没有误触发。</li><li>第 3、6、18、33 关的 Boss 对峙各赢一次、输一次，都正常开始和结束。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1842，还没有发布，正式游戏里的效果没验证。</li><li>只在电脑和模拟手机上测过，没有用真手机。</li><li>“送回原地”和“卡在坑底”两种情况，是在测试副本里故意制造后验证的，这次试玩里没有自然出现。</li></ul>
+
+
 </section>
 </section>
 <section class="day-group" id="day-2026-12-26">
