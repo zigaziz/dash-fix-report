@@ -93,8 +93,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>13</b><span>天记录</span></li>
-		<li><b>153</b><span>项修复与更新</span></li>
-		<li><b>211</b><span>张截图与参考图</span></li>
+		<li><b>154</b><span>项修复与更新</span></li>
+		<li><b>216</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">3 项</span></summary>
-	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li></ol>
+	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">4 项</span></summary>
+	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
@@ -160,8 +160,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台<span class="cnt">3 项</span></h2>
-		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。</p>
+		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明<span class="cnt">4 项</span></h2>
+		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。 <strong>付费按钮离开跳跃键，红门和匕首商店写清楚了</strong>（版本 1869，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="far-effects-performance-mode">
@@ -250,6 +250,43 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <figure class="shot wide">
 	<a href="media/2026-12-28/platform-edges/stage7-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/platform-edges/stage7-after.jpg" alt="第 7 关改之后"></a>
 	<figcaption><span class="kind">截图</span>改之后：后一块平台往前接了 13.6 格。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="ui-feedback">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>付费按钮离开跳跃键，红门和匕首商店写清楚了</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1869</span><span class="tag">未发布</span><span class="tag">玩家反馈</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>手机和平板的大厅里，付费的“x2 Mana”是离跳跃键最近的按钮，容易误点。</p><p>等级到了会提示有红门，但没有门可进，也没说周五才有。手机上点图标没有反应。</p><p>匕首商店的牌子只写“DAGGERS”，看不出是商店，还会顶到上方的倒计时。</p><p>手机上“National-Rank”这种长的等级文字会压住钻石图标。</p><p>开场声音载入失败时，新玩家要多等约 5 秒。</p><p>Ruler's Vessel 的特效图片还没准备好时出手，会连续报错。</p></div>
+		<div><h4>改动</h4><p>手机上“x2 Mana”移到上面，离跳跃键近的换成免费的按钮。平板上它也离开了跳跃键。电脑不变。</p><p>红门说明写清楚：<strong>没有门要找，周五打任意关卡的怪都会掉碎片，在大厅商人那里用。</strong>手机点一下图标就出说明，几秒后自己收起。</p><p>牌子改成一行“DAGGER SHOP”。</p><p>手机上等级文字往左让，字号不变。</p><p>开场声音载不进来时不再干等。</p><p>特效图片没准备好时跳过那一次光效，不再报错。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>手机、平板、电脑三种屏幕都看过按钮、牌子和等级文字，没有重叠。</li><li>手机点红门图标，说明马上出来，5 秒后已经收起。</li><li>让开场声音全部载入失败，进了 4 次：3 次等加载走完，约 11.4 秒，和声音正常时的 11.5 秒一样；1 次直接点 Skip。教程每次都正常出现。</li><li>往返约 540 毫秒的慢网络下，两个玩家用 Ruler's Vessel 各在 3 关里连续冲刺，没有报错。</li><li>最近几批改动合在一起又走了一遍：新玩家加载、跳过开场、教程、第 1–3 关、Boss 躲开和没躲开、开魔核、3 个职业的技能、无尽、商店、装备和设置，都没有报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>误点是玩家说的，我们量了距离，没有请真人试。</li><li>以上都在电脑上测，手机和平板是模拟的，没有用真机测过。</li><li>保存在版本 1869，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-28/ui-feedback/phone-before.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/phone-before.jpg" alt="改之前的手机大厅"></a>
+	<figcaption><span class="kind">截图</span>改之前：手机大厅，“x2 Mana”离跳跃键最近，等级文字压住钻石。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/ui-feedback/phone-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/phone-after.jpg" alt="改之后的手机大厅"></a>
+	<figcaption><span class="kind">截图</span>改之后：免费按钮在下面，等级文字让开了。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/ui-feedback/redgate.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/redgate.jpg" alt="红门说明卡片"></a>
+	<figcaption><span class="kind">截图</span>手机上点一下红门图标，就出这张说明。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/ui-feedback/sign-before.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/sign-before.jpg" alt="改之前牌子写 DAGGERS"></a>
+	<figcaption><span class="kind">截图</span>改之前的牌子。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/ui-feedback/sign-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/ui-feedback/sign-after.jpg" alt="改之后牌子写 DAGGER SHOP"></a>
+	<figcaption><span class="kind">截图</span>改之后的牌子。</figcaption>
 </figure></div>
 </section>
 </section>
