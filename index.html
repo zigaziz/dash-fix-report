@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>12</b><span>天记录</span></li>
-		<li><b>148</b><span>项修复与更新</span></li>
+		<li><b>149</b><span>项修复与更新</span></li>
 		<li><b>202</b><span>张截图与参考图</span></li>
 		<li><b>221</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">2 项</span></summary>
-	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li><li><a href="#map-bounds"><span>02</span>地图边缘走不出去</a></li></ol>
+	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">3 项</span></summary>
+	<ol><li><a href="#skip-intro-tutorial-ui"><span>01</span>跳过后教程提示不丢</a></li><li><a href="#map-bounds"><span>02</span>地图边缘走不出去</a></li><li><a href="#live-log-errors"><span>03</span>声音、动作和进度条</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-26">2026-12-26</a><span class="cnt">18 项</span></summary>
@@ -156,8 +156,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-27">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失，地图边缘走不出去<span class="cnt">2 项</span></h2>
-		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。 <strong>地图边缘的口子补上了</strong>（版本 1842，尚未发布）。</p>
+		<h2><time datetime="2026-12-27">2026-12-27</time> 跳过开场后，新手教程的提示不再丢失，地图边缘走不出去，声音和动作有替代<span class="cnt">3 项</span></h2>
+		<p><strong>跳过开场后，新手教程的提示不再丢失</strong>，加载界面的 Skip 按下就走（版本 1831，尚未发布）。 <strong>地图边缘的口子补上了</strong>（版本 1842，尚未发布）。 <strong>声音和动作载入失败时有替代</strong>（版本 1842，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="skip-intro-tutorial-ui">
@@ -196,6 +196,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>如何验证</h4>
 	<ul class="checks"><li>14 个位置往外走加跳，全部被挡住，包括第 33 关入口、出口两侧，以及三处两关相接的地方。</li><li>保险没有误触发：新手全程、大厅、无尽模式、终章传送门、4 个关卡的战斗区都试过。</li><li>会飞或跳得高的 4 个技能，在 4 个关卡里共放了 24 轮，没有误触发。</li><li>第 3、6、18、33 关的 Boss 对峙各赢一次、输一次，都正常开始和结束。</li></ul>
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1842，还没有发布，正式游戏里的效果没验证。</li><li>只在电脑和模拟手机上测过，没有用真手机。</li><li>“送回原地”和“卡在坑底”两种情况，是在测试副本里故意制造后验证的，这次试玩里没有自然出现。</li></ul>
+
+
+</section>
+<section class="fix" id="live-log-errors">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>声音和动作载入失败时有替代，顶部进度条不再报错</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1842</span><span class="tag">未发布</span><span class="tag">玩家反馈</span><span class="tag">错误日志</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>问题</h4><p>正式游戏的错误日志里，有些声音和动作载入失败。玩家会听不到声音，或者看到角色僵着滑行。</p><p>猎犬有时会变成方块。</p><p>顶部进度条在某些屏幕宽度下会报错，停在旧位置，压到旁边的图标。</p><p>过期的活动还会倒计时，并弹出提醒窗口。</p><p>名字带撇号的 6 个关卡，进度统计没有记下来。</p></div>
+		<div><h4>改动</h4><p><strong>动作载入失败时换成能播的动作</strong>：站立、跑步、冲刺和攻击都有替代。</p><p><strong>声音载入失败时换成同类的声音</strong>，不再没声。</p><p><strong>猎犬恢复成完整发光的狼</strong>。模型用不了时，显示红色光线组成的狼，不再是方块。</p><p><strong>进度条的位置重新计算</strong>，不再报错，也不压图标。</p><p><strong>过期的活动不再显示倒计时，也不再弹窗</strong>。</p><p><strong>这 6 个关卡的统计能正常记录</strong>。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>素材正常时一切照旧：5 个职业的站立和跑步都是原来的动作，175 条声音没有一条被换掉。</li><li>猎犬是完整的狼，鞭子显示正常。</li><li>进度条在两种手机宽度和电脑上，大厅和关卡里都没有压到按钮。</li><li>大厅里不再出现过期活动的倒计时和弹窗。</li><li>全程没有脚本报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>保存在版本 1842，还没有发布，正式游戏里的效果没验证。</li><li>替代动作和声音只在测试副本里模拟“载入失败”时验证过。</li><li>要让原来的声音和动作在正式游戏里都能播放，还需要给这些素材开放使用权限。代码只能提供替代。</li><li>没有用真手机测过。</li></ul>
 
 
 </section>
