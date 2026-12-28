@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>13</b><span>天记录</span></li>
-		<li><b>155</b><span>项修复与更新</span></li>
-		<li><b>216</b><span>张截图与参考图</span></li>
-		<li><b>221</b><span>段验证录屏</span></li>
+		<li><b>157</b><span>项修复与更新</span></li>
+		<li><b>220</b><span>张截图与参考图</span></li>
+		<li><b>222</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">5 项</span></summary>
-	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li><li><a href="#lighter-join"><span>05</span>进游戏要下载的内容更少</a></li></ol>
+	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">7 项</span></summary>
+	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li><li><a href="#lighter-join"><span>05</span>进游戏要下载的内容更少</a></li><li><a href="#boss-prepare"><span>06</span>Boss 准备动作</a></li><li><a href="#settings-lock-speed"><span>07</span>自动索敌和移动速度</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-27">2026-12-27</a><span class="cnt">4 项</span></summary>
@@ -160,8 +160,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明，下载更少<span class="cnt">5 项</span></h2>
-		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。 <strong>付费按钮离开跳跃键，红门和匕首商店写清楚了</strong>（版本 1869，尚未发布）。 <strong>进游戏要下载的内容更少</strong>（版本 1869，尚未发布）。</p>
+		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明，下载更少，11 个 Boss 各有自己的准备动作，移动速度可以调<span class="cnt">7 项</span></h2>
+		<p><strong>远处看不见的特效不再画，设置里多了性能模式开关</strong>（版本 1855，尚未发布）。 <strong>开魔核后不再掉进坑</strong>（版本 1855，尚未发布）。 <strong>冲刺后不再滑下平台</strong>（版本 1861，尚未发布）。 <strong>付费按钮离开跳跃键，红门和匕首商店写清楚了</strong>（版本 1869，尚未发布）。 <strong>进游戏要下载的内容更少</strong>（版本 1869，尚未发布）。 <strong>11 个 Boss 各有自己的准备动作</strong>（版本 1883，尚未发布）。 <strong>自动索敌默认打开，设置里能调移动速度</strong>（版本 1886，尚未发布）。</p>
 
 	</header>
 <section class="fix" id="far-effects-performance-mode">
@@ -306,6 +306,60 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li><strong>进游戏的时间没有可靠的差别</strong>：测试电脑上约 1.10 秒变成 1.04 秒，太接近，不能算变快。帧率也没有提高。</li><li>只在电脑上测过，没有用真手机和慢网络比较过进游戏的时间。</li><li>保存在版本 1869，还没有发布，正式游戏里的效果没验证。</li></ul>
 
 
+</section>
+<section class="fix" id="boss-prepare">
+	<header>
+		<span class="num">06</span>
+		<div>
+			<h3>11 个 Boss 对峙前，各有自己的准备动作</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1883</span><span class="tag">未发布</span><span class="tag">Boss</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>对峙开始的 2.6 秒里，11 个 Boss 都做同一套怒吼，看不出谁是谁。</p></div>
+		<div><h4>改动</h4><p><strong>每个 Boss 换成自己的准备动作</strong>，做完直接接上自己的攻击：</p><p>哥布林跺两下脚再大吼；毒蛇脚边冒毒雾，向前探头；蜘蛛用腿点地，全身发抖。</p><p>狼人前掌拍地，仰头长嚎；骑士竖剑，剑身慢慢变亮，再甩出一道剑气；冰熊砸地后立起来呼气。</p><p>冰精灵落地结霜，用刀指人；三头犬连吼三声，一声比一声大；恶魔王举手接雷，电弧绕身。</p><p>萨满顿三下杖，法阵一层层亮起；蚁王爪上聚红光，然后炸开。</p><p>特效用的是各自攻击里已有的那一套。<strong>攻击本身、判定时间都没有改。</strong></p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>11 个 Boss 各打过一次真实对峙，动作和特效都对，接攻击时没有跳动。</li><li>哥布林、狼人、骑士、三头犬、蚁王又测了躲开的情况，也正常。</li><li>对峙结束后能继续冲刺，打到后面的关卡。</li><li>没有新的报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>没有在真手机、低端设备和两名玩家同时在场时测过。</li><li>保存在版本 1883，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-28/boss-prepare/poster.jpg" src="media/2026-12-28/boss-prepare/boss-prepare.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>11 个 Boss 连着看</strong>：哥布林、毒蛇、蜘蛛、狼人、骑士、冰熊、冰精灵、三头犬、恶魔王、萨满、蚁王。固定镜头，正常速度，62 秒，有声音。 <a class="dl" href="media/2026-12-28/boss-prepare/boss-prepare.mp4" download>下载 MP4(7.2 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="settings-lock-speed">
+	<header>
+		<span class="num">07</span>
+		<div>
+			<h3>自动索敌默认打开，设置里能调移动速度</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1886</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>自动索敌默认是关的，开关放在屏幕底部，和道具按钮挤在一起。</p><p>旧的调速按钮不好找，也看不到自己现在选的速度。</p></div>
+		<div><h4>改动</h4><p><strong>自动索敌默认打开。</strong> 老玩家更新后第一次进来也会打开一次；之后自己关掉，就一直是关的。</p><p><strong>自动索敌的开关移进设置</strong>，和性能模式并排。屏幕底部的图标靠拢，没有留空位。</p><p><strong>设置里新增 Move speed 滑块</strong>：从 50 到自己当前的最高速度。拉到最右是 Max，最高速度变快时会跟着变快。旧的调速按钮去掉了。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>选 50、61、Max，实际跑速是 49.9、60.9、71.9。</li><li>过关、重生、退出重进后，选的速度和开关都还在。</li><li>对峙中角色定住时拖滑块，角色不会动。</li><li>电脑、平板、手机横屏上文字都在框里，开关和滑块都能点。手柄方向键也能调。</li><li>没有新的报错。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>平板和手机是电脑模拟的，没有用真机测过。</li><li>保存在版本 1886，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-28/settings/pc.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/settings/pc.jpg" alt="电脑上的设置窗口"></a>
+	<figcaption><span class="kind">截图</span>电脑上的设置窗口：右上是移动速度，它下面是自动索敌。截图时开关是关的，新玩家默认是开的。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/settings/phone.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/settings/phone.jpg" alt="手机横屏的设置窗口"></a>
+	<figcaption><span class="kind">截图</span>手机横屏（电脑模拟）。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/settings/tablet.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/settings/tablet.jpg" alt="平板上的设置窗口"></a>
+	<figcaption><span class="kind">截图</span>平板（电脑模拟）。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-28/settings/hud.jpg" data-zoom><img loading="lazy" src="media/2026-12-28/settings/hud.jpg" alt="屏幕底部的图标"></a>
+	<figcaption><span class="kind">截图</span>屏幕底部：自动索敌移走后，图标靠在一起。</figcaption>
+</figure></div>
 </section>
 </section>
 <section class="day-group" id="day-2026-12-27">
