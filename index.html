@@ -93,9 +93,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>14</b><span>天记录</span></li>
-		<li><b>177</b><span>项修复与更新</span></li>
+		<li><b>179</b><span>项修复与更新</span></li>
 		<li><b>227</b><span>张截图与参考图</span></li>
-		<li><b>224</b><span>段验证录屏</span></li>
+		<li><b>226</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">2 项</span></summary>
-	<ol><li><a href="#elf-wolf-prepare"><span>01</span>精灵和狼人的准备动作</a></li><li><a href="#map-board-spot"><span>02</span>关卡地图牌换位置</a></li></ol>
+	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">4 项</span></summary>
+	<ol><li><a href="#auto-dash"><span>01</span>自动战斗</a></li><li><a href="#redeye-hurt"><span>02</span>红眼怪会造成伤害</a></li><li><a href="#elf-wolf-prepare"><span>03</span>精灵和狼人的准备动作</a></li><li><a href="#map-board-spot"><span>04</span>关卡地图牌换位置</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">25 项</span></summary>
@@ -164,13 +164,56 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-29">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-29">2026-12-29</time> 冰精灵和狼人的准备动作又改了一次，关卡地图牌换了位置<span class="cnt">2 项</span></h2>
-		<p><strong>冰精灵抛匕首翻转两圈，狼人站着左右挥爪再怒吼</strong>（版本 1951，已保存，未发布）。 <strong>关卡地图牌搬到第 1 关大门右边，不再被宝箱挡住</strong>（版本 1956，已保存，未发布）。</p>
+		<h2><time datetime="2026-12-29">2026-12-29</time> 自动战斗、红眼怪会造成伤害，两个 Boss 的准备动作和关卡地图牌也改了<span class="cnt">4 项</span></h2>
+		<p><strong>自动战斗：进关后自动冲刺，只有红光闪避和 Boss 对峙要手动</strong>；<strong>红眼怪的反击没躲开会扣一层护盾</strong>（版本 1970，已保存，未发布）。 <strong>冰精灵抛匕首翻转两圈，狼人站着左右挥爪再怒吼</strong>（版本 1951，已保存，未发布）。 <strong>关卡地图牌搬到第 1 关大门右边，不再被宝箱挡住</strong>（版本 1956，已保存，未发布）。</p>
 
 	</header>
-<section class="fix" id="elf-wolf-prepare">
+<section class="fix" id="auto-dash">
 	<header>
 		<span class="num">01</span>
+		<div>
+			<h3>自动战斗：进关后自动冲刺、自动连杀，闪避和 Boss 对峙自己来</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1970</span><span class="tag">未发布</span><span class="tag">新功能</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>每一次冲刺都要手动点，长时间刷关很累。</p></div>
+		<div><h4>改动</h4><p><strong>进入战斗关卡后自动冲刺</strong>，清完关会自己走到出口。</p><p><strong>两种击杀链都会自动触发</strong>：躲开反击后的，和一下打死怪物后的。</p><p><strong>红光闪避和 Boss 对峙仍要手动</strong>，时机由玩家掌握。</p><p>默认开启，可在设置里关掉 Auto dash；旧存档第一次会看到提示。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机布局都打过：连清几关、Boss 对峙应对和不应对、无尽、关掉后恢复手动。</li><li>抽查的 8 个关卡都能自己走到出口并存下奖励。</li><li>模拟手机上，开着比关掉每帧最多多 0.021 毫秒，没有超过 0.05 毫秒的上限。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>第 19 关出口在高塔下面，仍要自己跳下去；第 31 关出口和第 22 关清关后存奖励没有测。</li><li>手机是电脑模拟的。真手机、手柄、付费复活和断线重连没有测。</li><li>录像是在测试副本里录的，用的是稍早的一版，之后又修了走出口和等 Boss 的问题。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-29/auto-dash/pc.jpg" src="media/2026-12-29/auto-dash/pc.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>电脑</strong>：第 8 关自动冲刺，出现红光时手动闪避。10 秒，没有声音。 <a class="dl" href="media/2026-12-29/auto-dash/pc.mp4" download>下载 MP4(1.9 MB)</a></figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted poster="media/2026-12-29/auto-dash/phone.jpg" src="media/2026-12-29/auto-dash/phone.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>手机布局</strong>：同一关。11 秒，没有声音，电脑模拟的手机画面。 <a class="dl" href="media/2026-12-29/auto-dash/phone.mp4" download>下载 MP4(1.6 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="redeye-hurt">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>红眼小怪的反击没躲开，现在会扣一层护盾</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1970</span><span class="tag">未发布</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>红眼小怪会亮红光反击，但没躲开也没有损失。</p></div>
+		<div><h4>改动</h4><p><strong>没躲开就扣一层护盾</strong>，护盾扣完会被击倒；躲开不扣。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在测试副本里连续三次没躲开，每次扣一层，第三次被击倒。</li><li>电脑和手机布局都试过没躲开和躲开。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机没有测。保存在版本 1970，还没有发布。</li></ul>
+
+
+</section>
+<section class="fix" id="elf-wolf-prepare">
+	<header>
+		<span class="num">03</span>
 		<div>
 			<h3>冰精灵抛匕首、狼人挥爪：两个 Boss 的准备动作又改了一次</h3>
 			<p class="tags"><span class="tag">已保存 · 版本 1951</span><span class="tag">未发布</span><span class="tag">Boss</span></p>
@@ -191,7 +234,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 </section>
 <section class="fix" id="map-board-spot">
 	<header>
-		<span class="num">02</span>
+		<span class="num">04</span>
 		<div>
 			<h3>大厅的关卡地图牌搬到第 1 关大门右边，不再被奖励宝箱挡住</h3>
 			<p class="tags"><span class="tag">已保存 · 版本 1956</span><span class="tag">未发布</span><span class="tag">大厅</span></p>
