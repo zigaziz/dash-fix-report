@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>13</b><span>天记录</span></li>
-		<li><b>175</b><span>项修复与更新</span></li>
+		<li><b>14</b><span>天记录</span></li>
+		<li><b>176</b><span>项修复与更新</span></li>
 		<li><b>227</b><span>张截图与参考图</span></li>
-		<li><b>223</b><span>段验证录屏</span></li>
+		<li><b>224</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">1 项</span></summary>
+	<ol><li><a href="#elf-wolf-prepare"><span>01</span>精灵和狼人的准备动作</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">25 项</span></summary>
 	<ol><li><a href="#far-effects-performance-mode"><span>01</span>卡顿优化和性能模式</a></li><li><a href="#core-film-solid-ground"><span>02</span>开魔核后不掉坑</a></li><li><a href="#platform-edges"><span>03</span>冲刺后不滑下平台</a></li><li><a href="#ui-feedback"><span>04</span>按钮、红门说明和牌子</a></li><li><a href="#lighter-join"><span>05</span>进游戏要下载的内容更少</a></li><li><a href="#boss-prepare"><span>06</span>Boss 准备动作</a></li><li><a href="#settings-lock-speed"><span>07</span>自动索敌和移动速度</a></li><li><a href="#dash-icons"><span>08</span>冲刺按钮的武器图标</a></li><li><a href="#boss-prepare-2"><span>09</span>Boss 准备动作修改</a></li><li><a href="#stage-3-earlier"><span>10</span>第 3 关提前开放</a></li><li><a href="#red-window"><span>11</span>红光反击更频繁</a></li><li><a href="#no-hit-knockback"><span>12</span>被打中不再后退</a></li><li><a href="#stage-map"><span>13</span>关卡地图和门牌</a></li><li><a href="#best-mana"><span>14</span>Best Mana 按钮</a></li><li><a href="#phone-timers"><span>15</span>手机活动计时上移</a></li><li><a href="#dagger-price"><span>16</span>第 5、6 把匕首降价</a></li><li><a href="#early-death"><span>17</span>新手死亡少亏</a></li><li><a href="#boss-prepare-3"><span>18</span>Boss 准备动作第二轮</a></li><li><a href="#intro-replay"><span>19</span>开场动画会再播</a></li><li><a href="#big-counter"><span>20</span>每关一只大怪</a></li><li><a href="#class-chain"><span>21</span>职业击杀链</a></li><li><a href="#counter-number"><span>22</span>反击数字</a></li><li><a href="#hold-hint"><span>23</span>长按提示</a></li><li><a href="#more-fold"><span>24</span>手机菜单自动收回</a></li><li><a href="#audit-off"><span>25</span>去掉自动素材检查</a></li></ol>
 </details>
@@ -158,6 +162,34 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-29">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-29">2026-12-29</time> 冰精灵和狼人的准备动作又改了一次<span class="cnt">1 项</span></h2>
+		<p><strong>冰精灵抛匕首翻转两圈，狼人站着左右挥爪再怒吼</strong>（版本 1951，已保存，未发布）。</p>
+
+	</header>
+<section class="fix" id="elf-wolf-prepare">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>冰精灵抛匕首、狼人挥爪：两个 Boss 的准备动作又改了一次</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1951</span><span class="tag">未发布</span><span class="tag">Boss</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>冰精灵的匕首在空中转得不自然，头还跟着匕首动。</p><p>狼人的准备动作是低身逼近再长嚎。</p></div>
+		<div><h4>改动</h4><p><strong>冰精灵</strong>：匕首抛起后首尾翻转两圈再接住，头保持不动。</p><p><strong>狼人</strong>：站着用左右爪各挥一次，带它自己攻击里的黄色爪痕，然后接怒吼。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>在开发场景里真打了第 12 关狼人和第 21 关冰精灵，动作连贯，对峙结束后镜头正常还给玩家。</li><li>冰精灵的开销和之前一样。狼人的抓痕在模拟手机上最多多画 28 次，没有超过 30 次的上限，帧时间没有变长。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>狼人怒吼约 0.3 秒内最多多画 53 次，超过 30 次的上限；这是所有 Boss 共用的怒吼特效的量，没有为它改动。</li><li>短片录好后，狼人抓痕去掉了最淡的几片，尾巴比短片里淡得稍早。</li><li>真手机没有测。保存在版本 1951，还没有发布，正式游戏里的效果没验证。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot video wide">
+	<video controls preload="metadata" playsinline poster="media/2026-12-29/elf-wolf/poster.jpg" src="media/2026-12-29/elf-wolf/elf-wolf.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>先是冰精灵，后是狼人</strong>：有玩家视角、近景和固定视角，部分是半速。测试副本里录的，35 秒，有声音。 <a class="dl" href="media/2026-12-29/elf-wolf/elf-wolf.mp4" download>下载 MP4(11.5 MB)</a></figcaption>
+</figure></div>
+</section>
+</section>
 <section class="day-group" id="day-2026-12-28">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-28">2026-12-28</time> 卡顿优化和性能模式开关，开魔核后不再掉进坑，冲刺后不再滑下平台，按钮和说明，下载更少，11 个 Boss 各有自己的准备动作，移动速度可以调，手机冲刺按钮显示手里的武器，7 个 Boss 的准备动作改了一轮，第 3 关提前到 15 级开放，红光反击更频繁，被打中不再后退，大厅有关卡地图，背包和手机计时更清楚，匕首降价，新手死亡少亏，Boss 准备动作第二轮，教程没打完就会再播开场动画，每关多一只大怪，职业改成属性加成和各自的击杀链动作，反击数字缩小，按住能多杀一只时会提示<span class="cnt">25 项</span></h2>
