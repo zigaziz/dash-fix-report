@@ -93,7 +93,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>14</b><span>天记录</span></li>
-		<li><b>176</b><span>项修复与更新</span></li>
+		<li><b>177</b><span>项修复与更新</span></li>
 		<li><b>227</b><span>张截图与参考图</span></li>
 		<li><b>224</b><span>段验证录屏</span></li>
 
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">1 项</span></summary>
-	<ol><li><a href="#elf-wolf-prepare"><span>01</span>精灵和狼人的准备动作</a></li></ol>
+	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">2 项</span></summary>
+	<ol><li><a href="#elf-wolf-prepare"><span>01</span>精灵和狼人的准备动作</a></li><li><a href="#map-board-spot"><span>02</span>关卡地图牌换位置</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-28">2026-12-28</a><span class="cnt">25 项</span></summary>
@@ -164,8 +164,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-29">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-29">2026-12-29</time> 冰精灵和狼人的准备动作又改了一次<span class="cnt">1 项</span></h2>
-		<p><strong>冰精灵抛匕首翻转两圈，狼人站着左右挥爪再怒吼</strong>（版本 1951，已保存，未发布）。</p>
+		<h2><time datetime="2026-12-29">2026-12-29</time> 冰精灵和狼人的准备动作又改了一次，关卡地图牌换了位置<span class="cnt">2 项</span></h2>
+		<p><strong>冰精灵抛匕首翻转两圈，狼人站着左右挥爪再怒吼</strong>（版本 1951，已保存，未发布）。 <strong>关卡地图牌搬到第 1 关大门右边，不再被宝箱挡住</strong>（版本 1956，已保存，未发布）。</p>
 
 	</header>
 <section class="fix" id="elf-wolf-prepare">
@@ -188,6 +188,24 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<video controls preload="metadata" playsinline poster="media/2026-12-29/elf-wolf/poster.jpg" src="media/2026-12-29/elf-wolf/elf-wolf.mp4"></video>
 	<figcaption><span class="kind">录屏</span><strong>先是冰精灵，后是狼人</strong>：有玩家视角、近景和固定视角，部分是半速。测试副本里录的，35 秒，有声音。 <a class="dl" href="media/2026-12-29/elf-wolf/elf-wolf.mp4" download>下载 MP4(11.5 MB)</a></figcaption>
 </figure></div>
+</section>
+<section class="fix" id="map-board-spot">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>大厅的关卡地图牌搬到第 1 关大门右边，不再被奖励宝箱挡住</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 1956</span><span class="tag">未发布</span><span class="tag">大厅</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>关卡地图牌被群组奖励宝箱挡住，在大厅里不容易看到。</p></div>
+		<div><h4>改动</h4><p><strong>牌子换到第 1 关大门右边</strong>，从出生点就能看到；两面都能看，也都能打开地图。</p><p>牌面改成一张图片，读取更省。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机布局：走近会出现 Open 提示；按 E、点提示、点牌面都能打开关卡地图。</li><li>绕着牌子走，两面都不会变黑。</li><li>每帧只多画 4 次，没有超过 7 次的上限。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>从出生点看过去牌子比较小，走近才看得清字。</li><li>新手教程的横幅出现时，Skip 按钮会挡住牌子的标题。</li><li>手机是电脑模拟的，真手机没有测。</li><li>保存在版本 1956，还没有发布；牌面图片在正式游戏里能不能显示，要等发布后确认。</li></ul>
+
+
 </section>
 </section>
 <section class="day-group" id="day-2026-12-28">
