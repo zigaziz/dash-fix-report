@@ -92,10 +92,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>14</b><span>天记录</span></li>
-		<li><b>179</b><span>项修复与更新</span></li>
-		<li><b>227</b><span>张截图与参考图</span></li>
-		<li><b>226</b><span>段验证录屏</span></li>
+		<li><b>15</b><span>天记录</span></li>
+		<li><b>186</b><span>项修复与更新</span></li>
+		<li><b>230</b><span>张截图与参考图</span></li>
+		<li><b>227</b><span>段验证录屏</span></li>
 
 	</ul>
 </header>
@@ -103,6 +103,10 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
+	<summary><a href="#day-2026-12-30">2026-12-30</a><span class="cnt">7 项</span></summary>
+	<ol><li><a href="#auto-dash-fork"><span>01</span>自动冲刺不漏怪</a></li><li><a href="#auto-dash-tower"><span>02</span>自动跳下高塔</a></li><li><a href="#feet-on-ground"><span>03</span>脚不再陷进地面</a></li><li><a href="#phone-details-tap"><span>04</span>手机点一下就出详情</a></li><li><a href="#red-gate-merchant"><span>05</span>红门商店的商人</a></li><li><a href="#stage-6-wall"><span>06</span>第 6 关墙面</a></li><li><a href="#admin-panel-screens"><span>07</span>管理界面适配屏幕</a></li></ol>
+</details>
+<details class="toc-day">
 	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">4 项</span></summary>
 	<ol><li><a href="#auto-dash"><span>01</span>自动战斗</a></li><li><a href="#redeye-hurt"><span>02</span>红眼怪会造成伤害</a></li><li><a href="#elf-wolf-prepare"><span>03</span>精灵和狼人的准备动作</a></li><li><a href="#map-board-spot"><span>04</span>关卡地图牌换位置</a></li></ol>
 </details>
@@ -162,6 +166,153 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-30">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-30">2026-12-30</time> 自动冲刺不再漏怪、会自己跳下高塔，脚不再陷进地面，手机详情点一下就出<span class="cnt">7 项</span></h2>
+		<p><strong>自动冲刺不再略过岔路口的第一只怪，也会自己从 JUMP! 高塔跳下</strong>；<strong>12 个关卡和无尽第 12 关的脚不再陷进地面</strong>；<strong>手机上点一下就出详情</strong>；<strong>红门商店里换成会动的商人</strong>；第 6 关墙面不再闪，管理界面适配手机和平板（版本 2026，已保存，未发布）。</p>
+
+	</header>
+<section class="fix" id="auto-dash-fork">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>自动冲刺不再略过岔路口后的第一只怪</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">自动冲刺</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>第 4 关选好走的一侧时，自动冲刺会直接飞过第一只怪，去打后面的。</p></div>
+		<div><h4>改动</h4><p><strong>过了岔路口会落在第一只怪前面</strong>，先打它再往前。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>第 2 到 33 关离线各跑一局：以前第 4 关漏 1 只，现在都不漏。</li><li>在 Studio 测试窗口里实际跑过第 4 关。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和多人同服没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="auto-dash-tower">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>自动冲刺会自己从 JUMP! 高塔跳下</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">自动冲刺</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>第 10、19 关刚跳下就被下一次冲刺从半空带走，砸不到地；第 25 关不跳，直接冲向塔下的怪。</p></div>
+		<div><h4>改动</h4><p><strong>第 10、19、25 关会走到塔边、跳下、砸到地面，再继续往前</strong>。</p><p>到了塔顶就不再回头打塔下漏掉的怪。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>三关离线都能完整落地，包括 200 毫秒延迟和每秒 15 帧。</li><li>在 Studio 测试窗口里三关各跑过一次。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和多人同服没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="feet-on-ground">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>站在平台上，脚不再陷进地面</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">关卡</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>有些关卡看得见的地面比能踩的面高，人站上去像埋进了土里，最严重时只露出上半身。</p></div>
+		<div><h4>改动</h4><p><strong>第 2、5、7–11、13、16、20、22 关</strong>：看得见的地面降到和能踩的面齐平。</p><p><strong>第 32 关</strong>：起伏大的石头换成平顶石头，形状比原来小一些。</p><p><strong>无尽第 12 关</strong>：蘑菇顶改成整片光滑的红色，白斑都在。</p><p>能踩的位置没有变。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>第 2、7、8、16 关陷脚的面积从 62%–88% 降到 0%–1%，第 32 关降到 0%。</li><li>第 32 关三个角度的绘制次数几乎不变（最多多 1 次）。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>第 1、8、16 关的坡道最多还会陷 0.6–1.2 格。</li><li>待机动作本身会让脚角低约 0.25 格，这次没有改。</li><li>没有用真实角色逐关走过，也没有在手机上看过。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-30/feet-on-ground/stage7.jpg" data-zoom><img loading="lazy" src="media/2026-12-30/feet-on-ground/stage7.jpg" alt="第 7 关平台改前改后对比"></a>
+	<figcaption><span class="kind">前后对比</span><strong>第 7 关</strong>同一个位置。黄色人形是测量用的替身。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-30/feet-on-ground/stage32.jpg" data-zoom><img loading="lazy" src="media/2026-12-30/feet-on-ground/stage32.jpg" alt="第 32 关平台改前改后对比"></a>
+	<figcaption><span class="kind">前后对比</span><strong>第 32 关</strong>同一个位置。黄色人形是测量用的替身。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="phone-details-tap">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>手机上点一下物品或按钮，详情马上出现</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">手机</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>手机上要按住一会儿，详情才会出现。</p></div>
+		<div><h4>改动</h4><p><strong>手指一按下就出现</strong>，松手后留着；点别处、滑动或打开窗口时消失。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>离线 43 项检查全过。</li><li>在 Studio 模拟的手机横屏上点过。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="red-gate-merchant">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>红门商店左边换成会动的商人</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>左边是一张插画，和摊位上的商人长得不一样。</p></div>
+		<div><h4>改动</h4><p><strong>换成摊位上的商人模型</strong>，待机动作循环播放。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑和手机布局都看过。</li><li>打开商店时每帧约多 0.015 毫秒，多 1 次绘制；关着时没有开销。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机没有测。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-30/red-gate-merchant/compare.jpg" data-zoom><img loading="lazy" src="media/2026-12-30/red-gate-merchant/compare.jpg" alt="红门商店左侧插画换成商人模型"></a>
+	<figcaption><span class="kind">前后对比</span>红门商店，电脑画面。</figcaption>
+</figure>
+<figure class="shot video wide">
+	<video controls preload="metadata" playsinline muted loop poster="media/2026-12-30/red-gate-merchant/idle.jpg" src="media/2026-12-30/red-gate-merchant/idle.mp4"></video>
+	<figcaption><span class="kind">录屏</span><strong>待机动作</strong>。7 秒，没有声音。 <a class="dl" href="media/2026-12-30/red-gate-merchant/idle.mp4" download>下载 MP4(0.2 MB)</a></figcaption>
+</figure></div>
+</section>
+<section class="fix" id="stage-6-wall">
+	<header>
+		<span class="num">06</span>
+		<div>
+			<h3>第 6 关左边的墙不再闪</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">关卡</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>两层墙面贴在同一个位置，走动时互相穿插、闪烁。</p></div>
+		<div><h4>改动</h4><p><strong>把前面那层往里移了一点</strong>，两层不再重叠。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>改后在 Studio 里看过，接缝是一条直线。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>手机上没有看过。</li></ul>
+
+
+</section>
+<section class="fix" id="admin-panel-screens">
+	<header>
+		<span class="num">07</span>
+		<div>
+			<h3>管理界面适配手机横屏和平板</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">工具</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>管理界面在手机上按钮太小，要横着拖；标题栏有两个按钮几乎看不见。</p></div>
+		<div><h4>改动</h4><p><strong>手机横屏、平板和手柄上铺满屏幕，按钮够大</strong>。</p><p>标题栏的两个按钮在所有屏幕上都看得清。普通玩家的玩法没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>手机、平板、手柄共 84 页离线检查没有问题。</li><li>在 Studio 里看过电脑、模拟手机和模拟平板。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和真键盘没有测。</li></ul>
+
+
+</section>
+</section>
 <section class="day-group" id="day-2026-12-29">
 	<header class="note day-header">
 		<h2><time datetime="2026-12-29">2026-12-29</time> 自动战斗、红眼怪会造成伤害，两个 Boss 的准备动作和关卡地图牌也改了<span class="cnt">4 项</span></h2>
@@ -5174,7 +5325,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>12 月 28 日发布的线上核对</strong>（内容同版本 1887）。在正式游戏的新服务器里看声音和动作、11 个 Boss 的准备动作、手机冲刺按钮上的武器图标、设置里的移动速度滑块。</li><li><strong>12 月 24 日两次发布的线上核对</strong>。在正式游戏里逐项看一遍当天上线的内容（内容同版本 1419 和版本 1473）。</li><li><strong>召唤台图片</strong>。发布后在线上客户端和真机上确认召唤台动画能正常显示。</li><li><strong>Boss 准备动作与镜头</strong>。检查没有专属准备动作的 Boss 为什么会选中狼人的攻击动作，并复核冰熊的镜头移动和骑士、蚁王场景的遮挡。</li><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-29。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-30。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
