@@ -92,9 +92,9 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h1>功能更新与修复记录</h1>
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
-		<li><b>15</b><span>天记录</span></li>
-		<li><b>186</b><span>项修复与更新</span></li>
-		<li><b>230</b><span>张截图与参考图</span></li>
+		<li><b>16</b><span>天记录</span></li>
+		<li><b>191</b><span>项修复与更新</span></li>
+		<li><b>232</b><span>张截图与参考图</span></li>
 		<li><b>227</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,12 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-30">2026-12-30</a><span class="cnt">7 项</span></summary>
-	<ol><li><a href="#auto-dash-fork"><span>01</span>自动冲刺不漏怪</a></li><li><a href="#auto-dash-tower"><span>02</span>自动跳下高塔</a></li><li><a href="#feet-on-ground"><span>03</span>脚不再陷进地面</a></li><li><a href="#phone-details-tap"><span>04</span>手机点一下就出详情</a></li><li><a href="#red-gate-merchant"><span>05</span>红门商店的商人</a></li><li><a href="#stage-6-wall"><span>06</span>第 6 关墙面</a></li><li><a href="#admin-panel-screens"><span>07</span>管理界面适配屏幕</a></li></ol>
+	<summary><a href="#day-2026-12-31">2026-12-31</a><span class="cnt">3 项</span></summary>
+	<ol><li><a href="#auto-dash-smooth"><span>01</span>自动冲刺更连贯</a></li><li><a href="#hitstop"><span>02</span>命中停顿</a></li><li><a href="#admin-panel-style"><span>03</span>管理界面换样子</a></li></ol>
+</details>
+<details class="toc-day">
+	<summary><a href="#day-2026-12-30">2026-12-30</a><span class="cnt">9 项</span></summary>
+	<ol><li><a href="#auto-dash-fork"><span>01</span>自动冲刺不漏怪</a></li><li><a href="#auto-dash-tower"><span>02</span>自动跳下高塔</a></li><li><a href="#feet-on-ground"><span>03</span>脚不再陷进地面</a></li><li><a href="#phone-details-tap"><span>04</span>手机点一下就出详情</a></li><li><a href="#red-gate-merchant"><span>05</span>红门商店的商人</a></li><li><a href="#stage-6-wall"><span>06</span>第 6 关墙面</a></li><li><a href="#admin-panel-screens"><span>07</span>管理界面适配屏幕</a></li><li><a href="#red-gate-counter"><span>08</span>红门商人的柜台</a></li><li><a href="#hover-sound"><span>09</span>悬停声</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-29">2026-12-29</a><span class="cnt">4 项</span></summary>
@@ -166,10 +170,71 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<ol><li><a href="#method"><span>··</span>验证方法</a></li><li><a href="#pending"><span>··</span>未随本次发布</a></li></ol>
 </nav>
 <main>
+<section class="day-group" id="day-2026-12-31">
+	<header class="note day-header">
+		<h2><time datetime="2026-12-31">2026-12-31</time> 自动冲刺更快更连贯，暴击和对峙成功有停顿，管理界面换新样子<span class="cnt">3 项</span></h2>
+		<p><strong>自动冲刺一路连续飞，看到怪就直接打</strong>；<strong>暴击和 Boss 对峙成功时，打中的一刻会停一下</strong>；管理界面换成和其他窗口一样的样子（版本 2031，已保存，未发布）。</p>
+
+	</header>
+<section class="fix" id="auto-dash-smooth">
+	<header>
+		<span class="num">01</span>
+		<div>
+			<h3>自动冲刺赶路更快，不再走走停停</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2029</span><span class="tag">未发布</span><span class="tag">自动冲刺</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>清关后要站约 1.3 秒才走，路上一段一段地冲。</p><p>怪进入攻击范围后，平均要等 0.4 秒才出手；高塔顶上打完还要站一会儿才跳。</p><p>第 5 关门前偶尔会一直站着不动。</p></div>
+		<div><h4>改动</h4><p><strong>从一个落脚点连续飞到下一个，转弯走弧线</strong>。赶路速度从每秒约 100 格提高到约 240 格。</p><p><strong>飞行途中看到怪就直接攻击</strong>，不用先落地。</p><p><strong>清关后约 0.2 秒就走，塔顶打完直接跳下</strong>。附近有能开的箱子时仍会多等一会儿。</p><p>修好第 5 关门前站着不动的问题。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>第 2–33 关离线各跑一局：路上的停顿从 88 次降到 1 次，从够得着怪到出手的时间从 0.40 秒降到 0.07 秒，没有漏怪。</li><li>离线模拟 0.1 到 0.4 秒的网络延迟：没有攻击被拒，没有漏怪。</li><li>第 5 关的门在 Studio 里连跑 10 次都顺利通过。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机、真实网络和多人同服没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="hitstop">
+	<header>
+		<span class="num">02</span>
+		<div>
+			<h3>暴击和对峙成功，打中的一刻会停一下</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2030</span><span class="tag">未发布</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>暴击和对峙成功时，打中的那一刻没有任何停顿。</p></div>
+		<div><h4>改动</h4><p><strong>打中的那一刻，人、武器、怪和刀光一起停住，再恢复全速</strong>：红眼怪和战斗中途的暴击约 0.06 秒，打死怪的最后一下暴击约 0.09 秒，对峙成功约 0.14 秒。</p><p>普通攻击、自动冲刺和对峙失败不停。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>11 个 Boss 的对峙和各种暴击离线都测过；红眼怪、第 3 关和第 12 关 Boss 在 Studio 里新旧对比过。</li><li>停顿中死亡或打开窗口会马上恢复。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和两个玩家互看没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="admin-panel-style">
+	<header>
+		<span class="num">03</span>
+		<div>
+			<h3>管理界面换成和其他窗口一样的样子</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2031</span><span class="tag">未发布</span><span class="tag">工具</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>管理界面是单独的一套旧样子，和背包、设置不像同一个游戏。</p></div>
+		<div><h4>改动</h4><p><strong>标题、按钮、图标和字体都用其他窗口的那一套</strong>，一屏能看到的内容也更多。</p><p>影响所有人的操作要点两下才生效。普通玩家的玩法没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑 14 页、手机横屏和平板各 5 页都在 Studio 里看过。</li><li>按钮的功能和旧版逐个对比，结果相同。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和真手柄没有测。</li></ul>
+
+
+</section>
+</section>
 <section class="day-group" id="day-2026-12-30">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-30">2026-12-30</time> 自动冲刺不再漏怪、会自己跳下高塔，脚不再陷进地面，手机详情点一下就出<span class="cnt">7 项</span></h2>
-		<p><strong>自动冲刺不再略过岔路口的第一只怪，也会自己从 JUMP! 高塔跳下</strong>；<strong>12 个关卡和无尽第 12 关的脚不再陷进地面</strong>；<strong>手机上点一下就出详情</strong>；<strong>红门商店里换成会动的商人</strong>；第 6 关墙面不再闪，管理界面适配手机和平板（版本 2026，已保存，未发布）。</p>
+		<h2><time datetime="2026-12-30">2026-12-30</time> 自动冲刺不再漏怪、会自己跳下高塔，脚不再陷进地面，手机详情点一下就出，红门商人换新<span class="cnt">9 项</span></h2>
+		<p><strong>自动冲刺不再略过岔路口的第一只怪，也会自己从 JUMP! 高塔跳下</strong>；<strong>12 个关卡和无尽第 12 关的脚不再陷进地面</strong>；<strong>手机上点一下就出详情</strong>；<strong>红门商店里换成会动的商人</strong>；第 6 关墙面不再闪，管理界面适配手机和平板（同版本 2028，已发布）。</p>
 
 	</header>
 <section class="fix" id="auto-dash-fork">
@@ -177,7 +242,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">01</span>
 		<div>
 			<h3>自动冲刺不再略过岔路口后的第一只怪</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">自动冲刺</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">自动冲刺</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -195,7 +260,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">02</span>
 		<div>
 			<h3>自动冲刺会自己从 JUMP! 高塔跳下</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">自动冲刺</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">自动冲刺</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -213,7 +278,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">03</span>
 		<div>
 			<h3>站在平台上，脚不再陷进地面</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">关卡</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">关卡</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -238,7 +303,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">04</span>
 		<div>
 			<h3>手机上点一下物品或按钮，详情马上出现</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">手机</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">手机</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -256,12 +321,12 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">05</span>
 		<div>
 			<h3>红门商店左边换成会动的商人</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">界面</span></p>
 		</div>
 	</header>
 	<div class="cols">
 		<div><h4>之前</h4><p>左边是一张插画，和摊位上的商人长得不一样。</p></div>
-		<div><h4>改动</h4><p><strong>换成摊位上的商人模型</strong>，待机动作循环播放。</p></div>
+		<div><h4>改动</h4><p><strong>换成摊位上的商人模型</strong>，待机动作循环播放。</p><p>之后又改成隔着柜台的近景，见“红门商人的柜台”。</p></div>
 	</div>
 	<h4>如何验证</h4>
 	<ul class="checks"><li>电脑和手机布局都看过。</li><li>打开商店时每帧约多 0.015 毫秒，多 1 次绘制；关着时没有开销。</li></ul>
@@ -281,7 +346,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">06</span>
 		<div>
 			<h3>第 6 关左边的墙不再闪</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">关卡</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">关卡</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -299,7 +364,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 		<span class="num">07</span>
 		<div>
 			<h3>管理界面适配手机横屏和平板</h3>
-			<p class="tags"><span class="tag">已保存 · 版本 2026</span><span class="tag">未发布</span><span class="tag">工具</span></p>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">工具</span></p>
 		</div>
 	</header>
 	<div class="cols">
@@ -309,6 +374,49 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>如何验证</h4>
 	<ul class="checks"><li>手机、平板、手柄共 84 页离线检查没有问题。</li><li>在 Studio 里看过电脑、模拟手机和模拟平板。</li></ul>
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和真键盘没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="red-gate-counter">
+	<header>
+		<span class="num">08</span>
+		<div>
+			<h3>红门商店左边改成隔着柜台和商人说话</h3>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>商人全身站在纯色背景前，人很小，也看不出是在摊位上。</p></div>
+		<div><h4>改动</h4><p><strong>镜头拉近到商人上半身</strong>，前面是柜台、水晶球和药瓶，后面是摊位。待机动作照旧循环。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>电脑、手机横屏和平板的画面都看过。</li><li>打开商店时每帧约多 0.04 毫秒；关着时没有开销。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机没有测。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot">
+	<a href="media/2026-12-30/red-gate-counter/before-after.jpg" data-zoom><img loading="lazy" src="media/2026-12-30/red-gate-counter/before-after.jpg" alt="红门商人从全身改成隔着柜台的近景"></a>
+	<figcaption><span class="kind">前后对比</span>左：之前；右：现在。</figcaption>
+</figure>
+<figure class="shot wide">
+	<a href="media/2026-12-30/red-gate-counter/pc.jpg" data-zoom><img loading="lazy" src="media/2026-12-30/red-gate-counter/pc.jpg" alt="红门商店窗口"></a>
+	<figcaption><span class="kind">截图</span>整个商店窗口，电脑画面。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="hover-sound">
+	<header>
+		<span class="num">09</span>
+		<div>
+			<h3>鼠标移到按钮上的声音换新</h3>
+			<p class="tags"><span class="tag">已发布 · 同版本 2028</span><span class="tag">声音</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>悬停声一直用的是旧的一版。</p></div>
+		<div><h4>改动</h4><p><strong>悬停声换成新做的一版</strong>。点击、提示等其他界面声音没有改。</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>新声音能正常加载，正式游戏有使用权限。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>没有在游戏里试听。</li></ul>
 
 
 </section>
