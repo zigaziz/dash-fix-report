@@ -93,8 +93,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>16</b><span>天记录</span></li>
-		<li><b>191</b><span>项修复与更新</span></li>
-		<li><b>232</b><span>张截图与参考图</span></li>
+		<li><b>193</b><span>项修复与更新</span></li>
+		<li><b>233</b><span>张截图与参考图</span></li>
 		<li><b>227</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-31">2026-12-31</a><span class="cnt">3 项</span></summary>
-	<ol><li><a href="#auto-dash-smooth"><span>01</span>自动冲刺更连贯</a></li><li><a href="#hitstop"><span>02</span>命中停顿</a></li><li><a href="#admin-panel-style"><span>03</span>管理界面换样子</a></li></ol>
+	<summary><a href="#day-2026-12-31">2026-12-31</a><span class="cnt">5 项</span></summary>
+	<ol><li><a href="#auto-dash-smooth"><span>01</span>自动冲刺更连贯</a></li><li><a href="#hitstop"><span>02</span>命中停顿</a></li><li><a href="#admin-panel-style"><span>03</span>管理界面换样子</a></li><li><a href="#slash-place"><span>04</span>武器特效落在身前</a></li><li><a href="#hitstop-stronger"><span>05</span>命中停顿加强</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-30">2026-12-30</a><span class="cnt">9 项</span></summary>
@@ -172,8 +172,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-31">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-31">2026-12-31</time> 自动冲刺更快更连贯，暴击和对峙成功有停顿，管理界面换新样子<span class="cnt">3 项</span></h2>
-		<p><strong>自动冲刺一路连续飞，看到怪就直接打</strong>；<strong>暴击和 Boss 对峙成功时，打中的一刻会停一下</strong>；管理界面换成和其他窗口一样的样子（版本 2031，已保存，未发布）。</p>
+		<h2><time datetime="2026-12-31">2026-12-31</time> 自动冲刺更快更连贯，武器特效落在身前，暴击和对峙成功的停顿更重，管理界面换新样子<span class="cnt">5 项</span></h2>
+		<p><strong>自动冲刺一路连续飞，看到怪就直接打</strong>；<strong>武器特效落在刀砍中的地方，不再落在身后</strong>；<strong>暴击和 Boss 对峙成功时会停一下，停得更久、画面更重</strong>；管理界面换成和其他窗口一样的样子（版本 2034，已保存，未发布）。</p>
 
 	</header>
 <section class="fix" id="auto-dash-smooth">
@@ -227,6 +227,45 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>如何验证</h4>
 	<ul class="checks"><li>电脑 14 页、手机横屏和平板各 5 页都在 Studio 里看过。</li><li>按钮的功能和旧版逐个对比，结果相同。</li></ul>
 	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和真手柄没有测。</li></ul>
+
+
+</section>
+<section class="fix" id="slash-place">
+	<header>
+		<span class="num">04</span>
+		<div>
+			<h3>武器特效落在刀砍中的地方，不再落在身后</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2033</span><span class="tag">未发布</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>冲刺砍中怪时，刀光画在怪原来站的地方。人已经冲过去了，所以<strong>特效总在身后</strong>。</p><p>网络有延迟时，最后一刀的特效会落得更远。</p></div>
+		<div><h4>改动</h4><p><strong>刀光出现在玩家身前，跟着这一刀走，停在人停下处的前面一点</strong>。</p><p>按住连杀、暴击，以及各职业的专属特效也一起改了。</p><p>匕首类和 Blood Knight 的刀光放大到 1.45 倍，部分职业的专属暴击特效也放大了，更容易看清。</p><p>冲刺距离、伤害和出手时间没有变。</p><p><strong>English:</strong> Weapon slashes now land where your blade hits, in front of you instead of behind you. Chain kills and critical hits line up with the blade too.</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>16 个职业离线都测过一击杀、按住连杀、打 Boss 的小怪和自动冲刺：砍中的那一刻，武器刀光都在身前约 2 格或更前。以前在身后约 4–9 格。</li><li>离线模拟 0.2 秒的网络延迟：65 次命中全部在身前，以前有 35 次在身后。</li><li>13 个有专属暴击特效的职业，暴击特效都落在刀的落点附近。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真手机和两个真玩家互看没有测。</li><li>15 帧加 0.2 秒延迟时的红眼暴击没有测成。</li><li>第 31 关和无尽是用较早的一版测的，之后只改了暴击和匕首类的大小，没有重跑。</li><li>无尽里有少数例外：贴着墙，或连杀中途断开时，特效不在身前（65 次里 7 次）。</li><li>Gate Lancer 和 Hound Tamer 的专属连杀特效，中途有一小段仍在身后约 1–4 格。Hound Tamer 打死耐打的怪时，最后的獠牙留在怪身上，人已冲走时会在身后更远。</li><li>录屏以后补。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-31/slash-place/crit.jpg" data-zoom><img loading="lazy" src="media/2026-12-31/slash-place/crit.jpg" alt="两个职业的暴击特效改前改后对比，改前在玩家身后，改后在玩家身前"></a>
+	<figcaption><span class="kind">前后对比</span><strong>暴击后第 8 帧</strong>，左边 Hammer Fighter，右边 Berserker。改前特效在身后，改后在刀的落点。截图来自测试用的副本，还没有加上命中停顿。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="hitstop-stronger">
+	<header>
+		<span class="num">05</span>
+		<div>
+			<h3>暴击和对峙成功的停顿更久、更有力</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2034</span><span class="tag">未发布</span><span class="tag">战斗</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>版本 2030 加的停顿太短，感觉不明显。</p><p>停住时镜头还在震，多数职业的刀光还没到最亮；视角、黑边和音乐又在打中那一刻一起恢复，力度就散了。</p></div>
+		<div><h4>改动</h4><p><strong>停得更久</strong>：红眼怪和战斗中途的暴击从 0.06 秒加到 0.1 秒，打死怪的最后一下暴击从 0.09 秒加到 0.15 秒，对峙成功从 0.14 秒加到 0.22 秒。</p><p><strong>打中时镜头推近，怪整只亮起、抖一下，刀光停在明亮的时候</strong>；停顿后半段镜头、人和怪都不动。</p><p><strong>放开时怪猛地飞出去</strong>，视角弹回，黑边和音乐也到这时才恢复。</p><p>连续打红眼怪时，停顿会一次比一次短，最短 0.06 秒，不会拖慢节奏。</p><p>普通攻击、自动冲刺和对峙失败仍然不停。</p><p><strong>English:</strong> Crits and winning boss standoffs hit much harder: the blow bites, holds on a bright frame, then bursts loose.</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>11 个 Boss 的对峙成功和各种暴击离线都测过，也测了 30 帧、15 帧和 0.2 秒延迟。</li><li>停顿中按键、死亡、换身体或打开窗口都测过，画面会马上恢复正常。</li><li>打开“减少动态效果”时只有停顿，没有推近、抖动和震动。</li><li>普通打法和旧版逐帧比较，人和怪的位置最多差 0.02 格。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>只在离线工具里测过，还没有看真实画面，也没有量绘制次数。</li><li>真手机和别人屏幕上的样子没有测。</li><li>有些武器的拖尾在停顿里会继续变淡，影响多大还不清楚。</li><li>录屏以后补。</li></ul>
 
 
 </section>
@@ -5433,7 +5472,7 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h2>未随本次发布(进行中)</h2>
 	<ul class=""><li><strong>12 月 28 日发布的线上核对</strong>（内容同版本 1887）。在正式游戏的新服务器里看声音和动作、11 个 Boss 的准备动作、手机冲刺按钮上的武器图标、设置里的移动速度滑块。</li><li><strong>12 月 24 日两次发布的线上核对</strong>。在正式游戏里逐项看一遍当天上线的内容（内容同版本 1419 和版本 1473）。</li><li><strong>召唤台图片</strong>。发布后在线上客户端和真机上确认召唤台动画能正常显示。</li><li><strong>Boss 准备动作与镜头</strong>。检查没有专属准备动作的 Boss 为什么会选中狼人的攻击动作，并复核冰熊的镜头移动和骑士、蚁王场景的遮挡。</li><li><strong>真实设备上的新手引导</strong>。用触屏和鼠标在上一步完成后 0.2–0.4 秒内点一下，检查下一步提示。另在手机上试“点这里”的图示，并用手柄走一遍教程。</li><li><strong>手机文字可读性</strong>。在真实手机上查看默认字号（Medium）下小于 9 px 的文字，再决定是否统一提高最小字号。</li><li><strong>手机扬声器试听</strong>。上线后用真实手机连续玩几轮，核对背景音乐、匕首命中、连杀和 Boss 对峙提示之间的音量。</li><li><strong>光环和拖尾修复的真机复核</strong>。在真实手机和低画质下看一遍 19 个光环站立、7 条改动的拖尾奔跑；发布后确认复用的 3 张参考包贴图在线上能加载。</li></ul>
 </section>
-<footer>首次生成于 2026-12-16，最近更新于 2026-12-30。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
+<footer>首次生成于 2026-12-16，最近更新于 2026-12-31。试玩截图和录屏来自 Roblox Studio，神像闭目图为美术参考。左下角红色 ADMIN 标记只在 Studio 里出现。12 月 16 日记录中，角色头顶的名牌和排行榜上的名字已做模糊处理。</footer>
 </main>
 </div>
 </div>
