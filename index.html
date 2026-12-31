@@ -93,8 +93,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<p class="lead">按日期查看 Solo Dasher 的改动、验证结果和已知限制。点击日期查看当天概况，展开目录可跳到具体条目。每项标题下方都标有发布状态。</p>
 	<ul class="stats">
 		<li><b>16</b><span>天记录</span></li>
-		<li><b>195</b><span>项修复与更新</span></li>
-		<li><b>234</b><span>张截图与参考图</span></li>
+		<li><b>196</b><span>项修复与更新</span></li>
+		<li><b>235</b><span>张截图与参考图</span></li>
 		<li><b>227</b><span>段验证录屏</span></li>
 
 	</ul>
@@ -103,8 +103,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <nav class="toc" aria-label="目录">
 	<h2>更新目录</h2>
 	<details class="toc-day" open>
-	<summary><a href="#day-2026-12-31">2026-12-31</a><span class="cnt">7 项</span></summary>
-	<ol><li><a href="#auto-dash-smooth"><span>01</span>自动冲刺更连贯</a></li><li><a href="#hitstop"><span>02</span>命中停顿</a></li><li><a href="#admin-panel-style"><span>03</span>管理界面换样子</a></li><li><a href="#slash-place"><span>04</span>武器特效落在身前</a></li><li><a href="#hitstop-stronger"><span>05</span>命中停顿加强</a></li><li><a href="#ui-sounds"><span>06</span>界面音效</a></li><li><a href="#crit-cue"><span>07</span>暴击时机提示</a></li></ol>
+	<summary><a href="#day-2026-12-31">2026-12-31</a><span class="cnt">8 项</span></summary>
+	<ol><li><a href="#auto-dash-smooth"><span>01</span>自动冲刺更连贯</a></li><li><a href="#hitstop"><span>02</span>命中停顿</a></li><li><a href="#admin-panel-style"><span>03</span>管理界面换样子</a></li><li><a href="#slash-place"><span>04</span>武器特效落在身前</a></li><li><a href="#hitstop-stronger"><span>05</span>命中停顿加强</a></li><li><a href="#ui-sounds"><span>06</span>界面音效</a></li><li><a href="#crit-cue"><span>07</span>暴击时机提示</a></li><li><a href="#fight-notices"><span>08</span>战斗中的消息</a></li></ol>
 </details>
 <details class="toc-day">
 	<summary><a href="#day-2026-12-30">2026-12-30</a><span class="cnt">9 项</span></summary>
@@ -172,8 +172,8 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 <main>
 <section class="day-group" id="day-2026-12-31">
 	<header class="note day-header">
-		<h2><time datetime="2026-12-31">2026-12-31</time> 自动冲刺更快更连贯，武器特效落在身前，暴击和对峙成功的停顿更重，暴击时机有了按键提示，界面有了新音效，管理界面换新样子<span class="cnt">7 项</span></h2>
-		<p><strong>自动冲刺一路连续飞，看到怪就直接打</strong>；<strong>武器特效落在刀砍中的地方，不再落在身后</strong>；<strong>暴击和 Boss 对峙成功时会停一下，停得更久、画面更重</strong>；<strong>怪变红时会出现按键图标和收缩的圆圈，告诉你什么时候按能暴击</strong>；<strong>按钮换了新声音，打开和关闭窗口也有声音了</strong>；管理界面换成和其他窗口一样的样子（版本 2036，已保存，未发布）。</p>
+		<h2><time datetime="2026-12-31">2026-12-31</time> 自动冲刺更快更连贯，武器特效落在身前，暴击和对峙成功的停顿更重，暴击时机有了按键提示，战斗中消息不再堆在屏幕中间，界面有了新音效，管理界面换新样子<span class="cnt">8 项</span></h2>
+		<p><strong>自动冲刺一路连续飞，看到怪就直接打</strong>；<strong>武器特效落在刀砍中的地方，不再落在身后</strong>；<strong>暴击和 Boss 对峙成功时会停一下，停得更久、画面更重</strong>；<strong>怪变红时会出现按键图标和收缩的圆圈，告诉你什么时候按能暴击</strong>；<strong>战斗中，解锁和奖励的消息改到旁边，不再挡住屏幕中间</strong>；<strong>按钮换了新声音，打开和关闭窗口也有声音了</strong>；管理界面换成和其他窗口一样的样子（版本 2037，已保存，未发布）。</p>
 
 	</header>
 <section class="fix" id="auto-dash-smooth">
@@ -306,6 +306,27 @@ dialog#lb img{display:block;max-width:96vw;max-height:92vh;border-radius:6px;cur
 	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
 	<a href="media/2026-12-31/crit-cue/tap.jpg" data-zoom><img loading="lazy" src="media/2026-12-31/crit-cue/tap.jpg" alt="暴击时机提示的四个阶段：刚出现、圆圈往里收、快结束时变红、没按时变灰"></a>
 	<figcaption><span class="kind">离线示意图</span><strong>平板上的样子，离线画的</strong>，不是游戏截图。提示是游戏自己的界面，怪和玩家用色块代替。上方的消息横幅已裁掉。</figcaption>
+</figure></div>
+</section>
+<section class="fix" id="fight-notices">
+	<header>
+		<span class="num">08</span>
+		<div>
+			<h3>战斗中，消息不再堆在屏幕中间</h3>
+			<p class="tags"><span class="tag">已保存 · 版本 2037</span><span class="tag">未发布</span><span class="tag">界面</span></p>
+		</div>
+	</header>
+	<div class="cols">
+		<div><h4>之前</h4><p>在关卡和无尽里，解锁、重生、通行证等消息都弹在屏幕中间，最多叠 3 张，挡住怪和玩家。</p></div>
+		<div><h4>改动</h4><p><strong>能等的消息改到右侧，变成一行小字</strong>，同类的合成一条，例如 White Aura and 2 more。正在连击、怪变红或 Boss 对峙时先不弹，打完再出。</p><p><strong>没来得及看的，回到大厅后合成卡片一起显示</strong>。</p><p><strong>要马上反应的提示</strong>（例如不够、不能用、关卡提示）在顶部显示一行，同时只有一条。</p><p>Red Gate、Loot storm 这些活动先完整显示 3 秒，再缩成小图标加剩余时间。</p><p>获得法力的数字不再出现在头顶，一次只跳一个。</p><p>大厅、教程里和打开窗口时，和以前一样。</p><p><strong>English:</strong> Messages no longer pile up in the middle of the screen during fights: unlocks and rewards now wait at the side, and anything you missed is shown on one card back in the lobby.</p></div>
+	</div>
+	<h4>如何验证</h4>
+	<ul class="checks"><li>离线把消息同时堆满，屏幕中间打斗区被盖住的面积：电脑从 35.5% 降到 3.0%，手机横屏从 36.6% 降到 5.3%，平板从 27.6% 降到 2.4%。</li><li>离线跑了 42 场，包括电脑、手机、平板上的关卡和无尽：该出的消息都出了一次，没有漏掉，右侧小字没有压到连击计数和 Dash 键。</li><li>打斗中死亡、回大厅、离开无尽时，没显示的消息都会补上。</li></ul>
+	<h4 class="gap-h">未覆盖 / 已知限制</h4><ul class="gaps"><li>真机和 Studio 里都没有看过真实画面。</li><li>真的换服务器和多人时的全服公告没有测。</li><li>手机上活动刚开始的 3 秒，顶部文字会占到屏幕高度的约 28%，比目标的 26% 多一点。</li><li>怪头上方的剩余次数刚弹出时，会和顶部那行提示重叠一下，最长约 0.18 秒。</li><li>录屏以后补。</li></ul>
+
+	<h4>验证材料</h4><div class="gallery"><figure class="shot wide">
+	<a href="media/2026-12-31/fight-notices/pc.jpg" data-zoom><img loading="lazy" src="media/2026-12-31/fight-notices/pc.jpg" alt="战斗中消息的改前改后对比：改前三张卡片和大字叠在屏幕中间，改后移到顶部一行和右下角"></a>
+	<figcaption><span class="kind">离线前后对比</span><strong>电脑上同一时刻，消息同时堆满的情况。离线画的</strong>，不是游戏截图：没有画场景，图标用灰圆点代替或没有画出来，Player 是占位名。</figcaption>
 </figure></div>
 </section>
 </section>
